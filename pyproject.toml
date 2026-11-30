@@ -1,0 +1,55 @@
+[project]
+name = "qlvet"
+version = "0.0.0"
+description = "QLVet: a memory of contrast-tested protection rules for LLM-written CodeQL queries (course research prototype)."
+readme = "README.md"
+requires-python = "==3.11.*"
+dependencies = [
+    # Pins inherited from upstream QLCoder environment.yml @ b879ac2
+    # (upstream/qlcoder/environment.yml). Omitted on purpose: asyncio==3.4.3
+    # (an obsolete PyPI backport of a stdlib module) and openai==1.95.1
+    # (not needed by the CLI backends we use); see reports/upstream_audit.md.
+    "beautifulsoup4==4.13.4",
+    "chroma-mcp==0.2.5",
+    "chromadb==1.0.15",
+    "mcp==1.8.1",
+    "pandas==2.3.1",
+    "python-dateutil==2.9.0.post0",
+    "python-dotenv==1.1.0",
+    "requests==2.32.3",
+    # Ours.
+    "pyyaml>=6.0.2",
+    # Transitive (chromadb) but sdist-only on PyPI: declared directly so that
+    # the vendored, hash-pinned wheel is used (vendor/wheels/README.md).
+    "pypika==0.48.9",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.3"]
+
+[tool.uv]
+# Not built or installed: `lwt` is imported from src/ (PYTHONPATH set by
+# scripts/env.sh; pytest's pythonpath below). This removes the build backend
+# and its unhashed build dependencies from the supply chain (review S0-002).
+package = false
+# Resolve transitive dependencies as of the QLCoder *paper* environment
+# (README "Paper Environment": CodeQL 2.22.2 of Jul 2025; Claude Code 1.0.120,
+# Codex 0.38.0, Gemini CLI 0.6.0 of Sep 2025), which is when upstream's pip
+# pins in environment.yml date from. An unconstrained Nov-2026 resolution
+# broke mcp==1.8.1 (it imports a pydantic internal that later releases
+# removed). See DECISIONS.md D-007.
+exclude-newer = "2025-09-30T00:00:00Z"
+
+[tool.uv.sources]
+pypika = { path = "vendor/wheels/pypika-0.48.9-py2.py3-none-any.whl" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Import lwt from the tree under test (e.g. a reviewer's snapshot), not from
+# the editable install that points at the main checkout.
+pythonpath = ["src"]
+markers = [
+    "live: makes subscription CLI model calls (deselected by default)",
+    "codeql: runs the CodeQL CLI (slow, CPU-only)",
+]
+addopts = "-m 'not live'"

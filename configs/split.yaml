@@ -1,0 +1,477 @@
+# Subject split (docs/STAGE5_DESIGN.md §3.1, §4, §5; D-046). Roles follow docs/PILOT_PROPOSAL.md's proposed
+# split (★ provisional, STAGE5_DESIGN §16.2): development and library_source subjects build libraries;
+# course_holdout and paper_holdout subjects never do.
+#
+# origin_group: the vulnerability's origin (its disclosure). related_group: the repository, its forks and related
+# projects. Related forks and origins stay in one partition (handoff §15): lwt.memory_run.load_split refuses a
+# group shared by a construction subject and a holdout subject. Retrieval excludes a component whose origin shares
+# either group with the target (leave-group-out, §5), and freezing refuses an origin that shares one with a
+# holdout subject (§4).
+#
+# The groups were verified on 2026-11-13 (D-058; evidence and method in reports/memory/split_verification.md):
+# the NVD records in the frozen corpus (corpus-20261111: publication dates and reference URLs), Snyk's Zip Slip
+# list of affected projects, GitHub's public repository records (none of these repositories is a fork),
+# plexus-archiver's declared dependency on plexus-utils, and a byte comparison of the prepared subjects' Java files
+# (none is shared across related groups). Each `evidence` says what supports its group. Criterion 2 of Stage 5
+# needs this file committed before the first build.
+
+subjects:
+  # -- construction: development (the two subjects with challenges) and library_source -------------------------------
+  CVE-2018-1002200:
+    role: development
+    repository: codehaus-plexus/plexus-archiver
+    mechanism: java_cwe_022_path_traversal
+    language: java
+    origin_group: zip-slip-2018
+    related_group: plexus
+    evidence:
+      origin_group: >-
+        Verified 2026-11-13: the NVD record (published 2018-07-25) cites Snyk's Zip Slip disclosure
+        (github.com/snyk/zip-slip-vulnerability, snyk.io/research/zip-slip-vulnerability), as do the records of
+        the other two 2018-10022xx CVEs.
+      related_group: >-
+        Verified 2026-11-13: plexus-archiver's pom.xml declares plexus-utils (3.0.24 vulnerable, 3.1.0 fixed;
+        3.5.1 and 4.0.0 in CVE-2023-37460's versions); both are codehaus-plexus repositories, and CVE-2023-37460
+        is in this one. GitHub: neither is a fork; no non-trivial Java file is identical to one of zip4j's or zt-zip's.
+  CVE-2018-1002202:
+    role: development
+    repository: srikanth-lingala/zip4j
+    mechanism: java_cwe_022_path_traversal
+    language: java
+    origin_group: zip-slip-2018
+    related_group: zip4j
+    evidence:
+      origin_group: >-
+        Verified 2026-11-13: the NVD record (published 2018-07-25) cites Snyk's Zip Slip disclosure
+        (github.com/snyk/zip-slip-vulnerability, snyk.io/research/zip-slip-vulnerability), as do the records of
+        the other two 2018-10022xx CVEs.
+      related_group: >-
+        Verified 2026-11-13: GitHub: not a fork; no non-trivial Java file identical to one of another related
+        group's subject.
+  CVE-2018-1002201:
+    role: library_source
+    repository: zeroturnaround/zt-zip
+    mechanism: java_cwe_022_path_traversal
+    language: java
+    origin_group: zip-slip-2018
+    related_group: zt-zip
+    evidence:
+      origin_group: >-
+        Verified 2026-11-13: the NVD record (published 2018-07-25) cites Snyk's Zip Slip disclosure
+        (github.com/snyk/zip-slip-vulnerability, snyk.io/research/zip-slip-vulnerability), as do the records of
+        the other two 2018-10022xx CVEs.
+      related_group: >-
+        Verified 2026-11-13: GitHub: not a fork; no non-trivial Java file identical to one of another related
+        group's subject.
+  CVE-2022-4244:
+    role: library_source
+    repository: codehaus-plexus/plexus-utils
+    mechanism: java_cwe_022_path_traversal
+    language: java
+    origin_group: plexus-utils-2022
+    related_group: plexus
+    evidence:
+      origin_group: >-
+        Verified 2026-11-13: the NVD record (published 2023-09-25) cites only Red Hat's errata, advisory and bug
+        2149841; nothing ties it to the 2018 Zip Slip disclosure. Its project is not on Snyk's Zip Slip list of
+        affected projects.
+      related_group: >-
+        Verified 2026-11-13: plexus-archiver depends on plexus-utils (see CVE-2018-1002200); codehaus-plexus;
+        GitHub: not a fork.
+  CVE-2023-37460:
+    role: library_source
+    repository: codehaus-plexus/plexus-archiver
+    mechanism: java_cwe_022_path_traversal
+    language: java
+    origin_group: plexus-archiver-2023
+    related_group: plexus
+    evidence:
+      origin_group: >-
+        Verified 2026-11-13: the NVD record (published 2023-07-25) cites plexus-archiver's advisory
+        GHSA-wh3p-fphp-9h2m, its fix commit and the 4.8.0 release; its own origin. Its project is not on Snyk's
+        Zip Slip list of affected projects.
+      related_group: >-
+        Verified 2026-11-13: the same repository as CVE-2018-1002200.
+
+  # -- course holdout (PILOT_PROPOSAL §2; testng is the alternate, held back for its diff size) ----------------------
+  CVE-2022-26049:
+    role: course_holdout
+    repository: diffplug/goomph
+    mechanism: java_cwe_022_path_traversal
+    language: java
+    origin_group: goomph-2022
+    related_group: goomph
+    evidence:
+      origin_group: >-
+        Verified 2026-11-13: the NVD record (published 2022-09-11) cites goomph's fix commit and pull request and
+        Snyk's vulnerability database entry (not the 2018 disclosure); its own origin. Its project is not on
+        Snyk's Zip Slip list of affected projects.
+      related_group: >-
+        Verified 2026-11-13: GitHub: not a fork; no non-trivial Java file identical to one of another related
+        group's subject.
+  CVE-2025-0851:
+    role: course_holdout
+    repository: deepjavalibrary/djl
+    mechanism: java_cwe_022_path_traversal
+    language: java
+    origin_group: djl-2025
+    related_group: djl
+    evidence:
+      origin_group: >-
+        Verified 2026-11-13: the NVD record (published 2025-01-29) cites AWS-2025-003, DJL's advisory and the
+        0.31.1 release; its own origin. Its project is not on Snyk's Zip Slip list of affected projects.
+      related_group: >-
+        Verified 2026-11-13: GitHub: not a fork; no non-trivial Java file identical to one of another related
+        group's subject.
+  CVE-2020-35460:
+    role: course_holdout
+    repository: joniles/mpxj
+    mechanism: java_cwe_022_path_traversal
+    language: java
+    origin_group: mpxj-2020
+    related_group: mpxj
+    evidence:
+      origin_group: >-
+        Verified 2026-11-13: the NVD record (published 2020-12-14) cites MPXJ's changes report, its fix commit and
+        Oracle's January 2021 CPU; its own origin. Its project is not on Snyk's Zip Slip list of affected
+        projects.
+      related_group: >-
+        Verified 2026-11-13: GitHub: not a fork; no non-trivial Java file identical to one of another related
+        group's subject.
+  CVE-2022-22932:
+    role: course_holdout
+    repository: apache/karaf
+    mechanism: java_cwe_022_path_traversal
+    language: java
+    origin_group: karaf-2022
+    related_group: karaf
+    evidence:
+      origin_group: >-
+        Verified 2026-11-13: the NVD record (published 2022-01-26) cites Apache Karaf's own advisory; its own
+        origin. Its project is not on Snyk's Zip Slip list of affected projects.
+      related_group: >-
+        Verified 2026-11-13: GitHub: not a fork; no non-trivial Java file identical to one of another related
+        group's subject. It is not in the paper's benchmark, so it has no replication run (corrected 2026-11-13:
+        this note said it was in the D-040 replication batch).
+  CVE-2022-4065:
+    role: course_holdout
+    repository: cbeust/testng
+    mechanism: java_cwe_022_path_traversal
+    language: java
+    origin_group: testng-2022
+    related_group: testng
+    evidence:
+      origin_group: >-
+        Verified 2026-11-13: the NVD record (published 2022-11-19) cites testng's fix commit, pull request and
+        7.7.1 release, and VulDB; its own origin. Its project is not on Snyk's Zip Slip list of affected projects.
+      related_group: >-
+        Verified 2026-11-13: GitHub: not a fork (cbeust/testng, now testng-team/testng); no non-trivial Java file
+        identical to one of another related group's subject. It is not in the paper's benchmark, so it has no
+        replication run (corrected 2026-11-13: this note said it was in the D-040 replication batch).
+
+  # -- extra course targets (D-075; branch s6-extra, run from ~/repo/lwt-s6-extra) ---------------------------
+  # Held out like the course holdout: no library is built from them. The four replication CVEs that the variant
+  # triage of 12 Nov found to fit as is (reports/variant_triage/README.md). Groups checked on 2026-11-23: the NVD
+  # records (services.nvd.nist.gov, CVE API 2.0), Snyk's Zip Slip list (github.com/snyk/zip-slip-vulnerability,
+  # README), GitHub's repository records, and a byte comparison of every Java file of at least 20 non-blank lines in
+  # both prepared trees with the five construction subjects' (none shared).
+  CVE-2020-8570:
+    role: course_holdout
+    repository: kubernetes-client/java
+    mechanism: java_cwe_022_path_traversal
+    language: java
+    origin_group: kubernetes-client-java-2020
+    related_group: kubernetes-client-java
+    evidence:
+      origin_group: >-
+        Verified 2026-11-23: the NVD record (published 2021-01-21) cites the project's issue 1491, the
+        kubernetes-security-announce post and Apache Druid's commit notices (Druid depends on the client); its own
+        origin. Its project is not on Snyk's Zip Slip list of affected projects.
+      related_group: >-
+        Verified 2026-11-23: GitHub: not a fork; no non-trivial Java file identical to one of a construction
+        subject's.
+  CVE-2023-45277:
+    role: course_holdout
+    repository: yamcs/yamcs
+    mechanism: java_cwe_022_path_traversal
+    language: java
+    origin_group: yamcs-2023
+    related_group: yamcs
+    evidence:
+      origin_group: >-
+        Verified 2026-11-23: the NVD record (published 2023-10-19, "issue 1 of 2") cites the 5.8.6...5.8.7
+        comparison and VisionSpace Technologies' Yamcs assessment, as CVE-2023-45278's does: one disclosure, so the
+        two share this group. Its project is not on Snyk's Zip Slip list of affected projects.
+      related_group: >-
+        Verified 2026-11-23: GitHub: not a fork; no non-trivial Java file identical to one of a construction
+        subject's. CVE-2023-45278 has the same commits and fix methods (one code subject, two CVEs).
+  CVE-2023-45278:
+    role: course_holdout
+    repository: yamcs/yamcs
+    mechanism: java_cwe_022_path_traversal
+    language: java
+    origin_group: yamcs-2023
+    related_group: yamcs
+    evidence:
+      origin_group: >-
+        Verified 2026-11-23: the NVD record (published 2023-10-19) cites the same comparison and assessment as
+        CVE-2023-45277's (one disclosure). Its project is not on Snyk's Zip Slip list of affected projects.
+      related_group: >-
+        Verified 2026-11-23: the same repository and commits as CVE-2023-45277.
+  CVE-2025-46096:
+    role: course_holdout
+    repository: opensolon/solon
+    mechanism: java_cwe_022_path_traversal
+    language: java
+    origin_group: solon-2025
+    related_group: solon
+    evidence:
+      origin_group: >-
+        Verified 2026-11-23: the NVD record (published 2025-06-13) cites a researcher's gist and the project's issue
+        357; its own origin. Its project is not on Snyk's Zip Slip list of affected projects.
+      related_group: >-
+        Verified 2026-11-23: GitHub: not a fork; no non-trivial Java file identical to one of a construction
+        subject's.
+  # New CVEs, outside QLCoder's dataset (upstream's project_info.csv): their project and fix rows are in
+  # configs/extra_targets/ (D-075). Each fix adds a check on the resolved path before a JDK file read or write.
+  CVE-2023-37476:
+    role: course_holdout
+    repository: OpenRefine/OpenRefine
+    mechanism: java_cwe_022_path_traversal
+    language: java
+    origin_group: openrefine-2023
+    related_group: openrefine
+    evidence:
+      origin_group: >-
+        Verified 2026-11-23: the NVD record (published 2023-07-17) cites the fix commit, the 3.7.4 release, the
+        project's advisory GHSA-m88m-crr9-jvqq and SonarSource's write-up of this bug; its own origin. Its project
+        is not on Snyk's Zip Slip list of affected projects.
+      related_group: >-
+        Verified 2026-11-23: GitHub: not a fork; no non-trivial Java file identical to one of a construction
+        subject's. CVE-2024-49760 is in the same repository.
+  CVE-2024-49760:
+    role: course_holdout
+    repository: OpenRefine/OpenRefine
+    mechanism: java_cwe_022_path_traversal
+    language: java
+    origin_group: openrefine-2024
+    related_group: openrefine
+    evidence:
+      origin_group: >-
+        Verified 2026-11-23: the NVD record (published 2024-10-24) cites the fix commit and the project's advisory
+        GHSA-qfwq-6jh6-8xx4; its own origin. Its project is not on Snyk's Zip Slip list of affected projects.
+      related_group: >-
+        Verified 2026-11-23: the same repository as CVE-2023-37476 (another method: the language-file read).
+  CVE-2023-40828:
+    role: course_holdout
+    repository: pf4j/pf4j
+    mechanism: java_cwe_022_path_traversal
+    language: java
+    origin_group: pf4j-2023
+    related_group: pf4j
+    evidence:
+      origin_group: >-
+        Verified 2026-11-23: the NVD record (published 2023-08-28) cites the fix commit and pull requests 537 and
+        538; one report (issue 536) gave this CVE and CVE-2023-40826/40827, which are not used. Its project is not
+        on Snyk's Zip Slip list of affected projects.
+      related_group: >-
+        Verified 2026-11-23: GitHub: not a fork; no non-trivial Java file identical to one of a construction
+        subject's.
+  CVE-2024-25125:
+    role: course_holdout
+    repository: treasure-data/digdag
+    mechanism: java_cwe_022_path_traversal
+    language: java
+    origin_group: digdag-2024
+    related_group: digdag
+    evidence:
+      origin_group: >-
+        Verified 2026-11-23: the NVD record (published 2024-02-14) cites the fix commit and the project's advisory
+        GHSA-5mp4-32rr-v3x5; its own origin. Its project is not on Snyk's Zip Slip list of affected projects.
+      related_group: >-
+        Verified 2026-11-23: GitHub: not a fork; no non-trivial Java file identical to one of a construction
+        subject's.
+  CVE-2024-22779:
+    role: course_holdout
+    repository: Kihron/ServerRPExposer
+    mechanism: java_cwe_022_path_traversal
+    language: java
+    origin_group: serverrpexposer-2024
+    related_group: serverrpexposer
+    evidence:
+      origin_group: >-
+        Verified 2026-11-23: the NVD record (published 2024-02-02) cites a researcher's gist, the fix commit and the
+        mod's Modrinth page; its own origin. Its project is not on Snyk's Zip Slip list of affected projects.
+      related_group: >-
+        Verified 2026-11-23: GitHub: not a fork; no non-trivial Java file identical to one of a construction
+        subject's.
+  CVE-2022-4772:
+    role: course_holdout
+    repository: dgarijo/Widoco
+    mechanism: java_cwe_022_path_traversal
+    language: java
+    origin_group: zip-slip-leitschuh-2022
+    related_group: widoco
+    evidence:
+      origin_group: >-
+        Verified 2026-11-23: the NVD record (published 2022-12-27) cites the fix commit, pull request 551 and
+        VulDB. The fix commit (July 2022) is one of Jonathan Leitschuh's automated Zip Slip fixes
+        (JLLeitschuh/security-research issue 16, found with CodeQL and OpenRewrite), not Snyk's 2018 disclosure.
+        Its project is not on Snyk's Zip Slip list of affected projects.
+      related_group: >-
+        Verified 2026-11-23: GitHub: not a fork; no non-trivial Java file identical to one of a construction
+        subject's.
+  CVE-2026-40180:
+    role: course_holdout
+    repository: quarkiverse/quarkus-openapi-generator
+    mechanism: java_cwe_022_path_traversal
+    language: java
+    origin_group: quarkus-openapi-generator-2026
+    related_group: quarkus-openapi-generator
+    evidence:
+      origin_group: >-
+        Verified 2026-11-23: the NVD record (published 2026-04-10) cites the two fix commits (main and main-lts)
+        and the project's advisory GHSA-jx2w-vp7f-456q; its own origin. Its project is not on Snyk's Zip Slip list
+        of affected projects.
+      related_group: >-
+        Verified 2026-11-23: GitHub: not a fork; no non-trivial Java file identical to one of a construction
+        subject's.
+
+  # -- fresh test (D-085's queue; branch fresh-v2, run from ~/repo/lwt-fresh) -------------------------------
+  # Held out like the course holdout: no library is built from them. Each fix adds a check on the resolved path
+  # before a JDK file write in one main-source method (D-075's rule); project and fix rows in configs/extra_targets/.
+  # Groups checked on 2026-11-24: the pinned NVD records (configs/extra_targets/nvd/), Snyk's Zip Slip list
+  # (github.com/snyk/zip-slip-vulnerability, README, saved under $LWT_DATA_ROOT/data/fresh-v2/search/), GitHub's
+  # repository records, the fix commits, the build files (no dependency on a construction subject's project), and a
+  # byte comparison of every Java file of at least 20 non-blank lines in both prepared trees with the five
+  # construction subjects' (none shared). None shares a group with a construction subject or a paper holdout.
+  CVE-2022-4583:
+    role: course_holdout
+    repository: LEMS/jLEMS
+    mechanism: java_cwe_022_path_traversal
+    language: java
+    origin_group: zip-slip-leitschuh-2022
+    related_group: jlems
+    evidence:
+      origin_group: >-
+        Verified 2026-11-24: the NVD record (published 2022-12-17) cites the fix commit, pull request 103 and VulDB.
+        The fix commit (July 2022, merged from BulkSecurityGeneratorProjectV2) is one of Jonathan Leitschuh's
+        automated Zip Slip fixes (Bug-tracker JLLeitschuh/security-research issue 16, found with CodeQL and
+        OpenRewrite), as Widoco's (CVE-2022-4772) is: one origin, shared with that course holdout only. Its
+        project is not on Snyk's Zip Slip list of affected projects.
+      related_group: >-
+        Verified 2026-11-24: GitHub: not a fork; no non-trivial Java file identical to one of a construction
+        subject's.
+  CVE-2022-21675:
+    role: course_holdout
+    repository: Konloch/bytecode-viewer
+    mechanism: java_cwe_022_path_traversal
+    language: java
+    origin_group: bytecode-viewer-2022
+    related_group: bytecode-viewer
+    evidence:
+      origin_group: >-
+        Verified 2026-11-24: the NVD record (published 2022-01-12) cites the two fix commits (by a project
+        contributor), the 2.11.0 release and the project's advisory GHSA-3wq9-j4fc-4wmc; its own origin. Its
+        project is not on Snyk's Zip Slip list of affected projects.
+      related_group: >-
+        Verified 2026-11-24: GitHub: not a fork; no non-trivial Java file identical to one of a construction
+        subject's.
+  CVE-2022-39367:
+    role: course_holdout
+    repository: davemckain/qtiworks
+    mechanism: java_cwe_022_path_traversal
+    language: java
+    origin_group: zip-slip-leitschuh-2022
+    related_group: qtiworks
+    evidence:
+      origin_group: >-
+        Verified 2026-11-24: the NVD record (published 2022-10-28) cites the fix commit, pull request 81 and the
+        project's advisory GHSA-xrjg-59rc-4j42. The fix commit (September 2022, merged from
+        BulkSecurityGeneratorProjectV2) is one of Jonathan Leitschuh's automated Zip Slip fixes (Bug-tracker
+        JLLeitschuh/security-research issue 16), as Widoco's and jLEMS's are: one origin, shared with course
+        holdouts only. Its project is not on Snyk's Zip Slip list of affected projects.
+      related_group: >-
+        Verified 2026-11-24: GitHub: not a fork; no non-trivial Java file identical to one of a construction
+        subject's.
+  # The fresh test's first two reserves, prepared as insurance (D-085's amendment of 25 Nov 00:53), checked as the queue
+  # was on 2026-11-25. None shares a group with a construction subject or a paper holdout.
+  CVE-2025-14311:
+    role: course_holdout
+    repository: JMRI/JMRI
+    mechanism: java_cwe_022_path_traversal
+    language: java
+    origin_group: jmri-2025
+    related_group: jmri
+    evidence:
+      origin_group: >-
+        Verified 2026-11-25: the NVD record (published 2025-12-09; CNA GovTech CSG, Singapore) cites only pull request
+        14340, which merged the fix commit; a coordinated disclosure of its own (its batch's Robocode CVE-2025-14306
+        is in no split). Its project is not on Snyk's Zip Slip list of affected projects.
+      related_group: >-
+        Verified 2026-11-25: GitHub: not a fork; no non-trivial Java file identical to one of a construction
+        subject's. Its POM names plexus-compiler-eclipse only as a compiler plugin's dependency, not plexus-utils or
+        plexus-archiver.
+  CVE-2026-23907:
+    role: course_holdout
+    repository: apache/pdfbox
+    mechanism: java_cwe_022_path_traversal
+    language: java
+    origin_group: pdfbox-2026
+    related_group: pdfbox
+    evidence:
+      origin_group: >-
+        Verified 2026-11-25: the NVD record (published 2026-03-10; CNA Apache) cites the reporter, the Apache
+        announcement and oss-security; the fix commit (PDFBOX-5660) is the maintainers'; its own origin. Its project is
+        not on Snyk's Zip Slip list of affected projects.
+      related_group: >-
+        Verified 2026-11-25: GitHub: not a fork; no non-trivial Java file identical to one of a construction
+        subject's.
+
+  # -- paper holdout (reserved, not prepared: D-029) -------------------------------------------------------------------
+  # CVE-2018-12036 (OWASP Dependency-Check) left the paper holdout (D-058): its NVD record (published
+  # 2018-06-07) cites Snyk's June 2018 Zip Slip disclosure (github.com/snyk/zip-slip-vulnerability),
+  # the origin of three construction subjects, so its origin group would span both partitions.
+  # CVE-2018-11762 (Apache Tika) left the paper holdout too (D-058): Snyk's Zip Slip list of affected projects
+  # (github.com/snyk/zip-slip-vulnerability) has a Tika row for the 1.19 fix of 19 September 2018, linking the
+  # same Tika developers' thread that the CVE's NVD record cites.
+  CVE-2022-25842:
+    role: paper_holdout
+    repository: alibaba/one-java-agent
+    mechanism: java_cwe_022_path_traversal
+    language: java
+    origin_group: one-java-agent-2022
+    related_group: one-java-agent
+    evidence:
+      origin_group: >-
+        Verified 2026-11-13: the NVD record (published 2022-05-01) cites the project's code and pull request and
+        Snyk's vulnerability database entry (not the 2018 disclosure); its own origin. Its project is not on
+        Snyk's Zip Slip list of affected projects.
+      related_group: >-
+        Verified 2026-11-13: GitHub: not a fork. Not prepared (D-029), so not compared for shared code.
+  CVE-2022-31195:
+    role: paper_holdout
+    repository: DSpace/DSpace
+    mechanism: java_cwe_022_path_traversal
+    language: java
+    origin_group: dspace-2022
+    related_group: dspace
+    evidence:
+      origin_group: >-
+        Verified 2026-11-13: the NVD record (published 2022-08-01) cites DSpace's fix commits and advisory
+        GHSA-8rmh-55h4-93h5; its own origin. Its project is not on Snyk's Zip Slip list of affected projects.
+      related_group: >-
+        Verified 2026-11-13: GitHub: not a fork. Not prepared (D-029), so not compared for shared code.
+  CVE-2022-32287:
+    role: paper_holdout
+    repository: apache/uima-uimaj
+    mechanism: java_cwe_022_path_traversal
+    language: java
+    origin_group: uima-2022
+    related_group: uima
+    evidence:
+      origin_group: >-
+        Verified 2026-11-13: the NVD record (published 2022-11-03) cites oss-security and the Apache announcement;
+        its own origin. Its project is not on Snyk's Zip Slip list of affected projects.
+      related_group: >-
+        Verified 2026-11-13: GitHub: not a fork. Not prepared (D-029), so not compared for shared code.

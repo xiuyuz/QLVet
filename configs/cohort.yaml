@@ -1,0 +1,55 @@
+# The main study's subjects (amendment 5; review EX-006 of the extra-targets branch). The Stage 7 evaluator's
+# prepared-subject inventory (subjects.csv, summary.json and their provenance) reads only these CVEs' manifests
+# under the shared $LWT_DATA_ROOT/data/subjects/manifests/, so a subject another checkout prepares there (D-075's
+# extra targets) never enters this study's report. The list is reports/subjects.csv at 29e2c5d (the evaluator's
+# inventory of 22 Nov, written with the held-out subjects skipped) and configs/split.yaml's subjects, held-out ones
+# included.
+subjects:
+  - CVE-2011-4367
+  - CVE-2014-7816
+  - CVE-2016-9177
+  - CVE-2018-1000850
+  - CVE-2018-1002200
+  - CVE-2018-1002201
+  - CVE-2018-1002202
+  - CVE-2018-1047
+  - CVE-2018-12542
+  - CVE-2018-17297
+  - CVE-2018-9159
+  - CVE-2019-0207
+  - CVE-2019-0225
+  - CVE-2019-17572
+  - CVE-2019-17640
+  - CVE-2020-17519
+  - CVE-2020-35460
+  - CVE-2020-5405
+  - CVE-2020-5410
+  - CVE-2020-8570
+  - CVE-2021-29425
+  - CVE-2022-22931
+  - CVE-2022-22932
+  - CVE-2022-23082
+  - CVE-2022-23457
+  - CVE-2022-25842
+  - CVE-2022-26049
+  - CVE-2022-26884
+  - CVE-2022-31194
+  - CVE-2022-31195
+  - CVE-2022-32287
+  - CVE-2022-34662
+  - CVE-2022-36007
+  - CVE-2022-3782
+  - CVE-2022-4065
+  - CVE-2022-4244
+  - CVE-2023-34478
+  - CVE-2023-35887
+  - CVE-2023-37460
+  - CVE-2023-41044
+  - CVE-2023-45277
+  - CVE-2023-45278
+  - CVE-2023-46749
+  - CVE-2024-23673
+  - CVE-2025-0851
+  - CVE-2025-46096
+  - CVE-2025-49656
+  - CVE-2025-53622

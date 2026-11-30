@@ -1,0 +1,62 @@
+{
+  "references": {
+    "trees": 90,
+    "targets_checked": 368,
+    "differing": [
+      {
+        "tree": "CVE-2023-35887/vulnerable",
+        "target": "sshd-sftp/src/main/java/org/apache/sshd/sftp/client/fs/SftpFileSystemProvider.java::SftpFileSystemProvider.copy",
+        "old": "absent (ValueError)",
+        "new": [
+          [
+            599,
+            671
+          ]
+        ]
+      },
+      {
+        "tree": "CVE-2023-35887/vulnerable",
+        "target": "sshd-sftp/src/main/java/org/apache/sshd/sftp/client/fs/SftpFileSystemProvider.java::SftpFileSystemProvider.move",
+        "old": "absent (ValueError)",
+        "new": [
+          [
+            674,
+            735
+          ]
+        ]
+      },
+      {
+        "tree": "CVE-2023-35887/fixed",
+        "target": "sshd-sftp/src/main/java/org/apache/sshd/sftp/client/fs/SftpFileSystemProvider.java::SftpFileSystemProvider.copy",
+        "old": "absent (ValueError)",
+        "new": [
+          [
+            599,
+            671
+          ]
+        ]
+      },
+      {
+        "tree": "CVE-2023-35887/fixed",
+        "target": "sshd-sftp/src/main/java/org/apache/sshd/sftp/client/fs/SftpFileSystemProvider.java::SftpFileSystemProvider.move",
+        "old": "absent (ValueError)",
+        "new": [
+          [
+            674,
+            735
+          ]
+        ]
+      }
+    ]
+  },
+  "variants": {
+    "trees": 69,
+    "targets_checked": 105,
+    "differing": []
+  },
+  "probes": {
+    "trees": 3,
+    "targets_checked": 3,
+    "differing": []
+  }
+}

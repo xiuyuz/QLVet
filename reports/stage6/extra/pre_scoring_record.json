@@ -1,0 +1,892 @@
+{
+ "at": "2026-11-24T01:37:11+08:00",
+ "audit": {
+  "opened_not_pinned": []
+ },
+ "command": "python scripts/stage6_freeze_manifest.py --pre-scoring --bundle $LWT_DATA_ROOT/data/stage6/export-extra --out reports/stage6/extra",
+ "dry_run": false,
+ "items": [
+  {
+   "files": {
+    "$LWT_DATA_ROOT/data/stage6/export-extra/assembly.json": "c4bf981c2633ced3e4d1e87ad4d89cb9ebba795ae1f2199faf86433efccd04ab",
+    "$LWT_DATA_ROOT/data/stage6/export-extra/draws.jsonl": "6456ac05a77044dfaf1a0408ff0dd91df49af1661322c204d3c4619e4d43f0f0",
+    "$LWT_DATA_ROOT/data/stage6/export-extra/targets.json": "c73856aa2dab0aa4ed6c111d0318b75c0935837e2b56afcd4989e5ca0304ad47",
+    "$LWT_DATA_ROOT/data/stage6/switch/CVE-2020-8570-20261124T013642.json": "4ad5e370da2b4d01a5f90697ca74fa3b41253e7650979e0ca290b894980b6d96",
+    "$LWT_DATA_ROOT/data/stage6/switch/CVE-2022-4772-20261124T013642.json": "0f9cee8f1d9e7b1f50cd0387481ec380e6ec6074e46e39ec767bd25f52c1e36a",
+    "$LWT_DATA_ROOT/data/stage6/switch/CVE-2023-37476-20261124T013642.json": "116c168cb211ed9ac85e410135e389668c80b5266c3a4d05d018a0675f1dc36c",
+    "$LWT_DATA_ROOT/data/stage6/switch/CVE-2023-40828-20261124T013642.json": "a7140f4bdcd129c808ecd332a69ba5cef130af79edecba868efc1c9b07fa3a51",
+    "$LWT_DATA_ROOT/data/stage6/switch/CVE-2026-40180-20261124T013642.json": "99b890e12dc783b16d7ff189e88de0fe40867ff51a46cf18e86d9200ecdb8d97"
+   },
+   "item": "assembled export",
+   "missing": [],
+   "skipped": [],
+   "trees": {},
+   "values": {
+    "at": "2026-11-24T01:37:05+08:00",
+    "cut": [],
+    "cutoff": "2026-11-24T01:36:42+08:00",
+    "cutoff_decision": "D-074",
+    "exported": [
+     "stage6-extra-kubernetes",
+     "stage6-extra-pf4j",
+     "stage6-extra-openrefine-untar",
+     "stage6-extra-widoco"
+    ],
+    "matched_compute": "retained",
+    "superseded": [
+     "stage6-extra-quarkus-openapi"
+    ],
+    "switch": [
+     {
+      "at": "2026-11-24T01:36:42+08:00",
+      "cve": "CVE-2020-8570",
+      "decision": "qualifies"
+     },
+     {
+      "at": "2026-11-24T01:36:42+08:00",
+      "cve": "CVE-2023-40828",
+      "decision": "qualifies"
+     },
+     {
+      "at": "2026-11-24T01:36:42+08:00",
+      "cve": "CVE-2023-37476",
+      "decision": "qualifies"
+     },
+     {
+      "at": "2026-11-24T01:36:42+08:00",
+      "cve": "CVE-2022-4772",
+      "decision": "qualifies"
+     },
+     {
+      "at": "2026-11-24T01:36:42+08:00",
+      "cve": "CVE-2026-40180",
+      "decision": "does not qualify"
+     }
+    ]
+   },
+   "what": "the assembled export: assembly.json (the switch records and their hashes, the exported schedules' freeze.json hashes, the cut draws, matched compute, the audit of superseded work, the bundle's hashes) and the bundle's draw records and schedule"
+  },
+  {
+   "files": {
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d1/arms.json": "e501e5d08ff9b8735546b3b1b3a3bf5fbaa34f6d5e228e0c939b68f681c4152f",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d1/controls/matched_compute.json": "b75b521eaf695bd9f1600cd9db5bbf7633959977e46bb08792775328fa715a51",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d1/controls/matched_compute.run": "ee60c94bfd2edf7d09a8524a4b809c5bf02f7bb5274c000425b481e790c8af07",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d1/controls/scratch.json": "24b248b7e0e44765e086d64aa85f70787d7c73af9e83a0ea4937af42a94ea6a4",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d1/controls/scratch.run": "28945ac7ca132f45a0d570255f8bd4593591240fc48d9283cfa0a32421fe4a4a",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d1/controls/scratch.runs.json": "a03059e9c2beca3f3443bf93ed61677b9ff66d51eb2bcf16cbe58e74da52a312",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d1/controls/simple_memory_stage5.json": "d4416866d549643cf4340655e574399e26748e53965510b494a5c9f642ab70cd",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d1/controls/simple_memory_stage5.run": "de8834bd9cc8383dd651cf49a4113e4dd1ad944d38e8b4142f0b8b31df32ffeb",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d1/factoring.json": "9c432e3af557606ac691b57a1e9325386e6f617b7a72c442eba7af69be784c98",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d1/factoring.read.json": "a44a868fb3ab9087af918743d88d9ae9c68536c8d65b26d8cda11e3670e06552",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d1/factoring.run": "b388e8fda4250756529a0e93d579b181760bcb8f9c0ffdbe611e5fee74b9f903",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d1/manifest.json": "6e175bcf98154f5811cfc4360d5d4ecaf951f3c2d2adb2ef7b185098b8b3ab24",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d1/offer.json": "1e46bcf69c7857f85d3461817014cb3882f1d7f93cec49fafc46c4fbed947d16",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d1/synthesis.json": "f44a5e42b27c876b451559c1fd802b7fb749ab4b4f1121aab2ad0dbd85417431",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d1/synthesis.run": "47e9dd3d35b82da2e0ae753804e8703f087f628d5b1a827fce7410e9680d7e19",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d2/arms.json": "0550d53d1fa9f75472952672d4a09fc612a6e6a60419d806976c2852d00afbdf",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d2/controls/matched_compute.json": "4fe181ff11c3289cbc15877502514479f09508e88cb867831b0fe8d33a3ea353",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d2/controls/matched_compute.run": "b8c25c43f3beca44a3ed99d3eb10cb6591c5ce0f90e4c515bd1575061229768d",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d2/controls/scratch.json": "c7589a08cfc7132a129e06a957e86b45f306e621e3b8cd6049f82526b23b04ae",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d2/controls/scratch.run": "06aaa1af5c50f3204d8b3a1be224bdfa9b5ffdf69bfedcc6a175200c50a80655",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d2/controls/scratch.runs.json": "601e57c3d9213b944fe57ac61a340c0bbbb5a5a1ff4f6a335e971fb70848e0ca",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d2/controls/simple_memory_stage5.json": "7a19abf84f7d41c91ae36fdbf52a61082b35776953e72160e77fe5fb385e9f60",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d2/controls/simple_memory_stage5.run": "1abb2775b49b51bb76095262f79a3a4f06e78d26d8f77dab0fd7aee845f35bbd",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d2/factoring.json": "9596b92266a27e159e117fd64c47a78ddc197c385d8a75458be2d2416d78f102",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d2/factoring.read.json": "a67f4d381774f6a79fddcbf741289d902455b1638add7f2dc31f210abfad6369",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d2/factoring.run": "e848fa74e61e53eeffeda72bc8661a7649179770ef2a63d51fa2e778f658bb10",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d2/manifest.json": "50eb5afc2626f0aac79cb5f6262232d80d607db8cb3b003a7d89746fff5fdc8b",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d2/offer.json": "cd3b098feedb9e04f24d8fc54c5b7cfd1f6e093f021442ff14023c749c7f72f6",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d2/synthesis.json": "071b11307f6142e5d47c43d4b67cddafaf07cdc8f683e45c14b9d75a4b6f90a6",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d2/synthesis.run": "3d38633cd61069c0c6e4dcfb31db82c34bda2ba0b9920fd28d00ae4c07e0e2d0",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/freeze.json": "5e2584292cb7d24fd4790ce6a97b67c8e8aa68b28dbc9ddec8af579a422cd7e6",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/schedule.json": "e89210234789e4d01418d0c7bed00543286bd5702144bb5fd5d1cb5a65fcf4ea"
+   },
+   "item": "schedule stage6-extra-kubernetes",
+   "missing": [],
+   "skipped": [],
+   "trees": {
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d1/arms/builtin": "6a020b85f7a78de23514fea09dc49e86cb104f488ffa4c5dccd98863fd049b9a",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d1/arms/hand_written": "c7bb22b8b1aba26740329e996a0e84782d7ef44c9928f5a2ea083dceab313b9f",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d1/arms/learned": "528231c5120b2dfb0b89e35042979ca1ea43e2fefbb9c7a7582607e9d5cf3994",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d1/arms/learned_no_conditions": "223fc0232de6fbf147e192e1924f4b3154e084e71aa7a84a455bb9a50b40351e",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d1/arms/none": "770d6c92a42b1eb3d02d5a27ff596987b21d0b85a2061adf83ae59da268986d2",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d1/arms/simple_memory": "35489b213639159dbd0e4e9615847f3657d055291b985a6eb162b74ce10b35c8",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d1/controls/matched_compute": "691483e3032989cb9f4bdc5b8412c951a6559b558e17f566c4cd2e858f595ab5",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d1/controls/scratch/arm": "4ddc40e9affb84d707685e9c6b3f988cf0f2cfb2af0abee76d339256d0cfb064",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d1/controls/simple_memory_stage5": "a842aeb9823a8dfaa651c9d5a6660f3c31c1fe15c18e541f3a26d4bffc22a922",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d1/offer/consistency/entry": "528231c5120b2dfb0b89e35042979ca1ea43e2fefbb9c7a7582607e9d5cf3994",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d1/offer/consistency/none": "770d6c92a42b1eb3d02d5a27ff596987b21d0b85a2061adf83ae59da268986d2",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d1/offer/entries/CVE-2018-1002200/calls": "d7b02cf71e46715b3f3a293f0e1d0ca1f3c83c6e3ed9ab318648a5dead9f9ee6",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d1/offer/entries/CVE-2018-1002200/entry": "528231c5120b2dfb0b89e35042979ca1ea43e2fefbb9c7a7582607e9d5cf3994",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d1/offer/entries/CVE-2018-1002200/operation": "a76ca466bfb38450367215e9369dfc5918ad355a1df7cd4bdac4c3c586aa5783",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d1/original": "691483e3032989cb9f4bdc5b8412c951a6559b558e17f566c4cd2e858f595ab5",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d2/arms/builtin": "81d57c39d813842f07d99d3140edef72e3cd9d3bdfcf6cee2f42f6e39954f2cf",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d2/arms/hand_written": "cd5eb068f4b7886faad02272bcf9c5655623d6bd752ec9570255a2f40a6b11c4",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d2/arms/learned": "92bacd2952b0482fe8b443efb7661c95fc6f1d0b62d09166924fcb2c8657a413",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d2/arms/learned_no_conditions": "36ee4811fb44941250a2d5c4f9387d5090369a6f4c1eda984b2d088f06e87741",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d2/arms/none": "c8b4b50f3193efb3a1070d59ef3c4bd0c7878b1389f7ef2ce60153d331e497d8",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d2/arms/simple_memory": "03f538e8f29dfea09ca5d97eb64168a71abac6dc4395d5b187a70a6ed5df8e1b",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d2/controls/matched_compute": "3cb069236005dc0ccfef93738184ff7bf06d1c47bc4172ad6997052cebb5784a",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d2/controls/scratch/arm": "aa4ea6c231d37564c6321c5542d4a2cb01fc569ce60a078e6e20d98d6ea445d8",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d2/controls/simple_memory_stage5": "ca343b3b803c3379a821e877d5115e323c785dd9b175e2587d5e45030e44bda9",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d2/offer/consistency/entry": "92bacd2952b0482fe8b443efb7661c95fc6f1d0b62d09166924fcb2c8657a413",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d2/offer/consistency/none": "c8b4b50f3193efb3a1070d59ef3c4bd0c7878b1389f7ef2ce60153d331e497d8",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d2/offer/entries/CVE-2018-1002200/calls": "d7b02cf71e46715b3f3a293f0e1d0ca1f3c83c6e3ed9ab318648a5dead9f9ee6",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d2/offer/entries/CVE-2018-1002200/entry": "92bacd2952b0482fe8b443efb7661c95fc6f1d0b62d09166924fcb2c8657a413",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d2/offer/entries/CVE-2018-1002200/operation": "a76ca466bfb38450367215e9369dfc5918ad355a1df7cd4bdac4c3c586aa5783",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d2/offer/entries/CVE-2022-4244/calls": "ed4b73cd5d98856c7e4aec78156544c5665c56d9b67c3edfc310b979ac4f8e8a",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d2/offer/entries/CVE-2022-4244/entry": "a3f73318644e0fbea996dac1a6e90aaffc7086e81b4c20d79391fb8388a89e66",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d2/offer/entries/CVE-2022-4244/operation": "a76ca466bfb38450367215e9369dfc5918ad355a1df7cd4bdac4c3c586aa5783",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-kubernetes/CVE-2020-8570-d2/original": "3cb069236005dc0ccfef93738184ff7bf06d1c47bc4172ad6997052cebb5784a"
+   },
+   "values": {
+    "cut": [],
+    "draws": [
+     "CVE-2020-8570-d1",
+     "CVE-2020-8570-d2"
+    ],
+    "query_packs": 33,
+    "role": "exported"
+   },
+   "what": "the effective schedule, the terminal draw records, the factoring-diff dispositions, the offers and every exported query pack (the draws' records, run ids and query packs: original, arms, controls, offer checks)"
+  },
+  {
+   "files": {
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d1/arms.json": "33a0fc583080ea675ffa63c92e4dc1f24143a607358f5c8260d890628439b99b",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d1/controls/matched_compute.json": "8c3df0fb649ee4e5d76d6b654f5b82c7086445171ab69da66ccec58236656bba",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d1/controls/matched_compute.run": "8e280140a4c94b2dd9addf2141d608645ab5e204e0541dc79e8c1ae411ff0f69",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d1/controls/scratch.json": "9d87d2e48b6674c8480cca7b121c9b146d00bc52f7b442d00198b0757adc382c",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d1/controls/scratch.run": "386dd8076e11ea7eeb251bff050c695f7b9d0b03c1a0e6283dabcacd24cc9730",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d1/controls/scratch.runs.json": "3c72559fc87974b0df4374dd91e40d01774d6c76caa7d5c6ef14afaa98e9f7c0",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d1/controls/simple_memory_stage5.json": "c76a5a78b6ac5b5a2f89b9fd6dd08eafd72c0fdf73a645a18b9d137484ed8517",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d1/controls/simple_memory_stage5.run": "32d1ca825b4fe915286fb7197602606b387bdd95e7f056ac2ba1c320c4d24b9e",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d1/factoring.json": "4b71858eeb2ee604e60501d92a58ffb6c8be43cfd9cd3337230d8a5f396b72ed",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d1/factoring.read.json": "0422359f891fc82f9a0a3ba12f7e09ac5683d33f6eab8038962d0762f752ab7c",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d1/factoring.run": "c87ee0b55f981f8660f2e49357ec881ac1964bc00a7b923d581d3dd3b5bd1ec5",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d1/manifest.json": "819d61c4f68550b8aa744af0f3e3098397c4ea9c3ed12c195673bf0b425b6836",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d1/offer.json": "4fbdca024c06695e60ea315d823c3dbc202d82a90e6d8245d54d218d4d28ed45",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d1/synthesis.json": "b78b8f87ff64729982f31865c7bffa3643a294f1edbf99ce65447b0206c17260",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d1/synthesis.run": "bd583d5ae04dd3b8eba0829e33c05e0d2ffae294ec1bd2a11bcebc759472e9ce",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d2/arms.json": "71602823f135d84e3a99b9e0f6dba83d4f124d366b2cd385c1364b7037c802f8",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d2/controls/matched_compute.json": "64a2886424d1f0bc1715cc34ad32a9e444497b42634e86ccdd7fa1f52048e39f",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d2/controls/matched_compute.run": "9f57c5d8bc9ca78c4ce8f63960668f9c1da9a1e2389a55703fb546c7d56a815d",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d2/controls/scratch.json": "79c46088cedda486d33e42a1be19f31d45bfb07c00b2c395bb7a106a7b293591",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d2/controls/scratch.run": "f11cda13c85ed5dfa1047909eb22a59363ff311372bf3ec95322d9fde53f481c",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d2/controls/scratch.runs.json": "80cf5ee902021d515001750c8edcd8b8b09d5de1e2e25a3b028f137af481845d",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d2/controls/simple_memory_stage5.json": "6e8dae95c9bbdd04a543ae518a7d4c6838f12a4c9b6d1f4ff9fabafc67f7beb0",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d2/controls/simple_memory_stage5.run": "4ae0c8874dd5fa624980dfae9a84becf1ea9e57b1ef9b8f259af91f5895fa817",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d2/factoring.json": "ff60928e1987e78c1b72d7828a7fd82851aed2df07c3931c6163b3fe4a480550",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d2/factoring.read.json": "2b2ff739f23e02b74f997965860e057d1f38740afe924410085aec5dcfeaa99c",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d2/factoring.run": "ffc8d57cebbed3b0bcbe510d8b0ea3969c9d5240b19e37569a99a7d3fb1893e0",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d2/manifest.json": "8ba53331267660cc142d613a11f4c3facee2fabe9254576439d8008ed5554650",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d2/offer.json": "6d7b5791935de234820c3b502ccf152f42d4bd0f1fca8ee7eb12d05c72644c80",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d2/synthesis.json": "fe977915c7221397a7a4c77a26e61f245943753c19fc0284587b50035cd38b98",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d2/synthesis.run": "c0c7e8fe1de928138f4dd45d0a255611571e9a24ebaed753a3166a481788f781",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/freeze.json": "1d0232a0e906863ca7ce1357d550f3ffb14084985af28aba412cad92ccd9b201",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/schedule.json": "2ea75104c4cef7730395b6a5191856b74e09d979e812bf42ece624d91c08860a"
+   },
+   "item": "schedule stage6-extra-pf4j",
+   "missing": [],
+   "skipped": [],
+   "trees": {
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d1/arms/builtin": "73b7d5fd88e27585e3a01ea777700bff18c6371b8a10907b9f346fdbbfabee0b",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d1/arms/hand_written": "a81ae4c5de9b551b6476fa006668862447cd2af1c20f1c9b44cbadbb315ee869",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d1/arms/learned": "db7302261fd0eba878a9d1e50e7b2e0287fd4de093f4aee41fc7c163e401b6f5",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d1/arms/learned_no_conditions": "b9fc5813dca15b8ba8456cc0f373f6f9fb39d7620535a5091d7fab60a29dd6a0",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d1/arms/none": "41e60a7edb152f7a958d900e130ac180e49aec8d1cb0fb4faf60428cd45646f9",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d1/arms/simple_memory": "6fba0b259edfa52cdfc7a639f6e83a70433858770a590d8ab2629182a9b89bd5",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d1/controls/matched_compute": "9998492c5a544b72ad334a632e45aa8e3cf94630b26712068e431dfa12eadbc8",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d1/controls/scratch/arm": "3ce5b3c2492ba24c2527110ebd9be9dffd7dee3cf9063d9e1a59c0a29bd7faf4",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d1/controls/simple_memory_stage5": "db4ad411b7d433ad65b9582d4202577e2990b1bbd27b22f5a535ed4eac8f29d9",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d1/offer/consistency/entry": "db7302261fd0eba878a9d1e50e7b2e0287fd4de093f4aee41fc7c163e401b6f5",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d1/offer/consistency/none": "41e60a7edb152f7a958d900e130ac180e49aec8d1cb0fb4faf60428cd45646f9",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d1/offer/entries/CVE-2018-1002200/calls": "d7b02cf71e46715b3f3a293f0e1d0ca1f3c83c6e3ed9ab318648a5dead9f9ee6",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d1/offer/entries/CVE-2018-1002200/entry": "db7302261fd0eba878a9d1e50e7b2e0287fd4de093f4aee41fc7c163e401b6f5",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d1/offer/entries/CVE-2018-1002200/operation": "a76ca466bfb38450367215e9369dfc5918ad355a1df7cd4bdac4c3c586aa5783",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d1/original": "9998492c5a544b72ad334a632e45aa8e3cf94630b26712068e431dfa12eadbc8",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d2/arms/builtin": "0fa9d9725fe2e1993c7c46c3934ea5baa54ec7fd1ec87d932a48e7d0a397c41e",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d2/arms/hand_written": "896bfec9c5cd9891bedfeeef8873ce7c92c569177ba2e39d1850777ab64e7505",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d2/arms/learned": "e5d0d6d7c2af25ed0c49148a7fe3fceb039562924d6334e356d59bdcc886845f",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d2/arms/learned_no_conditions": "4919cf55d56ced656673ae1ac3cda5bf63facfdaf2024b92d274b762a4b79551",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d2/arms/none": "8b33e8ac5191ac905252fdd67360908bbc2bb106e58389b519af80525f12f91c",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d2/arms/simple_memory": "24218df2eaaee92d1adfdbd5bdf65c554ca901dfac956a7356b84f09d7e1c9c3",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d2/controls/matched_compute": "a085f2f502504215dd764701cf89fe82f053cc3280ff3ba942339659271ec831",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d2/controls/scratch/arm": "34f35feb63931cef1e9a87707a648b457681d075648086a3cabf4a8d5cb3e7e5",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d2/controls/simple_memory_stage5": "46823e51b50ec9b22c2d4952a22ffc70bf7f21219bde15c77b6c77b3dd999374",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d2/offer/consistency/entry": "e5d0d6d7c2af25ed0c49148a7fe3fceb039562924d6334e356d59bdcc886845f",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d2/offer/consistency/none": "8b33e8ac5191ac905252fdd67360908bbc2bb106e58389b519af80525f12f91c",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d2/offer/entries/CVE-2018-1002200/calls": "d7b02cf71e46715b3f3a293f0e1d0ca1f3c83c6e3ed9ab318648a5dead9f9ee6",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d2/offer/entries/CVE-2018-1002200/entry": "e5d0d6d7c2af25ed0c49148a7fe3fceb039562924d6334e356d59bdcc886845f",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d2/offer/entries/CVE-2018-1002200/operation": "a76ca466bfb38450367215e9369dfc5918ad355a1df7cd4bdac4c3c586aa5783",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d2/offer/entries/CVE-2022-4244/calls": "ed4b73cd5d98856c7e4aec78156544c5665c56d9b67c3edfc310b979ac4f8e8a",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d2/offer/entries/CVE-2022-4244/entry": "65098a9ccc97d7ac600569794ddc8da9b13cb77a223f48e0c6b38fb9b5867cc5",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d2/offer/entries/CVE-2022-4244/operation": "a76ca466bfb38450367215e9369dfc5918ad355a1df7cd4bdac4c3c586aa5783",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-pf4j/CVE-2023-40828-d2/original": "a085f2f502504215dd764701cf89fe82f053cc3280ff3ba942339659271ec831"
+   },
+   "values": {
+    "cut": [],
+    "draws": [
+     "CVE-2023-40828-d1",
+     "CVE-2023-40828-d2"
+    ],
+    "query_packs": 33,
+    "role": "exported"
+   },
+   "what": "the effective schedule, the terminal draw records, the factoring-diff dispositions, the offers and every exported query pack (the draws' records, run ids and query packs: original, arms, controls, offer checks)"
+  },
+  {
+   "files": {
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d1/arms.json": "262cffa76a2bd83e1bc38763038a85c9fa7b4d794fec95885eb986aba5d4d8da",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d1/controls/matched_compute.json": "6a6c76a46270b7c2eec4fe925d128f852013cc4e3c52fd8a0c4406333bfe18a5",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d1/controls/matched_compute.run": "20eb080bd235f7f2746bb5a9ec20ba5beac9f7e1bd8d3e1d511e2df363fcfff5",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d1/controls/scratch.json": "1bfc4344038a5c43f54b5ac91ee61b74e8af65e0effc8f3700ee743b0c2c8d93",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d1/controls/scratch.run": "c5b27c09b5bcbe1624d036a92ff87f96cb2bbe20afa556a81124d4ede868e535",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d1/controls/scratch.runs.json": "65d85dc3ed67ed266056869cfe79117081209840b412c6464b140263965d65ba",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d1/controls/simple_memory_stage5.json": "01b0927673263b2fdb79b926e6c90f0332977b599633b2555b28d32d869a7c41",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d1/controls/simple_memory_stage5.run": "c25087b4752817d9f46783aba49570c1a3e64e73406a4aa635a45ff11504e697",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d1/factoring.json": "16d0e5222e5ac88916b11aa6773f85bc82aad0b9eb367243d6ff1861d0884cab",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d1/factoring.read.json": "74ad1f68f45f4598208cbbd22bc7abbdf601a650bfa23b091453034222ae6476",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d1/factoring.run": "372f62848c7e73968c81c4ca2b39cd405ea79f3281fefabc80f48d0e8f7903d7",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d1/manifest.json": "cd3c8e4dc7cc4bd0e5547816e9a80559bfb13bdf04156830694c6f6616f44af1",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d1/offer.json": "a9203d99f281ddf294bc144122b8a3fffcb2a8ee2116d319a6558d5b386bef82",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d1/synthesis.json": "1f01a1f2f39d0fc4153e64aa4d70be56618e7b4604dc406cc300e2a76e634c13",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d1/synthesis.run": "bddd4069826588d5171ef1f8f336bf2ccdd9ce8c1800b25a1ca22bdafefacc9d",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d2/arms.json": "0f8f335fd87310d17cd7b527083a65b198707cb79b1117e37b5b5a6f9949ab80",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d2/controls/matched_compute.json": "c1b64bfbf2b5a3e55c2f7884f1bf7b63eb6fa5e87001a7dfaac32098cb85f958",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d2/controls/matched_compute.run": "5326d82ca18366b08c6023e967dc8b97fc20165a8e3d58cefac601085ac00bfa",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d2/controls/scratch.json": "01888e26a612ca4f6c058975ce65c09ddfe62db7132fdc9f96198fc061af470b",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d2/controls/scratch.run": "921ca9fb275bf69ee9592211c96e09931306329829f57a1023b9435a38acf677",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d2/controls/scratch.runs.json": "5a520b942a6ef74748e90230688539ab296b9e0dbc61187a75d8e256eb718031",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d2/controls/simple_memory_stage5.json": "190503080b838bbc2a87ab36d7cbe71e49ad8e0cef147d99ac459f1dbea4cb47",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d2/controls/simple_memory_stage5.run": "d9f5d57c9819ab87fa6b46985613ac011780bafb4bf3a5776374813c738ca526",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d2/factoring.json": "0975707bbaf6712a79a23b4ddf606ea2989894488a256db41013c0ccead498d9",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d2/factoring.read.json": "550ecd62e3a1902cf3df82ab01d0fa8576c28b37d2e295bd8513aa046c4017c1",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d2/factoring.run": "7195a78ec9fa041922a92b6c533420d972826271d93aa6f35c5acf6b03da6ba7",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d2/manifest.json": "ae0cd961bd6948f1e382ebb74cf3af5bc83284c408baa4a615d08573abcc24d7",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d2/offer.json": "1090c1353d781b499d5879b5ebad2ab483cad74604fb6cf5d2aa563d00352fd3",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d2/synthesis.json": "1c57f7d659f23e7d86d101371a6ec4d5377d12316a31126bb7b2b110b301c23f",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d2/synthesis.run": "f4da996c06ad70c14a453cde63210846a113b588916ee1da06c3cf06266d5995",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/freeze.json": "5bc44aa4771acbab2465b6f5343cad4d8ac4cd400178fc1ec7aca813825e9d54",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/schedule.json": "666e54846815f0787a35e1aaf52b9e450e810cb2f33f4f185f60eca2af318ed6"
+   },
+   "item": "schedule stage6-extra-openrefine-untar",
+   "missing": [],
+   "skipped": [],
+   "trees": {
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d1/arms/builtin": "dabb5948a41c8061e12b00dbb45292c1577e788283f596ad157696af98297097",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d1/arms/hand_written": "e3402631975b536ed6ee7dce13479b819c0f45b6a195bc64a7010ead3b6452c9",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d1/arms/learned": "a9cf9332cb7bf6cba0dd385a1cb123d399074786834ac1a6f2612f224b63780d",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d1/arms/learned_no_conditions": "9d04cb74063a762507139a834e1052798e5a192373d54b56e55581f27d88985d",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d1/arms/none": "a12a05ee7aa2f2ded0cae1e2e5efb8e5864631615ce76f52701ec7236073e547",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d1/arms/simple_memory": "32469a21420b618b40356fce95748f38719a456e50ff79083c72c334cb717854",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d1/controls/matched_compute": "af4ebfd6aeb0e33ed7f309bfc1c291d5e0239d1cd46a2befe4ec5b64f215382b",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d1/controls/scratch/arm": "fbdc7a1916966286fb15b5e6301112bb8758d791b71c5dbb7151aea34ed75d27",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d1/controls/simple_memory_stage5": "c447b911e90d6e2c3233ff6bcef26990501b9e4262de9f5dc3c9fc089a28639e",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d1/offer/consistency/entry": "a9cf9332cb7bf6cba0dd385a1cb123d399074786834ac1a6f2612f224b63780d",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d1/offer/consistency/none": "a12a05ee7aa2f2ded0cae1e2e5efb8e5864631615ce76f52701ec7236073e547",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d1/offer/entries/CVE-2018-1002200/calls": "d7b02cf71e46715b3f3a293f0e1d0ca1f3c83c6e3ed9ab318648a5dead9f9ee6",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d1/offer/entries/CVE-2018-1002200/entry": "a9cf9332cb7bf6cba0dd385a1cb123d399074786834ac1a6f2612f224b63780d",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d1/offer/entries/CVE-2018-1002200/operation": "a76ca466bfb38450367215e9369dfc5918ad355a1df7cd4bdac4c3c586aa5783",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d1/original": "af4ebfd6aeb0e33ed7f309bfc1c291d5e0239d1cd46a2befe4ec5b64f215382b",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d2/arms/builtin": "9474dbdddf37b8c7c0738e6766cf4b3cea0e21bf9f803704d8be77f978ea64ed",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d2/arms/hand_written": "8b04926d9eac5ddc1148293e898fa450ab2439c54dd5387ea43b633bade1fc9a",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d2/arms/learned": "4c63df89d297d4c0df1ae813b9ed8c276a93451f3aa2a956149093fac5190a7f",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d2/arms/learned_no_conditions": "086e5e204a954547701ce436c7d92b8a2c73933e4f9ebed14542dff136067278",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d2/arms/none": "23aeeeedb0c00302d2c2d5d15a2602e9e09102cc0539f744702bad8409b0c90e",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d2/arms/simple_memory": "4c381d59bf0278f17a6defae5be9e0636c053b0b39182b48e066f8d56f44ee99",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d2/controls/matched_compute": "4c61e4a86e3d597916059a74586bfd2070b06ad76830096189c5e621bb3cee2c",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d2/controls/scratch/arm": "f009e91c65be1467bf23ab5177fbc09e4335207256acdab83ac478fd2e6adfd6",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d2/controls/simple_memory_stage5": "a5e69a98218471539466659406eda71dae749e4146b82038422279bc97be5021",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d2/offer/consistency/entry": "4c63df89d297d4c0df1ae813b9ed8c276a93451f3aa2a956149093fac5190a7f",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d2/offer/consistency/none": "23aeeeedb0c00302d2c2d5d15a2602e9e09102cc0539f744702bad8409b0c90e",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d2/offer/entries/CVE-2018-1002200/calls": "d7b02cf71e46715b3f3a293f0e1d0ca1f3c83c6e3ed9ab318648a5dead9f9ee6",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d2/offer/entries/CVE-2018-1002200/entry": "ae4503e2469ccbc862952ded40bc75fe48f438399ed34f01fa94d1e19d0981ce",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d2/offer/entries/CVE-2018-1002200/operation": "a76ca466bfb38450367215e9369dfc5918ad355a1df7cd4bdac4c3c586aa5783",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d2/offer/entries/CVE-2022-4244/calls": "ed4b73cd5d98856c7e4aec78156544c5665c56d9b67c3edfc310b979ac4f8e8a",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d2/offer/entries/CVE-2022-4244/entry": "4c63df89d297d4c0df1ae813b9ed8c276a93451f3aa2a956149093fac5190a7f",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d2/offer/entries/CVE-2022-4244/operation": "a76ca466bfb38450367215e9369dfc5918ad355a1df7cd4bdac4c3c586aa5783",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-openrefine-untar/CVE-2023-37476-d2/original": "84daa0fe704665060af387718508312d224ed7537f389b5580d566e8e9ff97d9"
+   },
+   "values": {
+    "cut": [],
+    "draws": [
+     "CVE-2023-37476-d1",
+     "CVE-2023-37476-d2"
+    ],
+    "query_packs": 33,
+    "role": "exported"
+   },
+   "what": "the effective schedule, the terminal draw records, the factoring-diff dispositions, the offers and every exported query pack (the draws' records, run ids and query packs: original, arms, controls, offer checks)"
+  },
+  {
+   "files": {
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d1/arms.json": "9fab46cbf6b90fe01a38a0c9ecb858b21ee1301ab5fa5f090952242a787caacb",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d1/controls/matched_compute.json": "620ea22d0ce08d174eb4d079bd4a5a3ab20173cdc90396bf8540186b62c77514",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d1/controls/matched_compute.run": "852a5894f2039b62a7ccfff6add4ad5fd476d48791cdab0fc9ff96cb64088ed2",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d1/controls/scratch.json": "c9487a41d30173e04e522f712a22f0afe36e9000cad4e8621ea56ac7c9544361",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d1/controls/scratch.run": "0683a09805ace5a825b7252b08dae4f38b1a28df427000a4221475f30f1a1f76",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d1/controls/scratch.runs.json": "7fa515bbbaae760d491297845be7f37b8113b971d23362678a30d834cdcf6080",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d1/controls/simple_memory_stage5.json": "1eb191c1db8ec7bce3dd72f1a178e94d3182740382e6365fad0439d8b628cad5",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d1/controls/simple_memory_stage5.run": "07f6c30ed6871edf8ddc8ebb0f4e4288a6abd0233adc6fc896423ff6a5c5c95d",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d1/factoring.json": "49814cc1b31a7bfd6980caafdf01e8a03513f9418541405e02a05391f74a9f33",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d1/factoring.read.json": "64266fb49167b4b657ce5ef0e045ab94eaaf6c50bb5f9fdb46f9edcf0195252a",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d1/factoring.run": "a91060c748cd3019ae4c9c0a194fd34540287b2363e3678b6bd80542b145bb85",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d1/manifest.json": "50a34a2db833d7b5a30d6c05652ecbdd4305ff2d0845d79f72154bd366d200e7",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d1/offer.json": "28a688482ed5b9b75578f815d6e5708a538a57a66dc40796b8010aefb7bad24a",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d1/synthesis.json": "14d4cd93930a634af4038497956f0bc3db03240a5ab7ff90c28b8557ad1dd732",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d1/synthesis.run": "b2b8be31f686e01232200d4b5814ac176311f569f8959d971c85e18aa0499434",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d2/arms.json": "72bab90d18cc5007701399434290776740d6908a59f406213d41774bf8fcfe8a",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d2/controls/matched_compute.json": "2c6c960512fbe59227a32e1742718881a646da98e37c80a5548af8198aa54790",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d2/controls/matched_compute.run": "f833dff1310af89d5d796a993af1c3d599f684d32aaa0c43bfef186efba34135",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d2/controls/scratch.json": "7f0601a5fc8198b13a45c2e5aba84a1695d01053b45e5b8bd7771217f620b355",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d2/controls/scratch.run": "85423c6e40898a54b126aef5b14ff0c642156efc2a03ea0fdd9afd4c8979d099",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d2/controls/scratch.runs.json": "3b2a6e045275dd2b87c376ed52572cbaea2df3128688236b2a335c4de390bebc",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d2/controls/simple_memory_stage5.json": "18193c8921c925f5b23bf5862ca030cb4f5f1f03d357a42d23142cd8ec9ae60e",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d2/controls/simple_memory_stage5.run": "1f7c04033e74900a70bf7d37933faffa3d4eb6ef22783a2323a81a25341e60ea",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d2/factoring.json": "a4d58a9a368a7192f8e84933accb370364fe3941888887cb5502492c044a58cf",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d2/factoring.read.json": "20a6269c2d40cb6a57545033ba428ab787f3f06a0515e04e2327e2d58b82ad35",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d2/factoring.run": "495e0d1a8eeca6c05d19be10f83a42741ab2f0e60de09a2f1e29273ba33cc7ff",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d2/manifest.json": "bc7fb01ed78f53d17e6bc1886e731b7059ed935ff6cb253a97177bf919908dbf",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d2/offer.json": "086d809076ee356a281bbb62183aa95fbf7a9825035587f364700b7a650622f4",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d2/synthesis.json": "7e88bec3fb6b6fb6de70b611030c9e5a6ef6abf5e4b06d8b84b241bbbc60ba74",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d2/synthesis.run": "6518ff0b2a3149a584399244a45bcabeef2bd4f723fe04efc8560a924f7b84f7",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/freeze.json": "56801402856a3c424f82e680a01d647d059102bbf176b1a2cad263dde4969c41",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/schedule.json": "701b415f3eab82de4dec9511cc770bc71a10dbdef36f319b168af777660e176a"
+   },
+   "item": "schedule stage6-extra-widoco",
+   "missing": [],
+   "skipped": [],
+   "trees": {
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d1/arms/builtin": "637df63b39b1061a2a4db2aec75868c5fa21fddf907ef0fd9955fa9201b181bb",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d1/arms/hand_written": "84c81e59bc710e087fced71a16729ad6fcdae91b513403a5da499e6f13343e93",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d1/arms/learned": "778c5ddd3db5b0b9b558cdad4544f02dd69ba453433ae4c7a11d2d60a675993c",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d1/arms/learned_no_conditions": "26fe80d6e20ecf5db02d5a974faab07cafbf91750b61d9bb38c4c38eed181009",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d1/arms/none": "07efa0662e268df7369fbf8c35ccab527110f4e1d5052e466242060f22a94f1e",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d1/arms/simple_memory": "88d5f0b9f175d7a4325fb8a3e947f4eb11acb1b0d066c57c7d1f521885f930ea",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d1/controls/matched_compute": "8557137babc5dee9d06f8af766921948e5ac8b43b10303035990f095d2deeb93",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d1/controls/scratch/arm": "0176ed5543f115d1328fa9af2dbfef4b5b83bbc27960b2a4d59019577599b367",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d1/controls/simple_memory_stage5": "4294ba8a8c58770007bc3b371d61f9c9422f11860c07d66ce09651e2fe149a14",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d1/offer/consistency/entry": "778c5ddd3db5b0b9b558cdad4544f02dd69ba453433ae4c7a11d2d60a675993c",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d1/offer/consistency/none": "07efa0662e268df7369fbf8c35ccab527110f4e1d5052e466242060f22a94f1e",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d1/offer/entries/CVE-2018-1002200/calls": "d7b02cf71e46715b3f3a293f0e1d0ca1f3c83c6e3ed9ab318648a5dead9f9ee6",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d1/offer/entries/CVE-2018-1002200/entry": "778c5ddd3db5b0b9b558cdad4544f02dd69ba453433ae4c7a11d2d60a675993c",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d1/offer/entries/CVE-2018-1002200/operation": "a76ca466bfb38450367215e9369dfc5918ad355a1df7cd4bdac4c3c586aa5783",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d1/original": "8557137babc5dee9d06f8af766921948e5ac8b43b10303035990f095d2deeb93",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d2/arms/builtin": "82d24b25dd2c1bc88dd1ab52d7ae8e08c303b6c6a95eb9e9138571ad19f4ee8c",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d2/arms/hand_written": "67e931a6ef2624147c20f73cad835eaa43980feeae44ac1a1bd45a2b4b95a5bd",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d2/arms/learned": "b6d8232bc6f280d7ed195bc1d6c6aa0113f9a4db66449ee2cc43abb6da961f0f",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d2/arms/learned_no_conditions": "1b37564293a2e76a91df40176af37a6b81fd8b427c05cf454380b098e2a7f14d",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d2/arms/none": "3353530861fe875f23193947cd346a64234e13df18214c3509b64b9db81bf625",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d2/arms/simple_memory": "6fd6f18a3762be481d64ab469890876d649cb58b2cf4f6d5f80e94860b934eeb",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d2/controls/matched_compute": "a6d934013aed8ed849a20b455018ea8bfd4d3dbacb8db51a1ec442d26eb498d6",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d2/controls/scratch/arm": "d5fede589da930541c7dbe0891673843a99bf9a9998a0d49c5e57645dd0e279e",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d2/controls/simple_memory_stage5": "b9a26f176fe522621956cd81201741810a0e736374a09fc0768ac6310ad028de",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d2/offer/consistency/entry": "b6d8232bc6f280d7ed195bc1d6c6aa0113f9a4db66449ee2cc43abb6da961f0f",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d2/offer/consistency/none": "3353530861fe875f23193947cd346a64234e13df18214c3509b64b9db81bf625",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d2/offer/entries/CVE-2018-1002200/calls": "d7b02cf71e46715b3f3a293f0e1d0ca1f3c83c6e3ed9ab318648a5dead9f9ee6",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d2/offer/entries/CVE-2018-1002200/entry": "1f936df9562c690d0f25d5904e0c5c0891790d379c7b57573af621df3a42c3e1",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d2/offer/entries/CVE-2018-1002200/operation": "a76ca466bfb38450367215e9369dfc5918ad355a1df7cd4bdac4c3c586aa5783",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d2/offer/entries/CVE-2022-4244/calls": "ed4b73cd5d98856c7e4aec78156544c5665c56d9b67c3edfc310b979ac4f8e8a",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d2/offer/entries/CVE-2022-4244/entry": "b6d8232bc6f280d7ed195bc1d6c6aa0113f9a4db66449ee2cc43abb6da961f0f",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d2/offer/entries/CVE-2022-4244/operation": "a76ca466bfb38450367215e9369dfc5918ad355a1df7cd4bdac4c3c586aa5783",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-widoco/CVE-2022-4772-d2/original": "a6d934013aed8ed849a20b455018ea8bfd4d3dbacb8db51a1ec442d26eb498d6"
+   },
+   "values": {
+    "cut": [],
+    "draws": [
+     "CVE-2022-4772-d1",
+     "CVE-2022-4772-d2"
+    ],
+    "query_packs": 33,
+    "role": "exported"
+   },
+   "what": "the effective schedule, the terminal draw records, the factoring-diff dispositions, the offers and every exported query pack (the draws' records, run ids and query packs: original, arms, controls, offer checks)"
+  },
+  {
+   "files": {
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d1/arms.json": "63984376a5f7a4b41712c1bcf7e4785af44833e028d1b86919e5d16f2c760d4a",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d1/controls/matched_compute.json": "0a7bee963ca457ea83d91a73b7526c51a7cb88b1ab45506e0cdf6726f6a29810",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d1/controls/matched_compute.run": "8a66b9f5db4cf4543f78a564305e56d334d2b8629918f83a108fb6bc86cd8f4d",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d1/controls/scratch.json": "1ccb523111538f35a4160bf525af63e9eba47f0ce405e9d03eb65b9881e73ce0",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d1/controls/scratch.run": "1a6f6cf0f25d76700a3428bb6ab0b91c31766f7f3c97a8b8bfec113bf651be8e",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d1/controls/scratch.runs.json": "d8c609e93ac01e7570d1580edb61f5d01b97da33aa21a5fe446eb9f6e5fc5c02",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d1/controls/simple_memory_stage5.json": "5cc34866f879b540123e443e2bbdc22941dff192629cf5d3a73e710700472b22",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d1/controls/simple_memory_stage5.run": "f64822b2a54e6c67d23c30cc443639c26d1c1ff77ed7f3e771733ab746e25473",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d1/factoring.json": "424afa597cb163f084258a57d06fd913bcad5da0587fa7caf080c188482f5eef",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d1/factoring.read.json": "20e46f009bfa6a876eb2b286ec34c5dd884d766dce7749f742412c0652e73e7c",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d1/factoring.run": "9252e4de32bd7ddc4f924d1c1a88a02d24457f0a131f9cd7c6e611e6b580fad1",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d1/manifest.json": "e82ac2ffd7c49efed65541b09f5aab89e8ba2235cf635ea8aca04f1bfb621095",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d1/offer.json": "89dd3bc44c2e8e683ec90475d3e0d4b558b722b8c1c01272de9761e9c4024dcb",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d1/synthesis.json": "754f28a0063adcfa307eea977135e6b7133768b7465731f8d23793ccb343fcc8",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d1/synthesis.run": "18f97559c21a59ed0ad39571970408c3f9086a5d049337f09197b1e26a1a2dc3",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d2/arms.json": "6b23c0c3d0b191a1688b76b76f4f94091417d656dc5d0c05a7cbdc165c6f13c7",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d2/controls/matched_compute.json": "3e1ef07bb89d806b5bf0be0916822cc3fc22c7e438300fb2daa534ff1f7d90e8",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d2/controls/matched_compute.run": "2471eb87beea4e149d273a4f8bff5147e5f61f80d915df18fb21dce8df581035",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d2/controls/scratch.json": "5066646f5b59053b08b0cd86987080e614355b86455559d2ad29a3077b613f71",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d2/controls/scratch.run": "594bd03460f42550d5f6f1ec3a7a1539400f79972eb78fe4b4f17a1d42180f62",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d2/controls/scratch.runs.json": "77d07a83f3faeef3cdc4da25a75cc5b24662f0b2fdb205a3e39eabb8805f750d",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d2/controls/simple_memory_stage5.json": "7c0264bec5433341382edb5fb01aab41a3ca5177d5210ee7ce94f549ec84a0eb",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d2/controls/simple_memory_stage5.run": "d9ba999611f6daa325d84002b51005aea9f6827f10b05bfa56041be11d95d4bd",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d2/factoring.json": "30892ae08421247b91b5f9858e48a93e9c85e07d4b49bcd44da085471f0f22b3",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d2/factoring.read.json": "bfe38f7f7776e6fb8782c3a2645e84b19b8ee2e25df6eaa01d3f494ae794f097",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d2/factoring.run": "3cdb9234b06403d274e791825ae70fd220b2fe6393477ccde64e70cc91c30825",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d2/manifest.json": "6896b514332367b9cdde12fe38ee743351129f1e0c1ff901e142827869f1bc40",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d2/offer.json": "406e215d3de4dea9c0f1c13a5864f9bdcdee6893c91f3297922313be8415f882",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d2/synthesis.json": "e490c2f2f9b7123a1f31795d8d6c19d08290eec8e110cb62246271f372e02c3d",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d2/synthesis.run": "db588eac106f9db914bcb58a0c49d6dfb4b8ff09deef981f85940098eb3d92ff",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/freeze.json": "c8b28d8945fcdeef9e35eb024c90f57d280c0d934b4da9b4bc6410336c4d5106",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/schedule.json": "447f93c40ce6d4deefdc373292692a6caf90e70793452e471038e9d4eb3d8cfe"
+   },
+   "item": "schedule stage6-extra-quarkus-openapi",
+   "missing": [],
+   "skipped": [],
+   "trees": {
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d1/arms/builtin": "0b32ee966c47498660e19324a85bbb0794baa5d8940d4b0fcd87ff6d1db02b1a",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d1/arms/hand_written": "1e1a7ce702bc05a61ea5654723e0bdef59e3cd7d2b3f9cefe4c6c6524de66bef",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d1/arms/learned": "a4ab7eb9072520ae555a6e1e9cb57bf55ca57ac84ffd8059d841ab621a9490f8",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d1/arms/learned_no_conditions": "b7e09ac32774f678ea1dd6d58aebf0db319a04ef28621f229c962ffc4f70910a",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d1/arms/none": "33e0a2be1b523ce12c0c6fbe1a915b781f332e874f382dfb1d3206b00d0c8af8",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d1/arms/simple_memory": "1c1131340846842e256abbe3286cc9dc0bfc99e281c4b43e1a6b36ff483214db",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d1/controls/matched_compute": "a322d96f4e718416fbe991233b8ebe4525aae67f6fd00ed26aa2560db6b8b6a1",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d1/controls/scratch/arm": "c6fb4ad8b5298ddd0fd480343f91347fda6573882098a272ae352390a755644c",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d1/controls/simple_memory_stage5": "7257600911b483978f53e46eb188556c22787dea5cef561c5cd0e2a02f8becb9",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d1/offer/consistency/entry": "a4ab7eb9072520ae555a6e1e9cb57bf55ca57ac84ffd8059d841ab621a9490f8",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d1/offer/consistency/none": "33e0a2be1b523ce12c0c6fbe1a915b781f332e874f382dfb1d3206b00d0c8af8",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d1/offer/entries/CVE-2018-1002200/calls": "d7b02cf71e46715b3f3a293f0e1d0ca1f3c83c6e3ed9ab318648a5dead9f9ee6",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d1/offer/entries/CVE-2018-1002200/entry": "a4ab7eb9072520ae555a6e1e9cb57bf55ca57ac84ffd8059d841ab621a9490f8",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d1/offer/entries/CVE-2018-1002200/operation": "a76ca466bfb38450367215e9369dfc5918ad355a1df7cd4bdac4c3c586aa5783",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d1/original": "a322d96f4e718416fbe991233b8ebe4525aae67f6fd00ed26aa2560db6b8b6a1",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d2/arms/builtin": "52c2ab00a68f0b57d1151504e5274c4ce393d9bbf715eb5e7c64496b75204333",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d2/arms/hand_written": "a633d02a61bffef07c1118f4439099b94a36221ebf4c831056ed63bc7b1e0535",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d2/arms/learned": "508e259724913098a7ba211a984662ddbecf03ed888637686decf64fe4bae310",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d2/arms/learned_no_conditions": "2f8ff9e252b01de599e064a938458afcdd8d2f0c428a2732e1b6917c107a1434",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d2/arms/none": "2d3aa468c472c44a7ee6e24f5285544bfff72433d9671934b83fc6a8276f2040",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d2/arms/simple_memory": "ce9ffc645db1bf6c7de2c992e4deafdd28b729a893aade731daa4d1892d8e5df",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d2/controls/matched_compute": "7bf2be0902f8e294bf8d37e71d9c07740e8429381fefd01224a5106d098eed2b",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d2/controls/scratch/arm": "f86625c94ce2cf918a36f2a0135b717ab2417ded4a7aa0f206606a03b6d5c107",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d2/controls/simple_memory_stage5": "7be0338ee0f16cb698557dc1a70eef74f536d2d401797d556414ccf454805e33",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d2/offer/consistency/entry": "508e259724913098a7ba211a984662ddbecf03ed888637686decf64fe4bae310",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d2/offer/consistency/none": "2d3aa468c472c44a7ee6e24f5285544bfff72433d9671934b83fc6a8276f2040",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d2/offer/entries/CVE-2018-1002200/calls": "d7b02cf71e46715b3f3a293f0e1d0ca1f3c83c6e3ed9ab318648a5dead9f9ee6",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d2/offer/entries/CVE-2018-1002200/entry": "effaf0a1ab553c741840bbcb460048f02e9f41ca508a979f2bda4390950d0df7",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d2/offer/entries/CVE-2018-1002200/operation": "a76ca466bfb38450367215e9369dfc5918ad355a1df7cd4bdac4c3c586aa5783",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d2/offer/entries/CVE-2022-4244/calls": "ed4b73cd5d98856c7e4aec78156544c5665c56d9b67c3edfc310b979ac4f8e8a",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d2/offer/entries/CVE-2022-4244/entry": "508e259724913098a7ba211a984662ddbecf03ed888637686decf64fe4bae310",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d2/offer/entries/CVE-2022-4244/operation": "a76ca466bfb38450367215e9369dfc5918ad355a1df7cd4bdac4c3c586aa5783",
+    "$LWT_DATA_ROOT/data/stage6/stage6-extra-quarkus-openapi/CVE-2026-40180-d2/original": "f6596343078997ff45dcf880e5e5d04dbedf3e5f187204a1f068febf59682fcf"
+   },
+   "values": {
+    "audit": {
+     "draws": [
+      {
+       "label": "CVE-2026-40180 draw 1",
+       "manifest": {
+        "reason": "",
+        "run_status": "complete",
+        "status": "scored"
+       },
+       "runs": {
+        "f-CVE-2026-40180-claude-sonnet-5-5-20261123-193532": {
+         "invocations": 1,
+         "settled": 1,
+         "tokens": {
+          "cache_read": 169249,
+          "cache_write": 7743,
+          "input": 23,
+          "output": 4256,
+          "reasoning": 124,
+          "total": 181271
+         },
+         "unresolved": []
+        },
+        "s-CVE-2026-40180-claude-sonnet-5-5-20261123-194623": {
+         "invocations": 1,
+         "settled": 1,
+         "tokens": {
+          "cache_read": 61015,
+          "cache_write": 5894,
+          "input": 10,
+          "output": 2388,
+          "reasoning": 396,
+          "total": 69307
+         },
+         "unresolved": []
+        },
+        "s-CVE-2026-40180-claude-sonnet-5-5-20261123-194623-lift": {
+         "invocations": 1,
+         "settled": 1,
+         "tokens": {
+          "cache_read": 44442,
+          "cache_write": 7936,
+          "input": 8,
+          "output": 2824,
+          "reasoning": 1211,
+          "total": 55210
+         },
+         "unresolved": []
+        },
+        "s-CVE-2026-40180-claude-sonnet-5-5-20261123-194623-lift2": {
+         "invocations": 1,
+         "settled": 1,
+         "tokens": {
+          "cache_read": 45592,
+          "cache_write": 6195,
+          "input": 8,
+          "output": 2390,
+          "reasoning": 816,
+          "total": 54185
+         },
+         "unresolved": []
+        },
+        "t-CVE-2026-40180-claude-sonnet-5-5-20261123-193102": {
+         "invocations": 2,
+         "settled": 2,
+         "tokens": {
+          "cache_read": 126622,
+          "cache_write": 56977,
+          "input": 12,
+          "output": 6685,
+          "reasoning": 349,
+          "total": 190296
+         },
+         "unresolved": []
+        },
+        "t-CVE-2026-40180-claude-sonnet-5-5-20261123-195107": {
+         "invocations": 2,
+         "settled": 2,
+         "tokens": {
+          "cache_read": 86304,
+          "cache_write": 36088,
+          "input": 10,
+          "output": 5099,
+          "reasoning": 104,
+          "total": 127501
+         },
+         "unresolved": []
+        },
+        "t-CVE-2026-40180-claude-sonnet-5-5-20261123-195500": {
+         "invocations": 2,
+         "settled": 2,
+         "tokens": {
+          "cache_read": 54994,
+          "cache_write": 12974,
+          "input": 8,
+          "output": 3364,
+          "reasoning": 133,
+          "total": 71340
+         },
+         "unresolved": []
+        }
+       },
+       "tokens": 749110,
+       "unresolved": []
+      },
+      {
+       "label": "CVE-2026-40180 draw 2",
+       "manifest": {
+        "reason": "",
+        "run_status": "complete",
+        "status": "scored"
+       },
+       "runs": {
+        "f-CVE-2026-40180-claude-sonnet-5-5-20261123-200335": {
+         "invocations": 1,
+         "settled": 1,
+         "tokens": {
+          "cache_read": 62400,
+          "cache_write": 5619,
+          "input": 10,
+          "output": 3069,
+          "reasoning": 21,
+          "total": 71098
+         },
+         "unresolved": []
+        },
+        "s-CVE-2026-40180-claude-sonnet-5-5-20261123-201250": {
+         "invocations": 1,
+         "settled": 1,
+         "tokens": {
+          "cache_read": 66448,
+          "cache_write": 6083,
+          "input": 10,
+          "output": 3603,
+          "reasoning": 706,
+          "total": 76144
+         },
+         "unresolved": []
+        },
+        "s-CVE-2026-40180-claude-sonnet-5-5-20261123-201250-lift": {
+         "invocations": 1,
+         "settled": 1,
+         "tokens": {
+          "cache_read": 31320,
+          "cache_write": 5548,
+          "input": 6,
+          "output": 1944,
+          "reasoning": 861,
+          "total": 38818
+         },
+         "unresolved": []
+        },
+        "s-CVE-2026-40180-claude-sonnet-5-5-20261123-201250-lift2": {
+         "invocations": 1,
+         "settled": 1,
+         "tokens": {
+          "cache_read": 31324,
+          "cache_write": 5264,
+          "input": 6,
+          "output": 1522,
+          "reasoning": 627,
+          "total": 38116
+         },
+         "unresolved": []
+        },
+        "t-CVE-2026-40180-claude-sonnet-5-5-20261123-195828": {
+         "invocations": 3,
+         "settled": 3,
+         "tokens": {
+          "cache_read": 179342,
+          "cache_write": 55336,
+          "input": 18,
+          "output": 9849,
+          "reasoning": 855,
+          "total": 244545
+         },
+         "unresolved": []
+        },
+        "t-CVE-2026-40180-claude-sonnet-5-5-20261123-201715": {
+         "invocations": 2,
+         "settled": 2,
+         "tokens": {
+          "cache_read": 85910,
+          "cache_write": 22093,
+          "input": 10,
+          "output": 4321,
+          "reasoning": 194,
+          "total": 112334
+         },
+         "unresolved": []
+        },
+        "t-CVE-2026-40180-claude-sonnet-5-5-20261123-202019": {
+         "invocations": 2,
+         "settled": 2,
+         "tokens": {
+          "cache_read": 228568,
+          "cache_write": 32278,
+          "input": 24,
+          "output": 9982,
+          "reasoning": 1964,
+          "total": 270852
+         },
+         "unresolved": []
+        }
+       },
+       "tokens": 851907,
+       "unresolved": []
+      }
+     ],
+     "frozen": true,
+     "schedule": "stage6-extra-quarkus-openapi",
+     "target": "CVE-2026-40180"
+    },
+    "cut": [],
+    "draws": [
+     "CVE-2026-40180-d1",
+     "CVE-2026-40180-d2"
+    ],
+    "query_packs": 33,
+    "role": "superseded"
+   },
+   "what": "a superseded schedule: what it produced before it stopped, and its audit"
+  },
+  {
+   "files": {
+    "$LWT_DATA_ROOT/data/stage6/switch/CVE-2018-1002200-20261122T211543.json": "a209025b506322ddc0af13071526cd09b1ec09f8eff65588fe1fd5da86e42d6b",
+    "$LWT_DATA_ROOT/data/stage6/switch/CVE-2018-1002200-20261122T213115.json": "a492462bcca5de3ba577c081d1dcf48063bd8f65d944834151387930c5690ed7",
+    "$LWT_DATA_ROOT/data/stage6/switch/CVE-2018-1002200-20261122T223000.json": "3b2aa76bd3889a0368e74f668038cf1a07db48cd04aaf99993ac65b390a4ece7",
+    "$LWT_DATA_ROOT/data/stage6/switch/CVE-2020-35460-20261123T182937.json": "74b53f11a27c3fb8573c3c21a40a5be1bb90952398b9bd3fc87394e29438def1",
+    "$LWT_DATA_ROOT/data/stage6/switch/CVE-2020-8570-20261124T013642.json": "4ad5e370da2b4d01a5f90697ca74fa3b41253e7650979e0ca290b894980b6d96",
+    "$LWT_DATA_ROOT/data/stage6/switch/CVE-2022-22932-20261123T182937.json": "ab2d5ac3e5fbb61fba399f627ba31093b2b8ae1c633a7df9f3eba7d1ed4f6a64",
+    "$LWT_DATA_ROOT/data/stage6/switch/CVE-2022-26049-20261123T182937.json": "2d10ff83c9a43b047465c829302be7e9a4194cb9114e5800a0e86ccc907f6b4c",
+    "$LWT_DATA_ROOT/data/stage6/switch/CVE-2022-4772-20261124T013642.json": "0f9cee8f1d9e7b1f50cd0387481ec380e6ec6074e46e39ec767bd25f52c1e36a",
+    "$LWT_DATA_ROOT/data/stage6/switch/CVE-2023-37476-20261124T013642.json": "116c168cb211ed9ac85e410135e389668c80b5266c3a4d05d018a0675f1dc36c",
+    "$LWT_DATA_ROOT/data/stage6/switch/CVE-2023-40828-20261124T013642.json": "a7140f4bdcd129c808ecd332a69ba5cef130af79edecba868efc1c9b07fa3a51",
+    "$LWT_DATA_ROOT/data/stage6/switch/CVE-2026-40180-20261124T013642.json": "99b890e12dc783b16d7ff189e88de0fe40867ff51a46cf18e86d9200ecdb8d97"
+   },
+   "item": "switch records",
+   "missing": [],
+   "skipped": [],
+   "trees": {},
+   "values": {},
+   "what": "any switch (the cuts are each schedule's cuts/ records)"
+  },
+  {
+   "files": {
+    "$LWT_DATA_ROOT/data/stage6/labels/CVE-2020-35460.json": "9452f3dac33e92cb75039faa8b4683ba62f95674c985c8bbf027052c447e04e5",
+    "$LWT_DATA_ROOT/data/stage6/labels/CVE-2020-8570.json": "dcf411313c22a24e032812e37bc82fd669085c44e108220946356cdb1786fd05",
+    "$LWT_DATA_ROOT/data/stage6/labels/CVE-2022-22932.json": "e924bcbe6488092b5c301c38839b47bbc55ce981293096e63fa63311cf1002d4",
+    "$LWT_DATA_ROOT/data/stage6/labels/CVE-2022-26049.json": "32c335e6c10c7cac08f8fd3ae8a114673966a714ae8a1f99aed83ee21464bd97",
+    "$LWT_DATA_ROOT/data/stage6/labels/CVE-2022-4772.json": "b80fc3d0a8dda7c8d7b23d1856091195d01bf383385ec447f57bd369e016b04a",
+    "$LWT_DATA_ROOT/data/stage6/labels/CVE-2023-37476.json": "2333335565c36b78cadc8dfcaaf05c3e6f6b707f3a4d1ed8a261e6c4d7f575e1",
+    "$LWT_DATA_ROOT/data/stage6/labels/CVE-2023-40828.json": "766c093e3ec211edbc9429afcc851021892e06a2cd95fba9f36e951c0e501fba",
+    "$LWT_DATA_ROOT/data/stage6/labels/CVE-2023-45277.json": "ca09cec4741a73fac07bee9bbde44f23c4380a59d65fa761416b24d5aa68c43b",
+    "$LWT_DATA_ROOT/data/stage6/labels/CVE-2023-45278.json": "053405225a120418afc67ab544f142cd5c621b429ff8da613a31317cdd9d8e47",
+    "$LWT_DATA_ROOT/data/stage6/labels/CVE-2025-46096.json": "507778f71ce893be6e0f8b7aeb93947f414696d5045b88e579db2bb5a75e384d",
+    "$LWT_DATA_ROOT/data/stage6/labels/CVE-2026-40180.json": "49717d72cda672730244144cd81179d6914d6bc6a09352c9b249d45b819a264b",
+    "$LWT_DATA_ROOT/data/stage6/labels/final.json": "2cbbb2765ab561a9a0f8df5b48a9bd289ea81a9f45441312eef6583a153fc653",
+    "$LWT_DATA_ROOT/data/stage6/labels/final.main-20261123T2230.json": "2cbbb2765ab561a9a0f8df5b48a9bd289ea81a9f45441312eef6583a153fc653"
+   },
+   "item": "label chains",
+   "missing": [],
+   "skipped": [],
+   "trees": {},
+   "values": {
+    "final": true,
+    "markers": [
+     "CVE-2020-35460",
+     "CVE-2020-8570",
+     "CVE-2022-22932",
+     "CVE-2022-26049",
+     "CVE-2022-4772",
+     "CVE-2023-37476",
+     "CVE-2023-40828",
+     "CVE-2023-45277",
+     "CVE-2023-45278",
+     "CVE-2025-46096",
+     "CVE-2026-40180"
+    ]
+   },
+   "what": "each subject's label-chain marker (labels/<CVE>.json, lwt.stage6_labels) and, once the final disposition is made, labels/final.json"
+  },
+  {
+   "files": {
+    "$LWT_DATA_ROOT/reviews/code-20261123-amend1-r2/launch-gpt-6.2-astra.json": "a965a502d0e565c3b551b21a15e4ad9ea3d07012338494fee44886de99de86b3",
+    "$LWT_DATA_ROOT/reviews/code-20261123-amend1-r2/prompt.md": "d297461a4438bd0ee33474d2d977073ab6c55623a05b715bc15526f3da3828e4",
+    "$LWT_DATA_ROOT/reviews/code-20261123-amend1-r2/review-gpt-6.2-astra.json": "99c2e4dc633078062b54842affad420101d90a28980e457c2e1df26f8d275218",
+    "$LWT_DATA_ROOT/reviews/code-20261123-amend1/launch-gpt-6.2-astra.json": "f2d4bbaca08c22375cab59dfc585e64ca87d7c2639f7d7496954b27b66cf1983",
+    "$LWT_DATA_ROOT/reviews/code-20261123-amend1/prompt.md": "3d866fc5f5b70f68f4d44b1bbdab334dc3961199d26ce94962a1c17ac623d694",
+    "$LWT_DATA_ROOT/reviews/code-20261123-amend1/review-gpt-6.2-astra.json": "bc9fa37f3ee35f8a5138b8b18da89cc48a2e4b17dfae5fbf0686aeab2f6add08",
+    "$LWT_DATA_ROOT/reviews/code-20261123-amend2/launch-gpt-6.2-astra.json": "4b85f516e51aeec1d6976fde0ea639742d8f045aa418c55d467edbb712bb6bcb",
+    "$LWT_DATA_ROOT/reviews/code-20261123-amend2/prompt.md": "254d19b603daea3f1ee57759ef85b2d56718ea3fbae29abcd6eeab91f3c7068f",
+    "$LWT_DATA_ROOT/reviews/code-20261123-amend2/review-gpt-6.2-astra.json": "016d3079d3c28a31c8dee535d69ff338c79d19a9c4df1f02ddaef2ec049fdce7",
+    "$LWT_DATA_ROOT/reviews/code-20261123-amend23-r/launch-gpt-6.2-astra.json": "bd47fe69ded205c140134c4a410dc14f7ec6e4506a5f790e1d1c97fd68ec64ff",
+    "$LWT_DATA_ROOT/reviews/code-20261123-amend23-r/prompt.md": "125ff2d328ee5c55fea192a4973c302a6421224a6a9c5cb939ee860799234ecb",
+    "$LWT_DATA_ROOT/reviews/code-20261123-amend23-r/review-gpt-6.2-astra.json": "8c4c9e58921722a21d7e1acbc0654834c20379c2695399043e2af71063815ef4",
+    "$LWT_DATA_ROOT/reviews/code-20261123-amend3-r2/launch-gpt-6.2-astra.json": "e4a4d93269ff5b386f5973e4f46cef0b8ef9a37486144fd10418094e1349bf00",
+    "$LWT_DATA_ROOT/reviews/code-20261123-amend3-r2/prompt.md": "a835a98a0dd0e3ae0498e8bcbe4adf6d063f4db16f47d00eae0c53e5471cd8b2",
+    "$LWT_DATA_ROOT/reviews/code-20261123-amend3-r2/review-gpt-6.2-astra.json": "e4e63f6ae4c5e7a60a217cf7e784e2259fbe289ef98132e29c4abeef1d6e3098",
+    "$LWT_DATA_ROOT/reviews/code-20261123-amend3/launch-gpt-6.2-astra.json": "9da391154469fb4f3e120625f3606895838dc89a9150393ea39ad505f07c5f27",
+    "$LWT_DATA_ROOT/reviews/code-20261123-amend3/prompt.md": "960e7a943f2ea3f77f1c380d346486deacc8096c8e406117c58708d6fb52f995",
+    "$LWT_DATA_ROOT/reviews/code-20261123-amend3/review-gpt-6.2-astra.json": "f82248f5c20846291db6cc845b40bf8f8d0a79c6ba6360a8b0966a28fd7ce07d",
+    "$LWT_DATA_ROOT/reviews/code-20261123-amend4/launch-gpt-6.2-astra.json": "827f1310285b446bc8913d7894bc72884a5679082503a7edb030dcb5c99f747b",
+    "$LWT_DATA_ROOT/reviews/code-20261123-amend4/prompt.md": "2bc2600335a3b6d92faf768f5935a0197924535d7857975d8c2ea1a58aaa9d9b",
+    "$LWT_DATA_ROOT/reviews/code-20261123-amend4/review-gpt-6.2-astra.json": "edd3ffaa9bf94470372f44ca004c990c0980f25849bbc26912901fbfce2745ac",
+    "$LWT_DATA_ROOT/reviews/code-20261123-amend5-r2/launch-gpt-6.2-astra.json": "bd3faf24e3c3800c347defb1c836899bcf9ff4d3d8e102d2f9bf1bf4a6f65cf3",
+    "$LWT_DATA_ROOT/reviews/code-20261123-amend5-r2/prompt.md": "acd87023d1477bd570fc086d3e344a0be107035b6e90d84e23e597d378413a9e",
+    "$LWT_DATA_ROOT/reviews/code-20261123-amend5-r2/review-gpt-6.2-astra.json": "770ac1482a1103c902fe35df9a55c7e44740060d11f3b91c5cd1bee882159e47",
+    "$LWT_DATA_ROOT/reviews/code-20261123-amend5/launch-gpt-6.2-astra.json": "8c5917e463b908bd6da76c07031520ca8893a1d054fa7c36f2745275147eac42",
+    "$LWT_DATA_ROOT/reviews/code-20261123-amend5/prompt.md": "7cf02d51c44b3e490b3639d15e3524234b1e2aae1654855c99416fdf008be7e6",
+    "$LWT_DATA_ROOT/reviews/code-20261123-amend5/review-gpt-6.2-astra.json": "b9e415a5fc5ed34d3f31146dd8f89aebd97ec5f2c82fdfa4112ef04e6e2a2a53",
+    "DECISIONS.md": "0c71723ed0177fb78d75933dca0ce8f81224f28040d745dd90784684dd59cf13",
+    "configs/stage6_amendments.yaml": "d304f4bde9b06af9849be70152d39f7ae894fe37ae8b3db38e4b247837521b12"
+   },
+   "item": "amendments",
+   "missing": [],
+   "skipped": [],
+   "trees": {},
+   "values": {
+    "amendments": [
+     {
+      "amendment": 1,
+      "commit": "94965ae3efdf402d9d783c58b607e400128b3c33",
+      "in_checkout": true,
+      "reviews": {
+       "code-20261123-amend1": {
+        "review-gpt-6.2-astra.json": "fail"
+       },
+       "code-20261123-amend1-r2": {
+        "review-gpt-6.2-astra.json": "pass"
+       }
+      },
+      "what": "Maven Central checksums in fetch_jars; a jar that never matches goes back for repair"
+     },
+     {
+      "amendment": 2,
+      "commit": "6186843aedbb95e689badbbb513219e094aa3619",
+      "in_checkout": true,
+      "reviews": {
+       "code-20261123-amend2": {
+        "review-gpt-6.2-astra.json": "fail"
+       },
+       "code-20261123-amend23-r": {
+        "review-gpt-6.2-astra.json": "pass"
+       }
+      },
+      "what": "every target whose required rows are published by the cutoff is scored"
+     },
+     {
+      "amendment": 3,
+      "commit": "6186843aedbb95e689badbbb513219e094aa3619",
+      "in_checkout": true,
+      "reviews": {
+       "code-20261123-amend23-r": {
+        "review-gpt-6.2-astra.json": "pass"
+       },
+       "code-20261123-amend3": {
+        "review-gpt-6.2-astra.json": "fail"
+       },
+       "code-20261123-amend3-r2": {
+        "review-gpt-6.2-astra.json": "fail"
+       }
+      },
+      "what": "mpxj's label builder gets one fresh run after its failed one, by the operator's recorded decision"
+     },
+     {
+      "amendment": 4,
+      "commit": "6eb9b2294b896d6469c6a291a75dd2307143dcbc",
+      "in_checkout": true,
+      "reviews": {
+       "code-20261123-amend4": {
+        "review-gpt-6.2-astra.json": "pass"
+       }
+      },
+      "what": "the cutoff is the switch records' own, when they are made (D-074); a cutoff other than Friday's needs D-074"
+     },
+     {
+      "amendment": 5,
+      "commit": "e792f2fcb0a45837a95d46a7b05455dca2a299ca",
+      "in_checkout": true,
+      "reviews": {
+       "code-20261123-amend5": {
+        "review-gpt-6.2-astra.json": "fail"
+       },
+       "code-20261123-amend5-r2": {
+        "review-gpt-6.2-astra.json": "pass"
+       }
+      },
+      "what": "the main study's Stage 7 outputs are bound to its own cohort (configs/cohort.yaml) and its ledger window (--until 17:45 SGT) (D-076)"
+     }
+    ],
+    "decisions": {
+     "D-073": {
+      "heading": "D-073: Three amendments after the freeze: dependency checksums, every labelled target scored, mpxj's label builder rerun",
+      "sha256": "059bd5586b71349da27965fcdaad32257d9c95d56ce4ff37d248fa41b8bb974b"
+     },
+     "D-074": {
+      "heading": "D-074: Assemble and score as soon as the label chains have ended, not on Friday",
+      "sha256": "02d627233bc30a238ad853264dbc82276294ab8ea1d3394ff0eabe11c3dfcf3a"
+     },
+     "D-076": {
+      "heading": "D-076: The main study's Stage 7 outputs are bound to its own cohort (amendment 5)",
+      "sha256": "1b3ed1ed3f77fe2397a523b33e55e0eb2d1ff08481003d1b3aa4e76cb5c26247"
+     }
+    }
+   },
+   "what": "the amendments after the freeze: the decisions' text, each amendment's reviewed commit, and each review round's prompt, launch record and review"
+  }
+ ],
+ "kind": "Stage 6 pre-scoring record",
+ "protocol": "docs/STAGE6_PROTOCOL.md \u00a77",
+ "sha256": "d46d3d4f3f0df99dad3b1531c0ff4476999a9e3ce3406e0092d627bdb8bbe168",
+ "skipped_subjects": []
+}

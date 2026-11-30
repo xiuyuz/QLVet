@@ -1,0 +1,47 @@
+--- a/codeql-lsp-client.js
++++ b/codeql-lsp-client.js
+@@ -15,6 +15,8 @@
+     verbose;
+     codeqlPath;
+     diagnosticsListeners = new Map();
++    // lwt (D-023): diagnostics published since the last change to any document
++    latestDiagnostics = new Map();
+     constructor(options = {}) {
+         this.verbose = options.verbose ?? false;
+         this.codeqlPath = options.codeqlPath;
+@@ -123,6 +125,7 @@
+             if (params.diagnostics.length > 0) {
+                 this.log(`First diagnostic: ${JSON.stringify(params.diagnostics[0])}`);
+             }
++            this.latestDiagnostics.set(params.uri, params.diagnostics);
+             // Notify listeners when we have diagnostics 
+             const listeners = this.diagnosticsListeners.get(params.uri);
+             if (listeners && listeners.length > 0 && params.diagnostics.length > 0) {
+@@ -219,6 +222,7 @@
+     }
+     async openDocument(uri, content) {
+         this.log(`openDocument() called for ${uri}`);
++        this.latestDiagnostics.clear();
+         this.log(`Content length: ${content.length} chars`);
+         if (!this.connection) {
+             this.log(`No connection available`);
+@@ -266,6 +270,7 @@
+     }
+     async updateDocument(uri, content) {
+         this.log(`updateDocument() called for ${uri}`);
++        this.latestDiagnostics.clear();
+         this.log(`Content length: ${content.length} chars`);
+         if (!this.connection) {
+             this.log(`No connection available`);
+@@ -366,6 +371,11 @@
+             this.log(`No connection available for diagnostics`);
+             throw new Error("Language server not started");
+         }
++        // lwt (D-023): errors published since the last change are returned, not waited for again
++        const latest = this.latestDiagnostics.get(uri);
++        if (latest && latest.length > 0) {
++            return latest;
++        }
+         this.log(`Waiting for publishDiagnostics notification...`);
+         // Wait for the diagnostics notification
+         return new Promise((resolve, reject) => {

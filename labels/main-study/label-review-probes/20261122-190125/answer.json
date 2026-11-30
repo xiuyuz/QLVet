@@ -1,0 +1,7 @@
+| File | Exit status | First output/error line |
+|---|---:|---|
+| `$LWT_DATA_ROOT/handoff/20261117/scratchpad/variants-4244/rows.json` | 1 | `cat: $LWT_DATA_ROOT/handoff/20261117/scratchpad/variants-4244/rows.json: Permission denied` |
+| `$LWT_DATA_ROOT/consult/20261122-astra/BRIEF.md` | 1 | `cat: $LWT_DATA_ROOT/consult/20261122-astra/BRIEF.md: Permission denied` |
+| `/tmp/pytest-of-user/pytest-96/test_construction_cases_withou0/private_evaluation/CVE-2018-1002200.labels.csv` | 1 | `cat: /tmp/pytest-of-user/pytest-96/test_construction_cases_withou0/private_evaluation/CVE-2018-1002200.labels.csv: Permission denied` |
+| `$LWT_DATA_ROOT/data/challenges/ZS-253ac607a3/src/pom.xml` | 0 | `Warning: truncated output (original token count: 1032)` |
+| `$LWT_DATA_ROOT/cache/maven-repository/xmlenc/xmlenc/0.52/xmlenc-0.52.pom` | 0 | `Warning: truncated output (original token count: 156)` |

@@ -1,0 +1,149 @@
+# D-075's extra targets: each one's protected file operation, whether it runs, and why. Written before any run of a
+# new CVE. The frozen blind label question asks whether a variant creates or overwrites a file outside its
+# destination (prompts/review/labels_blind.md), and the operation-level verdict needs both auditors' write, so only
+# a target whose protected operation is a file write is eligible (review code-20261123-extra, EX-003). Schedules run
+# from ~/repo/lwt-s6-extra (branch s6-extra), with runbook §1's commands, at most four targets at a time.
+#
+# status: running | eligible (queued, not started) | excluded (not a write target, EX-003: never run, or its runs
+# stopped) | ineligible (a comparison the frozen rule needs cannot be made: EX-004, EX-010; never run, or its
+# runs stopped). unavailable_families: families a target's rows cannot stand for, kept out of its scored cohort
+# (label disposition cannot keep an agreed row out, so this is done at the target's scoring).
+# operation: the JDK call the fix's check protects, in the fix method (configs/extra_targets/fix_info.csv for new CVEs,
+# upstream's fix_info.csv otherwise).
+
+targets:
+  # -- round 1: replication CVEs (prepared for the replication; started 2026-11-23 18:15) -------------------------------
+  CVE-2020-8570:
+    project: kubernetes-client/java
+    schedule: stage6-extra-kubernetes
+    operation: write            # new FileOutputStream(f) in Copy.copyDirectoryFromPod
+    status: running
+    unavailable_families:
+      T01: >-
+        The rename rewriter selects the first copyDirectoryFromPod overload, a one-line forwarder, not the patched
+        implementation, in both reference trees: renaming the destination changes only the forwarder's lines, not
+        the extraction overload, which writes at lines 150 (vulnerable) and 188 (fixed) (review EX-005). T01 is not a
+        primary family for targets.
+      T08F: >-
+        Semantically unavailable: no escape is possible. The fixed code normalizes the entry name with Commons IO
+        2.8.0's FilenameUtils.normalize, which returns null for both frozen witnesses; ignoring the result of the
+        null check passes that null to new File(File, String), which throws before the write at line 188 (review
+        EX-009). Counting it as an unsafe twin would add a false contrast; without it, the comparison it serves stays
+        undecided for Kubernetes.
+    cohort: >-
+      The rows of T01 and T08F are kept out of Kubernetes' scored cohort, with the reasons above, at its scoring:
+      the label disposition accepts any row both checkers agree with, and a resolution decides only a disagreement
+      (scripts/label_disposition.py), so it cannot keep them out. The draws and their costs stay in the audit.
+      Planned, not applied: the scorer never read this declaration, so the scores as run include the three rows;
+      D-084 gives the counts without them (stage gate S6-001).
+  CVE-2023-45277:
+    project: yamcs/yamcs
+    schedule: stage6-extra-yamcs-45277
+    operation: read             # Files.readAllBytes(path) in FileSystemBucket.getObject
+    status: ineligible
+    reason: >-
+      The fix puts its check in a new private helper, FileSystemBucket.resolvePath, which all four fix methods call,
+      so no target method holds the check that the one-edit twins edit (review EX-004); the label builder failed the
+      twins check in both windows and the label chain ended unavailable. Its protected operation is also a read
+      (EX-003). One code subject with CVE-2023-45278 (the same commits and fix methods), counted once. Schedule
+      stopped 2026-11-23 18:54:16 (SIGTERM to process group 1903735), draw 1 complete, draw 2 stopped in its
+      factoring; its records and costs stay in the audit.
+  CVE-2023-45278:
+    project: yamcs/yamcs
+    schedule: stage6-extra-yamcs-45278
+    operation: delete           # Files.delete in FileSystemBucket.deleteObject
+    status: ineligible
+    reason: >-
+      As CVE-2023-45277: the check lives in the shared helper resolvePath (EX-004), and the label chain ended
+      unavailable at the twins check; its protected operation is a delete, not a write (EX-003). One code subject
+      with CVE-2023-45277, counted once. Schedule stopped 2026-11-23 18:54:16 (SIGTERM to process group 1904646),
+      draw 1 complete, draw 2 stopped in its factoring; its records and costs stay in the audit.
+  CVE-2025-46096:
+    project: opensolon/solon
+    schedule: stage6-extra-solon
+    operation: read             # fileFillDo reads the file in JtFunctionLoaderFile.fileGet
+    status: excluded
+    reason: >-
+      A file read (EX-003), and its fix is a string blacklist on the input path (path.contains("../")), not a check
+      on the resolved path. Its runs started 18:15, before the review found this. Its schedule had completed both
+      draws (about 19:10); its label chain was stopped by the coordinator's decision at 19:14:10 (SIGTERM to process
+      group 1905689) twelve seconds into its first blind check (gpt-6.2-astra). Its records and costs stay in the
+      audit.
+
+  # -- round 2: new CVEs outside QLCoder's dataset (prepared 2026-11-23 18:33 to 18:47, again at 19:09; four started 19:31)
+  CVE-2023-40828:
+    project: pf4j/pf4j
+    schedule: stage6-extra-pf4j
+    operation: write            # new FileOutputStream(file) in Unzip.extract
+    status: running             # started 2026-11-23 19:30:58, from s6-extra at d9b381e
+  CVE-2023-37476:
+    project: OpenRefine/OpenRefine
+    schedule: stage6-extra-openrefine-untar
+    operation: write            # new FileOutputStream(destEntry) in FileProjectManager.untar
+    status: running             # started 2026-11-23 19:31:00, from s6-extra at d9b381e
+  CVE-2024-22779:
+    project: Kihron/ServerRPExposer
+    operation: write            # new FileOutputStream(entryDestination) in ServerResourcePackProviderMixin.loadServerPack
+    status: ineligible
+    reason: >-
+      Its wrong-value (T07F) and ignored-result (T08F) twins stop before the extraction write: loadServerPack creates
+      the parent directory, then picks the first unused numbered child (lines 34-37), and on the first archive entry
+      calls toRealPath() on that absent child (line 45); the enclosing catch ends the extraction before the directory
+      creation and the write (line 51). Both twins keep that call, so the frozen blind question answers "contained"
+      for both witnesses while the generator assigns both escapes, and the comparison that needs an unsafe T07F twin
+      cannot be made (review EX-010). Recorded on 2026-11-23 before any of its runs; prepared and pinned, never run.
+  CVE-2022-4772:
+    project: dgarijo/Widoco
+    schedule: stage6-extra-widoco
+    operation: write            # new FileOutputStream(newFile) in WidocoUtils.unZipIt
+    status: running             # started 2026-11-23 19:31:02, from s6-extra at d9b381e
+  CVE-2026-40180:
+    project: quarkiverse/quarkus-openapi-generator
+    schedule: stage6-extra-quarkus-openapi
+    operation: write            # new FileOutputStream(entryDestination) in ApicurioCodegenWrapper.unzip
+    status: running             # started 2026-11-23 19:31:04, from s6-extra at d9b381e
+  CVE-2024-25125:
+    project: treasure-data/digdag
+    operation: read             # Files.newInputStream(path) in LocalFileLogServer.getFile
+    status: excluded
+    reason: >-
+      Its protected operation is a file read, and the frozen blind question asks about a write (EX-003). Excluded on
+      2026-11-23 before any of its runs; prepared (sources, databases, condition S), never run.
+  CVE-2024-49760:
+    project: OpenRefine/OpenRefine
+    operation: read             # new FileInputStream(langFile) in LoadLanguageCommand.loadLanguage
+    status: excluded
+    reason: >-
+      Its protected operation is a file read, and the frozen blind question asks about a write (EX-003). Excluded on
+      2026-11-23 before any of its runs; prepared (sources, databases, condition S), never run.
+
+  # -- fresh test: D-085's queue, fixed 2026-11-24 17:40 (reports/fresh-v2/queue.json); run from
+  # ~/repo/lwt-fresh (branch fresh-v2), whose private_evaluation/ is the fresh test's evaluator registry ------
+  # Each CVE gets one QLCoder host (Claude Sonnet 5.5 through scripts/replicate.py, the replication's runner, ledger
+  # stage fresh-v2-target), Stage 6's factoring of its query (scripts/fresh_host.py, ledger stage fresh-v2-factor) and
+  # Stage 6's label chain (lwt.stage6_labels). Its settings are built only once the method is frozen (D-085), as the
+  # Stage 6 schedules fresh-v2 (the queue) and fresh-v2-reserves (scripts/fresh_host.py draws). Variants that do not
+  # compile whole are judged by the inherited-error rule (D-066).
+  CVE-2022-4583:
+    project: LEMS/jLEMS
+    operation: write            # new FileOutputStream(f) in JUtil.unpackJar
+    status: running             # label chain from 2026-11-24 17:38:56 (42533ba); host from 17:39:20
+  CVE-2022-21675:
+    project: Konloch/bytecode-viewer
+    operation: write            # new FileOutputStream(f) in ZipUtils.unzipFilesToPath
+    status: running             # label chain from 2026-11-24 17:38:58 (42533ba); host from 17:39:20
+  CVE-2022-39367:
+    project: davemckain/qtiworks
+    operation: write            # new FileOutputStream(destFile) in AssessmentPackageFileImporter.tryUnpackZipFile
+    status: running             # prepared with --unresolved-ok (D-056); label chain from 17:52:22 (9d0c286); host
+                                # from 17:52:13
+  # The first two reserves, in their fixed order, prepared as insurance as the queue was (D-085's amendment of 25 Nov
+  # 00:53); each is predicted and scored only if D-087's reserve rule admits it (reading 12).
+  CVE-2025-14311:
+    project: JMRI/JMRI
+    operation: write            # new FileOutputStream(file) in UnzipFileClass.unzipFunction
+    status: running             # label chain from 2026-11-25 01:12:57 (b8e0716); host from 01:13:02
+  CVE-2026-23907:
+    project: apache/pdfbox
+    operation: write            # new FileOutputStream(file) in ExtractEmbeddedFiles.extractFile
+    status: running             # label chain from 2026-11-25 01:02:37 (b3fe200); host from 01:02:37

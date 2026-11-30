@@ -1,0 +1,21 @@
+[
+  {
+    "target": "zip4j fixture",
+    "cve": "CVE-2018-1002202",
+    "level": "method",
+    "harm_levels": ["method", "operation"],
+    "unavailable": null,
+    "pairs": ["ZS-anchor/ZS-twin"],
+    "left_out": {},
+    "draws": {
+      "1": {"status": "scored", "recorded": true, "items": {"1": null, "2": true, "3": true}, "success": null,
+            "failure": null, "repairs": ["ZS-anchor/ZS-twin"], "silenced": {"method": [], "operation": []},
+            "end_to_end_counts": true, "end_to_end_wins": {"simple_memory_stage5": null, "matched_compute": null}},
+      "2": {"status": null, "recorded": false, "items": {"1": null, "2": null, "3": null}, "success": null,
+            "failure": null, "end_to_end_counts": null,
+            "end_to_end_wins": {"simple_memory_stage5": null, "matched_compute": null}}
+    },
+    "success": null,
+    "end_to_end": null
+  }
+]

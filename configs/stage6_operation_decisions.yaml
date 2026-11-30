@@ -1,0 +1,46 @@
+# Operator decisions on offer-operation sites without data flow from the checked value
+# (docs/STAGE6_PROTOCOL.md §2 Lift; library review S6-L02, round 3).
+# Recorded on 2026-11-22 23:20 SGT by the coordinating agent acting as operator, from
+# reports/stage6/operation_candidates.md (b2d33ed) and the public fixed source of each construction CVE.
+# Sites with CodeQL flow from the checked value are accepted automatically and are not listed here.
+# Scope of the zip4j accepts (library review S6-L11, round 4): they hold for extraction under the entry's header name
+# (newFileName null or empty), where getOutputFileNameWithPath and checkOutputDirectoryStructure rebuild exactly the
+# path Unzip.java:138-140 checks. A lift that models a replacement name (newFileName) is not covered: its operand needs
+# its own evidence that it resolves to the checked path, and without it the site counts as undecided.
+decisions:
+  CVE-2018-1002202:
+    - site: {file: src/main/java/net/lingala/zip4j/unzip/UnzipEngine.java, line: 432, callee: FileOutputStream.<init>, operand: File}
+      decision: accept
+      reason: >-
+        The extraction write. getOutputStream opens new File(getOutputFileNameWithPath(outPath, newFileName)), the
+        entry's target outPath + file name, which is the path initExtractFile validates as completePath. UnzipEngine
+        rebuilds that path instead of passing it, so CodeQL finds no flow; the operand is the protected value.
+    - site: {file: src/main/java/net/lingala/zip4j/unzip/UnzipEngine.java, line: 425, callee: File.mkdirs, operand: File}
+      decision: accept
+      reason: >-
+        Creates the parent directory of the same rebuilt extraction target (file.getParentFile()); same protected
+        value as line 432.
+    - site: {file: src/main/java/net/lingala/zip4j/unzip/UnzipEngine.java, line: 429, callee: File.delete, operand: File}
+      decision: accept
+      reason: >-
+        Deletes an existing file at the same rebuilt extraction target before the write; same protected value as
+        line 432.
+    - site: {file: src/main/java/net/lingala/zip4j/unzip/Unzip.java, line: 208, callee: File.mkdirs, operand: File}
+      decision: accept
+      reason: >-
+        checkOutputDirectoryStructure creates the parent directories of outPath + fileName, the entry's extraction
+        target; the path is rebuilt from the same parts the fix validates, so the operand is the protected value.
+    - site: {file: src/main/java/net/lingala/zip4j/io/SplitOutputStream.java, line: 135, callee: RandomAccessFile.<init>, operand: File}
+      decision: reject
+      reason: >-
+        Opens the archive's own next split file while creating a split zip (zipFile); unrelated to the extracted
+        entry's path that the fix checks.
+    - site: {file: src/main/java/net/lingala/zip4j/io/SplitOutputStream.java, line: 135, callee: RandomAccessFile.<init>, operand: String}
+      decision: reject
+      reason: >-
+        The same call's mode argument (InternalZipConstants.WRITE_MODE); not a path, and the call is unrelated to
+        extraction.
+    - site: {file: src/main/java/net/lingala/zip4j/io/SplitOutputStream.java, line: 130, callee: File.renameTo, operand: File}
+      decision: reject
+      reason: >-
+        Renames the archive's own split file during zip creation; unrelated to the extracted entry's path.

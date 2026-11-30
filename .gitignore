@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
+
+# Large or machine-specific state lives under $LWT_DATA_ROOT, never here.
+/data/
+/runs/
+/cves/
+*.sarif
+*.bqrs
+codeql-db*/
+
+# Credentials: never commit.
+.env
+secrets/
+*.token

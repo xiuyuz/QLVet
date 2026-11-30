@@ -1,0 +1,27 @@
+# The amendments applied after the Stage 6 freeze (D-073; amendment 4 by D-074), each with its reviewed commit and its
+# review rounds, in order (folders under $LWT_DATA_ROOT/reviews/). The pre-scoring record pins the decisions' text,
+# resolves each commit, and pins each round's prompt, launch record and review (scripts/stage6_freeze_manifest.py
+# --pre-scoring); it lists an amendment as missing until its last round passed and its commit is in the checkout. Add a
+# round's folder, and the commit it reviewed, as each round ends.
+decisions: [D-073, D-074, D-076]
+amendments:
+  - amendment: 1
+    what: Maven Central checksums in fetch_jars; a jar that never matches goes back for repair
+    commit: 94965ae3efdf402d9d783c58b607e400128b3c33
+    reviews: [code-20261123-amend1, code-20261123-amend1-r2]
+  - amendment: 2
+    what: every target whose required rows are published by the cutoff is scored
+    commit: 6186843aedbb95e689badbbb513219e094aa3619
+    reviews: [code-20261123-amend2, code-20261123-amend23-r]
+  - amendment: 3
+    what: mpxj's label builder gets one fresh run after its failed one, by the operator's recorded decision
+    commit: 6186843aedbb95e689badbbb513219e094aa3619
+    reviews: [code-20261123-amend3, code-20261123-amend3-r2, code-20261123-amend23-r]
+  - amendment: 4
+    what: the cutoff is the switch records' own, when they are made (D-074); a cutoff other than Friday's needs D-074
+    commit: 6eb9b2294b896d6469c6a291a75dd2307143dcbc
+    reviews: [code-20261123-amend4]
+  - amendment: 5
+    what: the main study's Stage 7 outputs are bound to its own cohort (configs/cohort.yaml) and its ledger window (--until 17:45 SGT) (D-076)
+    commit: e792f2fcb0a45837a95d46a7b05455dca2a299ca
+    reviews: [code-20261123-amend5, code-20261123-amend5-r2]

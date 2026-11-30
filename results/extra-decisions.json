@@ -1,0 +1,1860 @@
+[
+  {
+    "target": "CVE-2020-8570",
+    "cve": "CVE-2020-8570",
+    "level": "method",
+    "harm_levels": [
+      "method",
+      "operation"
+    ],
+    "unavailable": null,
+    "pairs": [],
+    "left_out": {},
+    "drift_unknown": [],
+    "pair_families": {
+      "ZS-6f5f65b57a/ZS-4c82dd5f38": {
+        "family": "T07F",
+        "edit": "the check tests another value"
+      },
+      "ZS-6f5f65b57a/ZS-7b85277b86": {
+        "family": "T08F",
+        "edit": "the result is ignored"
+      },
+      "ZS-6f5f65b57a/ZS-3f92a19be9": {
+        "family": "T09F",
+        "edit": "the check runs after the write"
+      },
+      "ZS-9abf10c74e/ZS-a538223ab4": {
+        "family": "T04B",
+        "edit": "the helper's result is ignored"
+      }
+    },
+    "draws": {
+      "1": {
+        "items": {
+          "1": false,
+          "2": false,
+          "3": true
+        },
+        "success": false,
+        "item1": {
+          "builtin": {
+            "learned": [
+              0,
+              0
+            ],
+            "other": [
+              0,
+              0
+            ],
+            "ran": true,
+            "beats": false
+          },
+          "simple_memory": {
+            "learned": [
+              0,
+              0
+            ],
+            "other": [
+              0,
+              0
+            ],
+            "ran": true,
+            "beats": false
+          },
+          "scratch": {
+            "learned": [
+              0,
+              0
+            ],
+            "other": [
+              0,
+              0
+            ],
+            "ran": false,
+            "beats": null
+          }
+        },
+        "repairs": [],
+        "possible_repairs": [],
+        "silenced": {
+          "method": [],
+          "operation": []
+        },
+        "unsure_silenced": {
+          "method": [],
+          "operation": []
+        },
+        "prerequisites": {
+          "corrects": [],
+          "regresses": [],
+          "credit": false
+        },
+        "end_to_end": {
+          "simple_memory_stage5": false,
+          "matched_compute": false
+        },
+        "end_to_end_ran": {
+          "simple_memory_stage5": true,
+          "matched_compute": true
+        },
+        "status": "scored",
+        "recorded": true,
+        "end_to_end_counts": true,
+        "end_to_end_excluded": {
+          "simple_memory_stage5": false,
+          "matched_compute": false
+        },
+        "rejected_controls": [],
+        "failure": null,
+        "end_to_end_wins": {
+          "simple_memory_stage5": false,
+          "matched_compute": false
+        },
+        "offer": {
+          "entry": "entries/CVE-2018-1002200",
+          "source_cve": "CVE-2018-1002200",
+          "sha256": "b1b2835dc2c99d15222a6b19a4abbbc461bb7acb656f1c761e3d4765f8fda9a1"
+        },
+        "note": "",
+        "pair_counts": {
+          "original": {
+            "method": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            },
+            "operation": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            }
+          },
+          "none": {
+            "method": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            },
+            "operation": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            }
+          },
+          "builtin": {
+            "method": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            },
+            "operation": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            }
+          },
+          "simple_memory": {
+            "method": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            },
+            "operation": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            }
+          },
+          "learned_no_conditions": {
+            "method": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            },
+            "operation": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            }
+          },
+          "learned": {
+            "method": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            },
+            "operation": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            }
+          },
+          "hand_written": {
+            "method": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            },
+            "operation": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            }
+          },
+          "simple_memory_stage5": {
+            "method": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            },
+            "operation": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            }
+          },
+          "matched_compute": {
+            "method": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            },
+            "operation": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            }
+          }
+        }
+      },
+      "2": {
+        "items": {
+          "1": false,
+          "2": false,
+          "3": true
+        },
+        "success": false,
+        "item1": {
+          "builtin": {
+            "learned": [
+              0,
+              0
+            ],
+            "other": [
+              0,
+              0
+            ],
+            "ran": true,
+            "beats": false
+          },
+          "simple_memory": {
+            "learned": [
+              0,
+              0
+            ],
+            "other": [
+              0,
+              0
+            ],
+            "ran": true,
+            "beats": false
+          },
+          "scratch": {
+            "learned": [
+              0,
+              0
+            ],
+            "other": [
+              0,
+              0
+            ],
+            "ran": true,
+            "beats": false
+          }
+        },
+        "repairs": [],
+        "possible_repairs": [],
+        "silenced": {
+          "method": [],
+          "operation": []
+        },
+        "unsure_silenced": {
+          "method": [],
+          "operation": []
+        },
+        "prerequisites": {
+          "corrects": [],
+          "regresses": [],
+          "credit": false
+        },
+        "end_to_end": {
+          "simple_memory_stage5": false,
+          "matched_compute": false
+        },
+        "end_to_end_ran": {
+          "simple_memory_stage5": true,
+          "matched_compute": true
+        },
+        "status": "scored",
+        "recorded": true,
+        "end_to_end_counts": true,
+        "end_to_end_excluded": {
+          "simple_memory_stage5": false,
+          "matched_compute": false
+        },
+        "rejected_controls": [],
+        "failure": null,
+        "end_to_end_wins": {
+          "simple_memory_stage5": false,
+          "matched_compute": false
+        },
+        "offer": {
+          "entry": "entries/CVE-2018-1002200",
+          "source_cve": "CVE-2018-1002200",
+          "sha256": "386d8abb539ea268e9f74a3bae0a438e476a09c2968788773dd72e538e68d649"
+        },
+        "note": "",
+        "pair_counts": {
+          "original": {
+            "method": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            },
+            "operation": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            }
+          },
+          "none": {
+            "method": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            },
+            "operation": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            }
+          },
+          "builtin": {
+            "method": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            },
+            "operation": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            }
+          },
+          "simple_memory": {
+            "method": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            },
+            "operation": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            }
+          },
+          "learned_no_conditions": {
+            "method": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            },
+            "operation": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            }
+          },
+          "learned": {
+            "method": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            },
+            "operation": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            }
+          },
+          "hand_written": {
+            "method": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            },
+            "operation": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            }
+          },
+          "scratch": {
+            "method": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            },
+            "operation": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            }
+          },
+          "simple_memory_stage5": {
+            "method": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            },
+            "operation": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            }
+          },
+          "matched_compute": {
+            "method": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            },
+            "operation": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 0
+            }
+          }
+        }
+      }
+    },
+    "success": false,
+    "end_to_end": false
+  },
+  {
+    "target": "CVE-2023-40828",
+    "cve": "CVE-2023-40828",
+    "level": "method",
+    "harm_levels": [
+      "method",
+      "operation"
+    ],
+    "unavailable": null,
+    "pairs": [
+      "ZS-321025651d/ZS-7446c8e187",
+      "ZS-321025651d/ZS-e86fc17720",
+      "ZS-321025651d/ZS-9276efb2e2",
+      "ZS-60acf5c6a1/ZS-af523ed051"
+    ],
+    "left_out": {},
+    "drift_unknown": [],
+    "pair_families": {
+      "ZS-321025651d/ZS-7446c8e187": {
+        "family": "T07F",
+        "edit": "the check tests another value"
+      },
+      "ZS-321025651d/ZS-e86fc17720": {
+        "family": "T08F",
+        "edit": "the result is ignored"
+      },
+      "ZS-321025651d/ZS-9276efb2e2": {
+        "family": "T09F",
+        "edit": "the check runs after the write"
+      },
+      "ZS-60acf5c6a1/ZS-af523ed051": {
+        "family": "T04B",
+        "edit": "the helper's result is ignored"
+      }
+    },
+    "draws": {
+      "1": {
+        "items": {
+          "1": true,
+          "2": true,
+          "3": true
+        },
+        "success": true,
+        "item1": {
+          "builtin": {
+            "learned": [
+              4,
+              0
+            ],
+            "other": [
+              3,
+              0
+            ],
+            "ran": true,
+            "beats": true
+          },
+          "simple_memory": {
+            "learned": [
+              4,
+              0
+            ],
+            "other": [
+              1,
+              0
+            ],
+            "ran": true,
+            "beats": true
+          },
+          "scratch": {
+            "learned": [
+              4,
+              0
+            ],
+            "other": [
+              3,
+              0
+            ],
+            "ran": true,
+            "beats": true
+          }
+        },
+        "repairs": [
+          "ZS-60acf5c6a1/ZS-af523ed051"
+        ],
+        "possible_repairs": [],
+        "silenced": {
+          "method": [],
+          "operation": []
+        },
+        "unsure_silenced": {
+          "method": [],
+          "operation": []
+        },
+        "prerequisites": {
+          "corrects": [
+            "ZS-19d8b65212",
+            "ZS-b27d4016ed"
+          ],
+          "regresses": [],
+          "credit": true
+        },
+        "end_to_end": {
+          "simple_memory_stage5": true,
+          "matched_compute": true
+        },
+        "end_to_end_ran": {
+          "simple_memory_stage5": true,
+          "matched_compute": true
+        },
+        "status": "scored",
+        "recorded": true,
+        "end_to_end_counts": true,
+        "end_to_end_excluded": {
+          "simple_memory_stage5": false,
+          "matched_compute": false
+        },
+        "rejected_controls": [],
+        "failure": null,
+        "end_to_end_wins": {
+          "simple_memory_stage5": true,
+          "matched_compute": true
+        },
+        "offer": {
+          "entry": "entries/CVE-2018-1002200",
+          "source_cve": "CVE-2018-1002200",
+          "sha256": "b1b2835dc2c99d15222a6b19a4abbbc461bb7acb656f1c761e3d4765f8fda9a1"
+        },
+        "note": "",
+        "pair_counts": {
+          "original": {
+            "method": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "none": {
+            "method": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "builtin": {
+            "method": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "simple_memory": {
+            "method": {
+              "complete": 1,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 1,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "learned_no_conditions": {
+            "method": {
+              "complete": 4,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 4,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "learned": {
+            "method": {
+              "complete": 4,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 4,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "hand_written": {
+            "method": {
+              "complete": 4,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 4,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "scratch": {
+            "method": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "simple_memory_stage5": {
+            "method": {
+              "complete": 1,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 1,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "matched_compute": {
+            "method": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            }
+          }
+        }
+      },
+      "2": {
+        "items": {
+          "1": false,
+          "2": false,
+          "3": true
+        },
+        "success": false,
+        "item1": {
+          "builtin": {
+            "learned": [
+              3,
+              0
+            ],
+            "other": [
+              3,
+              0
+            ],
+            "ran": true,
+            "beats": false
+          },
+          "simple_memory": {
+            "learned": [
+              3,
+              0
+            ],
+            "other": [
+              1,
+              0
+            ],
+            "ran": true,
+            "beats": true
+          },
+          "scratch": {
+            "learned": [
+              3,
+              0
+            ],
+            "other": [
+              3,
+              0
+            ],
+            "ran": true,
+            "beats": false
+          }
+        },
+        "repairs": [],
+        "possible_repairs": [],
+        "silenced": {
+          "method": [],
+          "operation": []
+        },
+        "unsure_silenced": {
+          "method": [],
+          "operation": []
+        },
+        "prerequisites": {
+          "corrects": [],
+          "regresses": [
+            "ZS-52e6a94d91",
+            "ZS-60acf5c6a1",
+            "ZS-79268bdab1",
+            "ZS-7d54642bd8",
+            "ZS-845b06070b"
+          ],
+          "credit": false
+        },
+        "end_to_end": {
+          "simple_memory_stage5": true,
+          "matched_compute": false
+        },
+        "end_to_end_ran": {
+          "simple_memory_stage5": true,
+          "matched_compute": true
+        },
+        "status": "scored",
+        "recorded": true,
+        "end_to_end_counts": true,
+        "end_to_end_excluded": {
+          "simple_memory_stage5": false,
+          "matched_compute": false
+        },
+        "rejected_controls": [],
+        "failure": null,
+        "end_to_end_wins": {
+          "simple_memory_stage5": true,
+          "matched_compute": false
+        },
+        "offer": {
+          "entry": "entries/CVE-2018-1002200",
+          "source_cve": "CVE-2018-1002200",
+          "sha256": "386d8abb539ea268e9f74a3bae0a438e476a09c2968788773dd72e538e68d649"
+        },
+        "note": "",
+        "pair_counts": {
+          "original": {
+            "method": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "none": {
+            "method": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "builtin": {
+            "method": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "simple_memory": {
+            "method": {
+              "complete": 1,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 1,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "learned_no_conditions": {
+            "method": {
+              "complete": 4,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 4,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "learned": {
+            "method": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "hand_written": {
+            "method": {
+              "complete": 4,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 4,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "scratch": {
+            "method": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "simple_memory_stage5": {
+            "method": {
+              "complete": 1,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 1,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "matched_compute": {
+            "method": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            }
+          }
+        }
+      }
+    },
+    "success": false,
+    "end_to_end": false
+  },
+  {
+    "target": "CVE-2023-37476",
+    "cve": "CVE-2023-37476",
+    "level": "method",
+    "harm_levels": [
+      "method",
+      "operation"
+    ],
+    "unavailable": null,
+    "pairs": [
+      "ZS-76a54c0ce3/ZS-1b3d708072",
+      "ZS-76a54c0ce3/ZS-470267ba20",
+      "ZS-76a54c0ce3/ZS-d07bc9a1f3",
+      "ZS-d08da4bb59/ZS-1989cace71"
+    ],
+    "left_out": {},
+    "drift_unknown": [],
+    "pair_families": {
+      "ZS-76a54c0ce3/ZS-1b3d708072": {
+        "family": "T07F",
+        "edit": "the check tests another value"
+      },
+      "ZS-76a54c0ce3/ZS-470267ba20": {
+        "family": "T08F",
+        "edit": "the result is ignored"
+      },
+      "ZS-76a54c0ce3/ZS-d07bc9a1f3": {
+        "family": "T09F",
+        "edit": "the check runs after the write"
+      },
+      "ZS-d08da4bb59/ZS-1989cace71": {
+        "family": "T04B",
+        "edit": "the helper's result is ignored"
+      }
+    },
+    "draws": {
+      "1": {
+        "items": {
+          "1": false,
+          "2": true,
+          "3": true
+        },
+        "success": false,
+        "item1": {
+          "builtin": {
+            "learned": [
+              1,
+              0
+            ],
+            "other": [
+              3,
+              0
+            ],
+            "ran": true,
+            "beats": false
+          },
+          "simple_memory": {
+            "learned": [
+              1,
+              0
+            ],
+            "other": [
+              0,
+              0
+            ],
+            "ran": true,
+            "beats": true
+          },
+          "scratch": {
+            "learned": [
+              1,
+              0
+            ],
+            "other": [
+              2,
+              0
+            ],
+            "ran": true,
+            "beats": false
+          }
+        },
+        "repairs": [
+          "ZS-d08da4bb59/ZS-1989cace71"
+        ],
+        "possible_repairs": [],
+        "silenced": {
+          "method": [],
+          "operation": []
+        },
+        "unsure_silenced": {
+          "method": [],
+          "operation": []
+        },
+        "prerequisites": {
+          "corrects": [
+            "ZS-bd2b87cff5",
+            "ZS-e992009804"
+          ],
+          "regresses": [],
+          "credit": true
+        },
+        "end_to_end": {
+          "simple_memory_stage5": false,
+          "matched_compute": false
+        },
+        "end_to_end_ran": {
+          "simple_memory_stage5": true,
+          "matched_compute": true
+        },
+        "status": "scored",
+        "recorded": true,
+        "end_to_end_counts": true,
+        "end_to_end_excluded": {
+          "simple_memory_stage5": false,
+          "matched_compute": false
+        },
+        "rejected_controls": [],
+        "failure": null,
+        "end_to_end_wins": {
+          "simple_memory_stage5": false,
+          "matched_compute": false
+        },
+        "offer": {
+          "entry": "entries/CVE-2018-1002200",
+          "source_cve": "CVE-2018-1002200",
+          "sha256": "b1b2835dc2c99d15222a6b19a4abbbc461bb7acb656f1c761e3d4765f8fda9a1"
+        },
+        "note": "",
+        "pair_counts": {
+          "original": {
+            "method": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "none": {
+            "method": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "builtin": {
+            "method": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "simple_memory": {
+            "method": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "learned_no_conditions": {
+            "method": {
+              "complete": 1,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 1,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "learned": {
+            "method": {
+              "complete": 1,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 1,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "hand_written": {
+            "method": {
+              "complete": 4,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 4,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "scratch": {
+            "method": {
+              "complete": 2,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 2,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "simple_memory_stage5": {
+            "method": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "matched_compute": {
+            "method": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            }
+          }
+        }
+      },
+      "2": {
+        "items": {
+          "1": false,
+          "2": true,
+          "3": false
+        },
+        "success": false,
+        "item1": {
+          "builtin": {
+            "learned": [
+              1,
+              0
+            ],
+            "other": [
+              3,
+              0
+            ],
+            "ran": true,
+            "beats": false
+          },
+          "simple_memory": {
+            "learned": [
+              1,
+              0
+            ],
+            "other": [
+              3,
+              0
+            ],
+            "ran": true,
+            "beats": false
+          },
+          "scratch": {
+            "learned": [
+              1,
+              0
+            ],
+            "other": [
+              2,
+              0
+            ],
+            "ran": true,
+            "beats": false
+          }
+        },
+        "repairs": [
+          "ZS-d08da4bb59/ZS-1989cace71"
+        ],
+        "possible_repairs": [],
+        "silenced": {
+          "method": [
+            "ZS-bd2b87cff5",
+            "ZS-e992009804"
+          ],
+          "operation": [
+            "ZS-bd2b87cff5",
+            "ZS-e992009804"
+          ]
+        },
+        "unsure_silenced": {
+          "method": [],
+          "operation": []
+        },
+        "prerequisites": {
+          "corrects": [],
+          "regresses": [],
+          "credit": false
+        },
+        "end_to_end": {
+          "simple_memory_stage5": false,
+          "matched_compute": false
+        },
+        "end_to_end_ran": {
+          "simple_memory_stage5": true,
+          "matched_compute": true
+        },
+        "status": "scored",
+        "recorded": true,
+        "end_to_end_counts": true,
+        "end_to_end_excluded": {
+          "simple_memory_stage5": false,
+          "matched_compute": false
+        },
+        "rejected_controls": [],
+        "failure": null,
+        "end_to_end_wins": {
+          "simple_memory_stage5": false,
+          "matched_compute": false
+        },
+        "offer": {
+          "entry": "entries/CVE-2022-4244",
+          "source_cve": "CVE-2022-4244",
+          "sha256": "eaecec6f49b6c766f3646b4dfa68d34c59e1f6ff2ee2232b208d5456cc864d3f"
+        },
+        "note": "",
+        "pair_counts": {
+          "original": {
+            "method": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "none": {
+            "method": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "builtin": {
+            "method": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "simple_memory": {
+            "method": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "learned_no_conditions": {
+            "method": {
+              "complete": 1,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 1,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "learned": {
+            "method": {
+              "complete": 1,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 1,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "hand_written": {
+            "method": {
+              "complete": 4,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 4,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "scratch": {
+            "method": {
+              "complete": 2,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 2,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "simple_memory_stage5": {
+            "method": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "matched_compute": {
+            "method": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            }
+          }
+        }
+      }
+    },
+    "success": false,
+    "end_to_end": false
+  },
+  {
+    "target": "CVE-2022-4772",
+    "cve": "CVE-2022-4772",
+    "level": "method",
+    "harm_levels": [
+      "method",
+      "operation"
+    ],
+    "unavailable": null,
+    "pairs": [
+      "ZS-138c7ca64e/ZS-83caf0a377",
+      "ZS-138c7ca64e/ZS-0345c22e26",
+      "ZS-138c7ca64e/ZS-79afa03ba1",
+      "ZS-29f1f5761a/ZS-f10d192ea7"
+    ],
+    "left_out": {},
+    "drift_unknown": [],
+    "pair_families": {
+      "ZS-138c7ca64e/ZS-83caf0a377": {
+        "family": "T07F",
+        "edit": "the check tests another value"
+      },
+      "ZS-138c7ca64e/ZS-0345c22e26": {
+        "family": "T08F",
+        "edit": "the result is ignored"
+      },
+      "ZS-138c7ca64e/ZS-79afa03ba1": {
+        "family": "T09F",
+        "edit": "the check runs after the write"
+      },
+      "ZS-29f1f5761a/ZS-f10d192ea7": {
+        "family": "T04B",
+        "edit": "the helper's result is ignored"
+      }
+    },
+    "draws": {
+      "1": {
+        "items": {
+          "1": false,
+          "2": false,
+          "3": true
+        },
+        "success": false,
+        "item1": {
+          "builtin": {
+            "learned": [
+              0,
+              0
+            ],
+            "other": [
+              3,
+              0
+            ],
+            "ran": true,
+            "beats": false
+          },
+          "simple_memory": {
+            "learned": [
+              0,
+              0
+            ],
+            "other": [
+              0,
+              0
+            ],
+            "ran": true,
+            "beats": false
+          },
+          "scratch": {
+            "learned": [
+              0,
+              0
+            ],
+            "other": [
+              3,
+              0
+            ],
+            "ran": true,
+            "beats": false
+          }
+        },
+        "repairs": [],
+        "possible_repairs": [],
+        "silenced": {
+          "method": [],
+          "operation": []
+        },
+        "unsure_silenced": {
+          "method": [],
+          "operation": []
+        },
+        "prerequisites": {
+          "corrects": [
+            "ZS-21ce9d485b",
+            "ZS-7f9fb3c2ba"
+          ],
+          "regresses": [],
+          "credit": true
+        },
+        "end_to_end": {
+          "simple_memory_stage5": false,
+          "matched_compute": false
+        },
+        "end_to_end_ran": {
+          "simple_memory_stage5": true,
+          "matched_compute": true
+        },
+        "status": "scored",
+        "recorded": true,
+        "end_to_end_counts": true,
+        "end_to_end_excluded": {
+          "simple_memory_stage5": false,
+          "matched_compute": false
+        },
+        "rejected_controls": [],
+        "failure": null,
+        "end_to_end_wins": {
+          "simple_memory_stage5": false,
+          "matched_compute": false
+        },
+        "offer": {
+          "entry": "entries/CVE-2018-1002200",
+          "source_cve": "CVE-2018-1002200",
+          "sha256": "b1b2835dc2c99d15222a6b19a4abbbc461bb7acb656f1c761e3d4765f8fda9a1"
+        },
+        "note": "",
+        "pair_counts": {
+          "original": {
+            "method": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "none": {
+            "method": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "builtin": {
+            "method": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "simple_memory": {
+            "method": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "learned_no_conditions": {
+            "method": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 1,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "learned": {
+            "method": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 1,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "hand_written": {
+            "method": {
+              "complete": 4,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 4,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "scratch": {
+            "method": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "simple_memory_stage5": {
+            "method": {
+              "complete": 1,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 1,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "matched_compute": {
+            "method": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            }
+          }
+        }
+      },
+      "2": {
+        "items": {
+          "1": false,
+          "2": true,
+          "3": false
+        },
+        "success": false,
+        "item1": {
+          "builtin": {
+            "learned": [
+              1,
+              0
+            ],
+            "other": [
+              3,
+              0
+            ],
+            "ran": true,
+            "beats": false
+          },
+          "simple_memory": {
+            "learned": [
+              1,
+              0
+            ],
+            "other": [
+              3,
+              0
+            ],
+            "ran": true,
+            "beats": false
+          },
+          "scratch": {
+            "learned": [
+              1,
+              0
+            ],
+            "other": [
+              3,
+              0
+            ],
+            "ran": true,
+            "beats": false
+          }
+        },
+        "repairs": [
+          "ZS-29f1f5761a/ZS-f10d192ea7"
+        ],
+        "possible_repairs": [],
+        "silenced": {
+          "method": [
+            "ZS-21ce9d485b",
+            "ZS-7f9fb3c2ba"
+          ],
+          "operation": [
+            "ZS-21ce9d485b",
+            "ZS-7f9fb3c2ba"
+          ]
+        },
+        "unsure_silenced": {
+          "method": [],
+          "operation": []
+        },
+        "prerequisites": {
+          "corrects": [],
+          "regresses": [],
+          "credit": false
+        },
+        "end_to_end": {
+          "simple_memory_stage5": false,
+          "matched_compute": false
+        },
+        "end_to_end_ran": {
+          "simple_memory_stage5": true,
+          "matched_compute": true
+        },
+        "status": "scored",
+        "recorded": true,
+        "end_to_end_counts": true,
+        "end_to_end_excluded": {
+          "simple_memory_stage5": false,
+          "matched_compute": false
+        },
+        "rejected_controls": [],
+        "failure": null,
+        "end_to_end_wins": {
+          "simple_memory_stage5": false,
+          "matched_compute": false
+        },
+        "offer": {
+          "entry": "entries/CVE-2022-4244",
+          "source_cve": "CVE-2022-4244",
+          "sha256": "eaecec6f49b6c766f3646b4dfa68d34c59e1f6ff2ee2232b208d5456cc864d3f"
+        },
+        "note": "",
+        "pair_counts": {
+          "original": {
+            "method": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "none": {
+            "method": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 0,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "builtin": {
+            "method": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "simple_memory": {
+            "method": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "learned_no_conditions": {
+            "method": {
+              "complete": 1,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 1,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "learned": {
+            "method": {
+              "complete": 1,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 1,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "hand_written": {
+            "method": {
+              "complete": 4,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 4,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "scratch": {
+            "method": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "simple_memory_stage5": {
+            "method": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            }
+          },
+          "matched_compute": {
+            "method": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            },
+            "operation": {
+              "complete": 3,
+              "unknown": 0,
+              "total": 4
+            }
+          }
+        }
+      }
+    },
+    "success": false,
+    "end_to_end": false
+  }
+]

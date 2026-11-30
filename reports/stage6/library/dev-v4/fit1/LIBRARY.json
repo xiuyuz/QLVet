@@ -1,0 +1,185 @@
+{
+  "name": "dev-v4-fit1",
+  "batch": "dev-v4",
+  "fit": 1,
+  "frozen_at": "20261122-210032",
+  "model": "claude-sonnet-5-5",
+  "code": {
+    "commit": "6b219030d5e928e83ec9bcde7ca3af188a45fb3f",
+    "uncommitted": false,
+    "src_digest": "12908266ea72ca8ccfbc517189846d65b52d04cd26b41ec11422a0608862426e",
+    "configs_sha256": {
+      "harness.lock.json": "9fd1d67d638f0b8532f90acf8dc5fe8fe9f0a8ac49f58e213e62e4b808fa6b40",
+      "project.yaml": "489376a0b91403cdb68b83cce4eaf73279c979d2d15346e2c5a9f5366e3b253f",
+      "split.yaml": "f4ed2ae79fed224a47b6ef18c9e6ed075441aa411e6c86100de42ec471f8bfb5"
+    },
+    "prompts_sha256": {
+      "memory/alternatives.md": "71715c5a3fcfb1e7ea40b9520e8a680be0df68754229806d2c93ea76bb144b5a",
+      "memory/card.md": "9ce008472cb29e51d1d968bff6b1dc61b56a2a962af6662f450f79918b82ae2a",
+      "memory/extract.md": "fbb3093a9f319ffb2188606b1c4fb4171c6d1fb93e4ebc73af2bab2971335935",
+      "memory/history/lift_fixture.v1.md": "d1b5ce6985496949f6346052ef314e314ea083c44dfd8d57a32269656207b5b8",
+      "memory/history/lift_fixture.v2.md": "8fe2e4df0774787cd1e86bbac1493c4218d30e3c95d35368ae711abf5467b5d7",
+      "memory/lift_fixture.md": "c8789b99294fc7a6cb7cfdbfbf677e17bc928628f3d8b516fa07a70e0eb178e4",
+      "memory/refine.md": "383e637d63824df1d4970317cbef620f0f7b0eada45d0f15f77a4fbcf3f51244",
+      "memory/section.md": "e9ccbf8ddbd3223a4b2ebf1edc35d3e0d696d0a3d67176a5d092f240884e2eb6",
+      "r/alternatives.md": "85dfc5a407f57e274dbf4879e596b4b8a2560c52b2dce4166a4d2fd332e98b74",
+      "r/extract.md": "a2e52f323a62fb556c4496e82a068bcac428d8c2b3145e2f253d8cebeb42987b",
+      "r/refine.md": "5cf9380eb142cf38f766d0d1e75e3c5973dfa0280c56195f321f05ce8c87a0ba",
+      "review/labels_blind.md": "11d76cd7cfe2f95ac68c77572e835b9f8d2c0ac24212c58b7ae73ff5129f989c",
+      "review/labels_blind.schema.json": "e5ff9bc36023cd7c86845db12b818e13889437b60ceee59668fa8ae7d9c21538",
+      "review/review_output.schema.json": "077a39490ee31809992758471a5f3f53021d199882dc04cd79285d967d8df2ed",
+      "review/stage-0-focus.md": "398c90413ab684e546334eb96457ee81b7cfe413da20fa8c8eb941a1d4c48559",
+      "review/stage-1-focus.md": "5a3134a1d5beeae45e652bf5f574d95ec4e933dadf35a7f3aaf65cd1ae8e5c91",
+      "review/stage-2-focus.md": "1851fe9ff89f2a94c056961345a9f1f02132262c730aa1da90875144225c7f82",
+      "review/stage-3-focus.md": "0f3940c53679e6158fb3213c5294afca9358455b9e4780f8413ccf26e1f7db38",
+      "review/stage-4-focus.md": "d8657c1d11e2e6d3c5768f6416f921e4edba2d6398701ba7e77eaa1e0cf07eb0",
+      "review/stage-5-focus.md": "7fd55f0782963a1d42b281500c809a38c7a5214c2d79fe60bcac4b33dfe9f0f0",
+      "review/stage_review.md": "8af644651d86013eaf80611ec09695653f3d7d2fb14e35991d29834603c4c5f1",
+      "stage6/entry.md": "9eabd12dc573e71b40bf6be897a7f8197ad3907fb8813c3c1bff16011b91dec4",
+      "stage6/factor.md": "ac493f7db120b25ef8c869783daf4997ebf5eb112c2a81e6142fed81b9bcf160",
+      "stage6/repair.md": "039fee4f372b4f36590491e2a07e375b76f1131c7fdad34f4c0f75ee74581ce2"
+    }
+  },
+  "entries": [
+    {
+      "source_cve": "CVE-2018-1002200",
+      "attempt": "CVE-2018-1002200-fit1-1",
+      "dir": "entries/CVE-2018-1002200",
+      "entry_sha256": "fe3870c15e986a80cc1f6d9a5c1e30c948e296ca34c2fad0ff3c1ae9c868aff6",
+      "slot_sha256": "4bf34d1c2ea65f8d8d5faf17a9d2c75938db1baf445dd8aef5239a7e442015f9",
+      "summary_sha256": "5d5b9055c46cc7f4a44080fd352f5ae9de80e11021177f084358100064b0fbf2",
+      "pairs_completed": 6,
+      "operation": {
+        "type": "FileOutputStream",
+        "member": "<init>",
+        "operand": "File"
+      },
+      "check_calls": [
+        {
+          "type": "File",
+          "member": "getCanonicalPath"
+        },
+        {
+          "type": "String",
+          "member": "startsWith"
+        }
+      ],
+      "groups": {
+        "origin_group": "zip-slip-2018",
+        "related_group": "plexus"
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "source_cve": "CVE-2018-1002202",
+      "attempt": "CVE-2018-1002202-fit1-1",
+      "why": [
+        "A1: the historical pair is not separated: {'reference-vulnerable': True, 'reference-fixed': True}",
+        "A1: removing the slot changes no verdict (inert)"
+      ]
+    }
+  ],
+  "missing": [
+    "CVE-2018-1002201",
+    "CVE-2022-4244",
+    "CVE-2023-37460"
+  ],
+  "attempts": [
+    "CVE-2018-1002200-fit1-1",
+    "CVE-2018-1002202-fit1-1"
+  ],
+  "cost": {
+    "runs": {
+      "l-CVE-2018-1002200-fit1-1-20261122-203656": {
+        "invocations": 3,
+        "settled": 3,
+        "tokens": {
+          "input": 54,
+          "cache_read": 511231,
+          "cache_write": 33132,
+          "output": 16987,
+          "reasoning": 2410,
+          "total": 561404
+        },
+        "unresolved": []
+      },
+      "l-CVE-2018-1002200-fit1-1-20261122-203656-lift": {
+        "invocations": 1,
+        "settled": 1,
+        "tokens": {
+          "input": 8,
+          "cache_read": 42355,
+          "cache_write": 4307,
+          "output": 1607,
+          "reasoning": 628,
+          "total": 48277
+        },
+        "unresolved": []
+      },
+      "l-CVE-2018-1002200-fit1-1-20261122-203656-lift2": {
+        "invocations": 0,
+        "settled": 0,
+        "tokens": {
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0,
+          "reasoning": 0,
+          "total": 0
+        },
+        "unresolved": []
+      },
+      "l-CVE-2018-1002202-fit1-1-20261122-203656": {
+        "invocations": 3,
+        "settled": 3,
+        "tokens": {
+          "input": 64,
+          "cache_read": 628189,
+          "cache_write": 32506,
+          "output": 18268,
+          "reasoning": 2091,
+          "total": 679027
+        },
+        "unresolved": []
+      },
+      "l-CVE-2018-1002202-fit1-1-20261122-203656-lift": {
+        "invocations": 1,
+        "settled": 1,
+        "tokens": {
+          "input": 8,
+          "cache_read": 41967,
+          "cache_write": 4377,
+          "output": 1802,
+          "reasoning": 614,
+          "total": 48154
+        },
+        "unresolved": []
+      },
+      "l-CVE-2018-1002202-fit1-1-20261122-203656-lift2": {
+        "invocations": 0,
+        "settled": 0,
+        "tokens": {
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0,
+          "reasoning": 0,
+          "total": 0
+        },
+        "unresolved": []
+      }
+    },
+    "total": {
+      "input": 134,
+      "cache_read": 1223742,
+      "cache_write": 74322,
+      "output": 38664,
+      "reasoning": 5743,
+      "total": 1336862
+    },
+    "invocations": 8,
+    "unresolved": []
+  },
+  "entries_digest": "c7cd8b98a030be743451bacd26d0501692cdf55152064d28f90b002fc087d9f0"
+}

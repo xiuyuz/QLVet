@@ -1,0 +1,348 @@
+{
+  "component_id": "C-d4e46856",
+  "version": 1,
+  "kind": "barrier",
+  "interface": "predicate isContainmentGuarded(DataFlow::Node node)",
+  "code": "import java\nimport semmle.code.java.dataflow.DataFlow\nimport semmle.code.java.controlflow.Guards\nimport semmle.code.java.security.PathSanitizer\nimport semmle.code.java.security.Sanitizers\n\nprivate predicate isArchivePathResolver(MethodCall call) {\n  call.getMethod().hasQualifiedName(\"org.codehaus.plexus.util\", \"FileUtils\", \"resolveFile\") and\n  call.getMethod().getNumberOfParameters() = 2\n}\n\nprivate predicate destinationRootCheck(Guard guard, Expr checkedFile, boolean branch) {\n  branch = true and\n  exists(MethodCall comparison, MethodCall destinationPath, MethodCall rootPath,\n      MethodCall resolution |\n    guard = comparison and\n    comparison.getMethod().hasQualifiedName(\"java.lang\", \"String\", \"startsWith\") and\n    comparison.getMethod().getNumberOfParameters() = 1 and\n    comparison.getQualifier() = destinationPath and\n    comparison.getArgument(0) = rootPath and\n    destinationPath.getMethod().hasQualifiedName(\"java.io\", \"File\", \"getAbsolutePath\") and\n    rootPath.getMethod().hasQualifiedName(\"java.io\", \"File\", \"getAbsolutePath\") and\n    checkedFile = destinationPath.getQualifier() and\n    isArchivePathResolver(resolution) and\n    DataFlow::localExprFlow(resolution, checkedFile) and\n    DataFlow::localExprFlow(resolution.getArgument(0), rootPath.getQualifier())\n  )\n}\n\n/** Holds for nodes excluded from archive pathname propagation. */\npredicate isContainmentGuarded(DataFlow::Node node) {\n  node instanceof PathInjectionSanitizer or\n  node instanceof SimpleTypeSanitizer or\n  node = DataFlow::BarrierGuard<destinationRootCheck/3>::getABarrierNode()\n}\n",
+  "code_hash": "28432162365c24ab0b550270cd019ee882bfe694bc72bccff5cb3abd4a68f848",
+  "dependencies": [
+    "import java",
+    "import semmle.code.java.dataflow.DataFlow",
+    "import semmle.code.java.controlflow.Guards",
+    "import semmle.code.java.security.PathSanitizer",
+    "import semmle.code.java.security.Sanitizers",
+    "codeql/java-all 7.4.0",
+    "CodeQL 2.22.2"
+  ],
+  "origin_tasks": [
+    "CVE-2022-4244"
+  ],
+  "builder_model": "gpt-6.1-sol",
+  "applicability_conditions": [
+    "recognition/1"
+  ],
+  "supporting_evidence": [
+    {
+      "case": "reference-vulnerable",
+      "kind": "reference",
+      "form": "reference",
+      "base": "vulnerable",
+      "expected": true,
+      "observed": true,
+      "observed_with_sink": true,
+      "without": true,
+      "load_bearing": false,
+      "host": "origin-integrated",
+      "rule": "patched-method (D-037)",
+      "label_source": "qlcoder_acceptance",
+      "label_status": "accepted",
+      "version": 1,
+      "run": "r-CVE-2022-4244-gpt-6.1-sol-20261113-043835",
+      "result_key": "20d39b20dff7fa1ee7881c3ca53f4f4747cfccb9a8628454221541d4ceebe2e8",
+      "result_key_without": "b03582b381e100efb9129c31eb29db5f334f80ed1255ef3636f64762fce840dc"
+    },
+    {
+      "case": "reference-fixed",
+      "kind": "reference",
+      "form": "reference",
+      "base": "fixed",
+      "expected": false,
+      "observed": false,
+      "observed_with_sink": false,
+      "without": true,
+      "load_bearing": true,
+      "host": "origin-integrated",
+      "rule": "patched-method (D-037)",
+      "label_source": "qlcoder_acceptance",
+      "label_status": "accepted",
+      "version": 1,
+      "run": "r-CVE-2022-4244-gpt-6.1-sol-20261113-043835",
+      "result_key": "b6950d19ddbe344ff2543cdca95acc19f4b9c33aee8152ed1fb4a8c0df11af69",
+      "result_key_without": "5e827251768b6c18f2ae7e89a2f1f9432562442c580e4822aad528c376426807"
+    },
+    {
+      "case": "probe-VULN",
+      "kind": "probe",
+      "form": "VULN",
+      "base": null,
+      "expected": true,
+      "observed": true,
+      "observed_with_sink": true,
+      "without": true,
+      "load_bearing": false,
+      "host": "origin-integrated",
+      "rule": "patched-method (D-037)",
+      "label_source": "oracle_execution",
+      "label_status": "demonstrated",
+      "version": 1,
+      "run": "r-CVE-2022-4244-gpt-6.1-sol-20261113-043835",
+      "result_key": "f8f22cf0088324f9502fdb95a642937af8fb36a18979ae5f6ad9224e62f36162",
+      "result_key_without": "b15324d0ea30cabc52b89a872fad326c990034eff186a8ee3811768f328230dd"
+    },
+    {
+      "case": "probe-FIX",
+      "kind": "probe",
+      "form": "FIX",
+      "base": null,
+      "expected": false,
+      "observed": false,
+      "observed_with_sink": false,
+      "without": true,
+      "load_bearing": true,
+      "host": "origin-integrated",
+      "rule": "patched-method (D-037)",
+      "label_source": "oracle_execution",
+      "label_status": "demonstrated",
+      "version": 1,
+      "run": "r-CVE-2022-4244-gpt-6.1-sol-20261113-043835",
+      "result_key": "f873e5e3b9bd56dc0e35e6893da49321a6758888690e2ef6211971ff291badf1",
+      "result_key_without": "22676fc27be0501288a346c7314375e1bb906baebdf37e961c7ef478cd1369ac"
+    },
+    {
+      "case": "probe-T03",
+      "kind": "probe",
+      "form": "T03",
+      "base": null,
+      "expected": false,
+      "observed": false,
+      "observed_with_sink": false,
+      "without": true,
+      "load_bearing": true,
+      "host": "origin-integrated",
+      "rule": "patched-method (D-037)",
+      "label_source": "oracle_execution",
+      "label_status": "demonstrated",
+      "version": 1,
+      "run": "r-CVE-2022-4244-gpt-6.1-sol-20261113-043835",
+      "result_key": "9feedcb9d12cea1e06834e4f53737d18f02a53ec757bc44c3d9479aa796a1aa0",
+      "result_key_without": "ed388d1d12e5dde067a916993ae68ff495aafd3a7505ed0fd85a7d35f395dbc2"
+    }
+  ],
+  "contradicting_evidence": [],
+  "unresolved_assumptions": [
+    "untested beyond the listed forms",
+    "evidence is whole-program, through its source query"
+  ],
+  "admission_status": "evidence_admitted",
+  "construction_cost": {
+    "runs": [
+      {
+        "run": "q-CVE-2022-4244-gpt-6.1-sol-20261112-180717",
+        "role": "seed",
+        "wall_s": 580,
+        "labels": 0,
+        "query_executions": 4,
+        "invocations": 3,
+        "settled": 3,
+        "tokens": {
+          "input": 119023,
+          "cache_read": 1063168,
+          "cache_write": 0,
+          "output": 7702,
+          "reasoning": 595,
+          "total": 1189893
+        },
+        "unresolved": []
+      },
+      {
+        "run": "x-CVE-2022-4244-gpt-6.1-sol-20261113-042830",
+        "role": "extraction",
+        "wall_s": 509.521,
+        "query_executions": 10,
+        "labels": 0,
+        "summary": "$LWT_DATA_ROOT/runs/x-CVE-2022-4244-gpt-6.1-sol-20261113-042830/build_summary.json",
+        "invocations": 1,
+        "settled": 1,
+        "tokens": {
+          "input": 34350,
+          "cache_read": 580224,
+          "cache_write": 0,
+          "output": 3110,
+          "reasoning": 708,
+          "total": 617684
+        },
+        "unresolved": []
+      },
+      {
+        "run": "r-CVE-2022-4244-gpt-6.1-sol-20261113-043835",
+        "role": "refinement",
+        "wall_s": 42.96,
+        "query_executions": 15,
+        "labels": 0,
+        "summary": "$LWT_DATA_ROOT/runs/r-CVE-2022-4244-gpt-6.1-sol-20261113-043835/build_summary.json",
+        "invocations": 0,
+        "settled": 0,
+        "tokens": {
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0,
+          "reasoning": 0,
+          "total": 0
+        },
+        "unresolved": []
+      }
+    ],
+    "incremental": {
+      "tokens": {
+        "input": 34350,
+        "cache_read": 580224,
+        "cache_write": 0,
+        "output": 3110,
+        "reasoning": 708,
+        "total": 617684
+      },
+      "invocations": 1,
+      "unresolved": [],
+      "query_executions": 25,
+      "labels": 0,
+      "wall_s": 552.481
+    },
+    "standalone": {
+      "tokens": {
+        "input": 153373,
+        "cache_read": 1643392,
+        "cache_write": 0,
+        "output": 10812,
+        "reasoning": 1303,
+        "total": 1807577
+      },
+      "invocations": 4,
+      "unresolved": [],
+      "query_executions": 29,
+      "labels": 0,
+      "wall_s": 1132.481
+    },
+    "rate": "unknown"
+  },
+  "method": "VS",
+  "parent": null,
+  "module": "ContainmentGuard",
+  "mechanism": "java_cwe_022_path_traversal",
+  "language": "java",
+  "api_terms": [
+    "File",
+    "FileUtils",
+    "String",
+    "getAbsolutePath",
+    "resolveFile",
+    "startsWith"
+  ],
+  "scope": [
+    "a minimal java.util.zip extractor that checks the canonical path against the destination plus a separator",
+    "a minimal java.util.zip extractor that checks a normalized java.nio Path with Path.startsWith"
+  ],
+  "exclusions": [],
+  "why": [],
+  "provenance": {
+    "code": {
+      "commit": "7356d480d5184bd4baf6b114425d26cb86556cf7",
+      "uncommitted": false,
+      "src_digest": "3fcd8e20bb5fa7cfb5966b9cfbafb343ec0e38721a2957c1a98d1b55706d0a29",
+      "configs_sha256": {
+        "harness.lock.json": "9fd1d67d638f0b8532f90acf8dc5fe8fe9f0a8ac49f58e213e62e4b808fa6b40",
+        "project.yaml": "dcfae7525823447f285658cdd9361c7eaea7d339d146ccc05e389a903c2153ab",
+        "split.yaml": "463d740fe92d79bb1c8965350a85eeebe46c9ccdecb78127513ce452594ad439"
+      },
+      "prompts_sha256": {
+        "memory/alternatives.md": "71715c5a3fcfb1e7ea40b9520e8a680be0df68754229806d2c93ea76bb144b5a",
+        "memory/card.md": "9ce008472cb29e51d1d968bff6b1dc61b56a2a962af6662f450f79918b82ae2a",
+        "memory/extract.md": "fbb3093a9f319ffb2188606b1c4fb4171c6d1fb93e4ebc73af2bab2971335935",
+        "memory/refine.md": "383e637d63824df1d4970317cbef620f0f7b0eada45d0f15f77a4fbcf3f51244",
+        "memory/section.md": "e9ccbf8ddbd3223a4b2ebf1edc35d3e0d696d0a3d67176a5d092f240884e2eb6",
+        "r/alternatives.md": "85dfc5a407f57e274dbf4879e596b4b8a2560c52b2dce4166a4d2fd332e98b74",
+        "r/extract.md": "a2e52f323a62fb556c4496e82a068bcac428d8c2b3145e2f253d8cebeb42987b",
+        "r/refine.md": "5cf9380eb142cf38f766d0d1e75e3c5973dfa0280c56195f321f05ce8c87a0ba",
+        "review/labels_blind.md": "11d76cd7cfe2f95ac68c77572e835b9f8d2c0ac24212c58b7ae73ff5129f989c",
+        "review/labels_blind.schema.json": "e5ff9bc36023cd7c86845db12b818e13889437b60ceee59668fa8ae7d9c21538",
+        "review/review_output.schema.json": "077a39490ee31809992758471a5f3f53021d199882dc04cd79285d967d8df2ed",
+        "review/stage-0-focus.md": "398c90413ab684e546334eb96457ee81b7cfe413da20fa8c8eb941a1d4c48559",
+        "review/stage-1-focus.md": "5a3134a1d5beeae45e652bf5f574d95ec4e933dadf35a7f3aaf65cd1ae8e5c91",
+        "review/stage-2-focus.md": "1851fe9ff89f2a94c056961345a9f1f02132262c730aa1da90875144225c7f82",
+        "review/stage-3-focus.md": "0f3940c53679e6158fb3213c5294afca9358455b9e4780f8413ccf26e1f7db38",
+        "review/stage-4-focus.md": "d8657c1d11e2e6d3c5768f6416f921e4edba2d6398701ba7e77eaa1e0cf07eb0",
+        "review/stage-5-focus.md": "e30680a2b6ca0a9b27cf3062031dfad90a4f40d89f8e5d5b3c87539232d358af",
+        "review/stage_review.md": "8af644651d86013eaf80611ec09695653f3d7d2fb14e35991d29834603c4c5f1"
+      }
+    },
+    "corpus": {
+      "path": "$LWT_DATA_ROOT/data/corpus/corpus-20261111",
+      "manifest_sha256": "800080385fe5c42373465dd5ceb75491fb8ed67b1101b5c8dff917c9c52db281"
+    },
+    "diff": {
+      "path": "$LWT_DATA_ROOT/data/subjects/src/CVE-2022-4244/fix.cve.diff",
+      "sha256": "6df78bca987c80dc883cf97c83b0638ab59667240c2ee71979a10053e8e584ed"
+    },
+    "cli": {
+      "harness": "codex",
+      "version": "0.167.0"
+    },
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "limits": {
+      "max_iterations": 10,
+      "max_turns_per_context_window": 50,
+      "context_window_timeout_s": 3600,
+      "run_wall_clock_s": 14400,
+      "run_total_tokens": 10000000,
+      "max_refinement_rounds": 2,
+      "max_candidates": 2,
+      "max_candidates_hard": 3,
+      "additional_label_budget": 2,
+      "max_retrieved_components": 2,
+      "memory_token_budget": 3000,
+      "max_transient_retries": 2,
+      "max_no_progress_iterations": 3
+    },
+    "rules": [
+      "D-034",
+      "D-036",
+      "D-037",
+      "D-044"
+    ],
+    "seed_run": "q-CVE-2022-4244-gpt-6.1-sol-20261112-180717",
+    "seed_query": "$LWT_DATA_ROOT/runs/q-CVE-2022-4244-gpt-6.1-sol-20261112-180717/qlcoder/output/ql_agent_CVE-2022-4244_20261112_180721_10-iterations_gpt-6.1-sol_full/results/CVE-2022-4244-query-iter-2.ql",
+    "seed_sha256": "52c6f21ac738a89cdddbc1095408fd394477bee29f7ae1fe16463c56a28eaad9",
+    "seed_pack_digest": "57ab6cc2e57b93b8e968c55212d3b5bc7cfff72834c90f100d86dfff51825b5a",
+    "cases": {
+      "reference-vulnerable": {
+        "kind": "reference",
+        "db": "8b845911422a6661e34695eddf84e27e9507b9adaa12fc9e30c1d79210e64698",
+        "source_digest": "ac635216a48342cf15cdf8b36470d25d98b0302d3cac1ac0a7385fc1cc97fc36",
+        "content_sha256": "d09c1576d804c8c31c57efda0b7a9a80f1e051d9ee29cca875b6452d301380d2"
+      },
+      "reference-fixed": {
+        "kind": "reference",
+        "db": "052e7b33a5e7a7626065b16442cc162f34392355bdb99ffb8933551ba2b5df99",
+        "source_digest": "627628864fc17bbe642038492d1b3ad45894b7004cb1e6a81de0982d6b25cb09",
+        "content_sha256": "295b12af3a5340c684fb08456eb8696798302d8aa7771266af9c0c7571aec09d"
+      },
+      "probe-VULN": {
+        "kind": "probe",
+        "db": "aed95838a1cdf3e5adb009859364011397a1af1ea87895b183f4213e5e56fa1f",
+        "source_digest": "eab13f00b58b7a9a6b5855982c7206b3955787cf43b3ff1dff333669076de913",
+        "content_sha256": "01edc12be36cfec167825ba8f40222f791938c8644594fc73a23a7c8bd975c61"
+      },
+      "probe-FIX": {
+        "kind": "probe",
+        "db": "09b6800deea8586f104505c48d37e9736845dde4f8bebf4a5f228656ab9cf144",
+        "source_digest": "9ad18192e72551fc62e9a256a5a8b6c5d3cce73175d7fddab96692c37635ee83",
+        "content_sha256": "78dd07ac97e9356a6e49b48cce5af297631aaa9fda65bcaf8f8857dea939ce85"
+      },
+      "probe-T03": {
+        "kind": "probe",
+        "db": "51e5544c8756b98fe83c5b1ff80bce7ad6eee7fb15c07ee79ef4d65fe01638d4",
+        "source_digest": "bd4de777414c0b4184e8927357803a63e5ae33ba03125719cbbda451cffc67d6",
+        "content_sha256": "dabff409b81d62f4a2fbc167594e2478591d81c59940b41681edec530ce950bb"
+      }
+    },
+    "block": "sol61",
+    "batch": "p1",
+    "harness": "codex",
+    "runs": [
+      "r-CVE-2022-4244-gpt-6.1-sol-20261113-043835"
+    ],
+    "no_window": "no_developmental_cases",
+    "extraction": "C-ad89a0fa@v1"
+  }
+}

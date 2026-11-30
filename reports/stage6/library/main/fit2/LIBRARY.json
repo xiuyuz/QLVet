@@ -1,0 +1,346 @@
+{
+  "name": "main-fit2",
+  "batch": "main",
+  "fit": 2,
+  "frozen_at": "20261123-004207",
+  "model": "claude-sonnet-5-5",
+  "code": {
+    "commit": "2337e1c32d525a058f38ea2bf852e27f5b661307",
+    "uncommitted": false,
+    "src_digest": "acf65a7bf77ee24cab0ecbb02a65c14a3e05d70e08c778bcdad99f114b6133f5",
+    "configs_sha256": {
+      "harness.lock.json": "9fd1d67d638f0b8532f90acf8dc5fe8fe9f0a8ac49f58e213e62e4b808fa6b40",
+      "project.yaml": "489376a0b91403cdb68b83cce4eaf73279c979d2d15346e2c5a9f5366e3b253f",
+      "split.yaml": "f4ed2ae79fed224a47b6ef18c9e6ed075441aa411e6c86100de42ec471f8bfb5",
+      "stage6_operation_decisions.yaml": "11411ac5b73ddd922358fa3192d43c91acb1e2627f9e93641700b159e2393677"
+    },
+    "prompts_sha256": {
+      "memory/alternatives.md": "71715c5a3fcfb1e7ea40b9520e8a680be0df68754229806d2c93ea76bb144b5a",
+      "memory/card.md": "9ce008472cb29e51d1d968bff6b1dc61b56a2a962af6662f450f79918b82ae2a",
+      "memory/extract.md": "fbb3093a9f319ffb2188606b1c4fb4171c6d1fb93e4ebc73af2bab2971335935",
+      "memory/history/lift_fixture.v1.md": "d1b5ce6985496949f6346052ef314e314ea083c44dfd8d57a32269656207b5b8",
+      "memory/history/lift_fixture.v2.md": "8fe2e4df0774787cd1e86bbac1493c4218d30e3c95d35368ae711abf5467b5d7",
+      "memory/history/lift_fixture.v3.md": "c8789b99294fc7a6cb7cfdbfbf677e17bc928628f3d8b516fa07a70e0eb178e4",
+      "memory/history/lift_fixture.v4.md": "f3590c37bddd155d95c31eb4e4b8cfdd6512df173c1e726645fd8527b88d2d18",
+      "memory/lift_fixture.md": "97c39567f763567c5892c67459fb29330f293906fc0d8bfb60dd9ba7f03e7f20",
+      "memory/refine.md": "383e637d63824df1d4970317cbef620f0f7b0eada45d0f15f77a4fbcf3f51244",
+      "memory/section.md": "e9ccbf8ddbd3223a4b2ebf1edc35d3e0d696d0a3d67176a5d092f240884e2eb6",
+      "r/alternatives.md": "85dfc5a407f57e274dbf4879e596b4b8a2560c52b2dce4166a4d2fd332e98b74",
+      "r/extract.md": "a2e52f323a62fb556c4496e82a068bcac428d8c2b3145e2f253d8cebeb42987b",
+      "r/refine.md": "5cf9380eb142cf38f766d0d1e75e3c5973dfa0280c56195f321f05ce8c87a0ba",
+      "review/labels_blind.md": "11d76cd7cfe2f95ac68c77572e835b9f8d2c0ac24212c58b7ae73ff5129f989c",
+      "review/labels_blind.schema.json": "e5ff9bc36023cd7c86845db12b818e13889437b60ceee59668fa8ae7d9c21538",
+      "review/review_output.schema.json": "077a39490ee31809992758471a5f3f53021d199882dc04cd79285d967d8df2ed",
+      "review/stage-0-focus.md": "398c90413ab684e546334eb96457ee81b7cfe413da20fa8c8eb941a1d4c48559",
+      "review/stage-1-focus.md": "5a3134a1d5beeae45e652bf5f574d95ec4e933dadf35a7f3aaf65cd1ae8e5c91",
+      "review/stage-2-focus.md": "1851fe9ff89f2a94c056961345a9f1f02132262c730aa1da90875144225c7f82",
+      "review/stage-3-focus.md": "0f3940c53679e6158fb3213c5294afca9358455b9e4780f8413ccf26e1f7db38",
+      "review/stage-4-focus.md": "d8657c1d11e2e6d3c5768f6416f921e4edba2d6398701ba7e77eaa1e0cf07eb0",
+      "review/stage-5-focus.md": "7fd55f0782963a1d42b281500c809a38c7a5214c2d79fe60bcac4b33dfe9f0f0",
+      "review/stage_review.md": "8af644651d86013eaf80611ec09695653f3d7d2fb14e35991d29834603c4c5f1",
+      "stage6/entry.md": "7d64a9e29cb1bd02f654ea2bc991c8d8aaf27c611ccdb1ab9371ec70cba8e45d",
+      "stage6/factor.md": "ac493f7db120b25ef8c869783daf4997ebf5eb112c2a81e6142fed81b9bcf160",
+      "stage6/repair.md": "43a3b836aa42a113ba1c58eb6792087d0959ba4ed13ba76ff8a9e3cc355c445d"
+    }
+  },
+  "entries": [
+    {
+      "source_cve": "CVE-2018-1002200",
+      "attempt": "CVE-2018-1002200-fit2-1",
+      "dir": "entries/CVE-2018-1002200",
+      "entry_sha256": "386d8abb539ea268e9f74a3bae0a438e476a09c2968788773dd72e538e68d649",
+      "slot_sha256": "66caae19722461ffe7fe266b6eda03190ad8846050bd50bfd3ad27ffd8d345a4",
+      "summary_sha256": "a598a0473035f35ffe36ab84421766d672bcd860cff2e9f2f1ed8c2bbf7c8daf",
+      "pairs_completed": 6,
+      "operation": {
+        "type": "FileOutputStream",
+        "member": "<init>",
+        "operand": "File"
+      },
+      "check_calls": [
+        {
+          "type": "File",
+          "member": "getCanonicalPath"
+        },
+        {
+          "type": "String",
+          "member": "startsWith"
+        }
+      ],
+      "groups": {
+        "origin_group": "zip-slip-2018",
+        "related_group": "plexus"
+      }
+    },
+    {
+      "source_cve": "CVE-2022-4244",
+      "attempt": "CVE-2022-4244-fit2-1",
+      "dir": "entries/CVE-2022-4244",
+      "entry_sha256": "eaecec6f49b6c766f3646b4dfa68d34c59e1f6ff2ee2232b208d5456cc864d3f",
+      "slot_sha256": "736775383f25c1572b9feaef351ddf996e7c0b00884d19116a3a443e9a724399",
+      "summary_sha256": "f2e34e0a07855a4212b530d4842d6988c3e35710c650e10de3a9c06f4df06bda",
+      "pairs_completed": 6,
+      "operation": {
+        "type": "FileOutputStream",
+        "member": "<init>",
+        "operand": "File"
+      },
+      "check_calls": [
+        {
+          "type": "File",
+          "member": "getAbsolutePath"
+        },
+        {
+          "type": "String",
+          "member": "startsWith"
+        }
+      ],
+      "groups": {
+        "origin_group": "plexus-utils-2022",
+        "related_group": "plexus"
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "source_cve": "CVE-2018-1002201",
+      "attempt": "CVE-2018-1002201-fit2-1",
+      "why": [
+        "A1: the historical pair is not separated: {'reference-vulnerable': True, 'reference-fixed': True}",
+        "A1: removing the slot changes no verdict (inert)"
+      ]
+    },
+    {
+      "source_cve": "CVE-2018-1002202",
+      "attempt": "CVE-2018-1002202-fit2-1",
+      "why": [
+        "no usable fixture in 2 lifts: lift 1 (wrong_value): WRONG_VALUE is not applicable (the check and the operation share no variables, not exactly one): the check's binding to the value would go untested; lift 2 (wrong_value): WRONG_VALUE is not applicable (the check and the operation share no variables, not exactly one): the check's binding to the value would go untested"
+      ]
+    },
+    {
+      "source_cve": "CVE-2023-37460",
+      "attempt": "CVE-2023-37460-fit2-1",
+      "why": [
+        "no usable fixture in 2 lifts: lift 1 (grounding): the fixture's check is not code the fix adds inside one of its methods (src/main/java/org/codehaus/plexus/archiver/AbstractUnArchiver.java, lines 274-336): its statements, condition (literals included) and reaction, up to the thrown exception, must be the fix's; lift 2 (grounding): the fixture's check is not code the fix adds inside one of its methods (src/main/java/org/codehaus/plexus/archiver/AbstractUnArchiver.java, lines 274-336): its statements, condition (literals included) and reaction, up to the thrown exception, must be the fix's"
+      ]
+    }
+  ],
+  "missing": [],
+  "attempts": [
+    "CVE-2018-1002200-fit2-1",
+    "CVE-2018-1002201-fit2-1",
+    "CVE-2018-1002202-fit2-1",
+    "CVE-2022-4244-fit2-1",
+    "CVE-2023-37460-fit2-1"
+  ],
+  "cost": {
+    "runs": {
+      "l-CVE-2018-1002200-fit2-1-20261123-001816": {
+        "invocations": 3,
+        "settled": 3,
+        "tokens": {
+          "input": 42,
+          "cache_read": 330806,
+          "cache_write": 28290,
+          "output": 16171,
+          "reasoning": 3370,
+          "total": 375309
+        },
+        "unresolved": []
+      },
+      "l-CVE-2018-1002200-fit2-1-20261123-001816-lift": {
+        "invocations": 1,
+        "settled": 1,
+        "tokens": {
+          "input": 6,
+          "cache_read": 30746,
+          "cache_write": 4308,
+          "output": 935,
+          "reasoning": 301,
+          "total": 35995
+        },
+        "unresolved": []
+      },
+      "l-CVE-2018-1002200-fit2-1-20261123-001816-lift2": {
+        "invocations": 0,
+        "settled": 0,
+        "tokens": {
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0,
+          "reasoning": 0,
+          "total": 0
+        },
+        "unresolved": []
+      },
+      "l-CVE-2018-1002201-fit2-1-20261123-001902": {
+        "invocations": 3,
+        "settled": 3,
+        "tokens": {
+          "input": 64,
+          "cache_read": 808879,
+          "cache_write": 66931,
+          "output": 26876,
+          "reasoning": 5015,
+          "total": 902750
+        },
+        "unresolved": []
+      },
+      "l-CVE-2018-1002201-fit2-1-20261123-001902-lift": {
+        "invocations": 1,
+        "settled": 1,
+        "tokens": {
+          "input": 10,
+          "cache_read": 67133,
+          "cache_write": 8653,
+          "output": 2434,
+          "reasoning": 590,
+          "total": 78230
+        },
+        "unresolved": []
+      },
+      "l-CVE-2018-1002201-fit2-1-20261123-001902-lift2": {
+        "invocations": 0,
+        "settled": 0,
+        "tokens": {
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0,
+          "reasoning": 0,
+          "total": 0
+        },
+        "unresolved": []
+      },
+      "l-CVE-2018-1002202-fit2-1-20261122-235740": {
+        "invocations": 0,
+        "settled": 0,
+        "tokens": {
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0,
+          "reasoning": 0,
+          "total": 0
+        },
+        "unresolved": []
+      },
+      "l-CVE-2018-1002202-fit2-1-20261122-235740-lift": {
+        "invocations": 1,
+        "settled": 1,
+        "tokens": {
+          "input": 6,
+          "cache_read": 32077,
+          "cache_write": 6087,
+          "output": 1374,
+          "reasoning": 594,
+          "total": 39544
+        },
+        "unresolved": []
+      },
+      "l-CVE-2018-1002202-fit2-1-20261122-235740-lift2": {
+        "invocations": 1,
+        "settled": 1,
+        "tokens": {
+          "input": 8,
+          "cache_read": 47050,
+          "cache_write": 6889,
+          "output": 2383,
+          "reasoning": 799,
+          "total": 56330
+        },
+        "unresolved": []
+      },
+      "l-CVE-2022-4244-fit2-1-20261123-001810": {
+        "invocations": 3,
+        "settled": 3,
+        "tokens": {
+          "input": 41,
+          "cache_read": 320495,
+          "cache_write": 26427,
+          "output": 14823,
+          "reasoning": 3486,
+          "total": 361786
+        },
+        "unresolved": []
+      },
+      "l-CVE-2022-4244-fit2-1-20261123-001810-lift": {
+        "invocations": 1,
+        "settled": 1,
+        "tokens": {
+          "input": 6,
+          "cache_read": 31115,
+          "cache_write": 4845,
+          "output": 1095,
+          "reasoning": 440,
+          "total": 37061
+        },
+        "unresolved": []
+      },
+      "l-CVE-2022-4244-fit2-1-20261123-001810-lift2": {
+        "invocations": 0,
+        "settled": 0,
+        "tokens": {
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0,
+          "reasoning": 0,
+          "total": 0
+        },
+        "unresolved": []
+      },
+      "l-CVE-2023-37460-fit2-1-20261122-235819": {
+        "invocations": 0,
+        "settled": 0,
+        "tokens": {
+          "input": 0,
+          "cache_read": 0,
+          "cache_write": 0,
+          "output": 0,
+          "reasoning": 0,
+          "total": 0
+        },
+        "unresolved": []
+      },
+      "l-CVE-2023-37460-fit2-1-20261122-235819-lift": {
+        "invocations": 1,
+        "settled": 1,
+        "tokens": {
+          "input": 6,
+          "cache_read": 51224,
+          "cache_write": 25374,
+          "output": 1866,
+          "reasoning": 529,
+          "total": 78470
+        },
+        "unresolved": []
+      },
+      "l-CVE-2023-37460-fit2-1-20261122-235819-lift2": {
+        "invocations": 1,
+        "settled": 1,
+        "tokens": {
+          "input": 8,
+          "cache_read": 85499,
+          "cache_write": 26388,
+          "output": 2695,
+          "reasoning": 772,
+          "total": 114590
+        },
+        "unresolved": []
+      }
+    },
+    "total": {
+      "input": 197,
+      "cache_read": 1805024,
+      "cache_write": 204192,
+      "output": 70652,
+      "reasoning": 15896,
+      "total": 2080065
+    },
+    "invocations": 16,
+    "unresolved": []
+  },
+  "entries_digest": "2de291172ad1099746589da71947e9f2f2d4cae760609909ed082fbcbd4d5fd4"
+}

@@ -1,0 +1,35 @@
+{
+  "about": "Scratch scripts of the report's Section 6, copied byte-identical into course-release-v2 on 2026-11-26 from commits on scratch branches that this branch's history does not contain. Never edit them here. 'blob' is each file's git object id at its source commit, which `git hash-object --no-filters FILE` recomputes from the file alone, with or without git history; tests/test_vendored_scripts.py checks it and the SHA-256.",
+  "files": {
+    "scripts/stage6_v2_replay.py": {
+      "source_commit": "cd599c02b4e7e1bfc49925f5c5cfc4d05e3b9b5e",
+      "source_branch": "s6-union-explore",
+      "source_date": "2026-11-25 00:52 +0800",
+      "source_path": "scripts/stage6_v2_replay.py",
+      "blob": "93e6b57261e07fb8fe4085b987a11d572e6ebaf1",
+      "sha256": "e4ea732b78bb7889812c2949e2b8c425dded13a95b122c18321560e747c15ac9",
+      "role": "the post-hoc replay's harness, which scripts/stage6_v3_proto_replay.py runs (REPRODUCE.md, step 9)"
+    },
+    "scripts/stage6_union_explore.py": {
+      "source_commit": "cd599c02b4e7e1bfc49925f5c5cfc4d05e3b9b5e",
+      "source_branch": "s6-union-explore",
+      "source_date": "2026-11-25 00:52 +0800",
+      "source_path": "scripts/stage6_union_explore.py",
+      "blob": "14263353f2371d4b21d44ee526c282c1a2954f60",
+      "sha256": "ca90bb201bd97a2b66d5f7d8d4baa4f258cb4084eee33e410b7a3dfe446f1a06",
+      "role": "the module that the harness imports for its bundles, cohorts and pooled counts"
+    },
+    "scripts/criterion_sensitivity.py": {
+      "source_commit": "e86c86e1fd79deee6c92bb1d85179677583f160a",
+      "source_branch": "crit-sens-scratch",
+      "source_date": "2026-11-25 09:42 +0800",
+      "source_path": "scripts/criterion_sensitivity.py",
+      "blob": "377c50c7da8e0297720ef670acd288872702a028",
+      "sha256": "d0032d6ed9703018139d58188321ba590f9a1cd49223082414c2d56a7fd43f9e",
+      "role": "the driver of the criterion's two readings on ten development cohorts (REPRODUCE.md, step 9)",
+      "source_blob": "92435827cccb11277246f30bd96e0390ee9b0687",
+      "source_sha256": "91b771d5a3cd4d36b3ae9efdcfe54127d157f098cd6dfe9eff6395cd840c5d11",
+      "edited": "30 Nov 2026, for the public release: two registry paths on the study machine became ~/repo/...; source_blob and source_sha256 are the source commit's"
+    }
+  }
+}

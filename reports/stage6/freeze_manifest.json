@@ -1,0 +1,628 @@
+{
+ "at": "2026-11-23T15:41:05+08:00",
+ "audit": {
+  "opened_not_pinned": []
+ },
+ "command": "python scripts/stage6_freeze_manifest.py --approved-at 2026-11-23T15:40:51+08:00 --approved-by the student, D-072",
+ "dry_run": false,
+ "items": [
+  {
+   "files": {},
+   "item": "approval",
+   "missing": [],
+   "skipped": [],
+   "trees": {},
+   "values": {
+    "approved_at": "2026-11-23T15:40:51+08:00",
+    "approved_by": "the student, D-072"
+   },
+   "what": "the approval and its time"
+  },
+  {
+   "files": {},
+   "item": "launch commit",
+   "missing": [],
+   "skipped": [],
+   "trees": {
+    "src/lwt": "06794d79295feece99bc4250908485b66818a5ddefdc5365cc081fa6d00f1839"
+   },
+   "values": {
+    "branch": "HEAD",
+    "commit": "2eb5dbc81a7951057f5d4d5b4c7ce0fa32ea8945",
+    "src_digest": "06794d79295feece99bc4250908485b66818a5ddefdc5365cc081fa6d00f1839",
+    "tree": "51bffd58809f5c15a79d52e768bfb406352db261",
+    "uncommitted": []
+   },
+   "what": "the launch commit and Git tree"
+  },
+  {
+   "files": {
+    "DECISIONS.md": "0ea89a4bb2ff94a517e85c1c7c0db7fa0ae3909dae12ede1a0331f9c7cbf2630",
+    "docs/STAGE6_PROTOCOL.md": "df29c60881e0bc1103dc59f3e17a0431f56dc5521d697b1fe1123ad43ce373d9"
+   },
+   "item": "protocol and decisions",
+   "missing": [],
+   "skipped": [],
+   "trees": {},
+   "values": {
+    "protocol_sections": {
+     "1. Claim": "350418700f7ea9667a6c154fdce0110a3b495193c029b109e08ac4b9cb46911d",
+     "2. The method": "f6cf0507864d44aaa1b82ce636a824cde30e77930708eae71f8a334bcf1e86d9",
+     "3. Subjects and model": "b3f846da5b8a92ef87f1df30b1077f5e6755992caf4fd7c18a7fd4b17b90eff1",
+     "4. Arms and controls": "e395c0cfb1e0ac51f5ff19c077ad786ff0c1357227ebd5833ca8ac86235f8d75",
+     "5. Scoring": "bfa05f7ac2dc670069e387f51acb56c4d4ead27a9d7248ff1e975628ec4abc6a",
+     "6. Labels (after the freeze)": "4f03a9927515f429bbec54bcd739851fa6686fa7c20536a77492199b2f9446a1",
+     "7. Frozen on Wed 25 Nov, 12:00 (or at the user's launch approval, if earlier)": "4cf96e49feed680159bd1034572dafa511b36e2d3d0f625fb4727b691b215cdb",
+     "8. Schedule and cut lines": "0b9a8f4518e7f812daac6c1f43f0c857443a583f58a1047082610335794aa730"
+    }
+   },
+   "what": "the protocol and decision hashes"
+  },
+  {
+   "files": {
+    "configs/split.yaml": "f4ed2ae79fed224a47b6ef18c9e6ed075441aa411e6c86100de42ec471f8bfb5"
+   },
+   "item": "split and groups",
+   "missing": [],
+   "skipped": [],
+   "trees": {},
+   "values": {
+    "origin_groups": 11,
+    "related_groups": 11,
+    "roles": {
+     "course_holdout": 5,
+     "development": 2,
+     "library_source": 3,
+     "paper_holdout": 3
+    }
+   },
+   "what": "the split and groups"
+  },
+  {
+   "files": {
+    "$LWT_DATA_ROOT/data/corpus/corpus-20261111/MANIFEST.json": "800080385fe5c42373465dd5ceb75491fb8ed67b1101b5c8dff917c9c52db281",
+    "$LWT_DATA_ROOT/data/subjects/manifests/CVE-2018-1002200.json": "0fa74c2fdf088351362356a9bae5844ee5e1b0be58a11f50d7b9248eab508cbe",
+    "$LWT_DATA_ROOT/data/subjects/manifests/CVE-2018-1002201.json": "b6c96ff11f010372a684338a0257e5e37a0dd1c73c36308a1e5eca6a864a5c5a",
+    "$LWT_DATA_ROOT/data/subjects/manifests/CVE-2018-1002202.json": "dab3a448dddeddd29fa126b1288439907c87174bfb8a5cace1f54418f1af1c5d",
+    "$LWT_DATA_ROOT/data/subjects/manifests/CVE-2020-35460.json": "58de73803236038b3377b1f0ee49dcb117612aec7d53d57fdf182351df993962",
+    "$LWT_DATA_ROOT/data/subjects/manifests/CVE-2022-22932.json": "593de5b4eb9f3bf18c38f00fc589c9665f876a4d5aea283d491cdcaf04c5292b",
+    "$LWT_DATA_ROOT/data/subjects/manifests/CVE-2022-26049.json": "e7fb61c57fe027deb1db2d14581b41577d4c646bd6d023dd110230acaecdfd18",
+    "$LWT_DATA_ROOT/data/subjects/manifests/CVE-2022-4065.json": "c970cc5a742bb61bbc9fa04f3d1d89e29ef72d0c17107977d7479fe1f89baea4",
+    "$LWT_DATA_ROOT/data/subjects/manifests/CVE-2022-4244.json": "f51ea77f09c2a01adbbe7e895a65faaa3cddee44464efa1d87de09dc362fe2a8",
+    "$LWT_DATA_ROOT/data/subjects/manifests/CVE-2023-37460.json": "a39c694a7b665edf444cd134932ec4b50b74aed339f07c3c1bba000196f06cab",
+    "$LWT_DATA_ROOT/data/subjects/manifests/CVE-2025-0851.json": "50191a0c9c6a4429382d32d3709c7c69028d52b8b13eb25245acb3ddf3648d5b",
+    "configs/harness.lock.json": "9fd1d67d638f0b8532f90acf8dc5fe8fe9f0a8ac49f58e213e62e4b808fa6b40",
+    "pyproject.toml": "fc0fdda9ddb18b72e8574950b931beffd3cca572ebc23d9bda0c88562f8e03d8",
+    "reports/subjects.csv": "de3fd50fdc33eb0ec75e36f53dc28ff63821d57a818298962252770291d62cb9",
+    "scripts/bootstrap.sh": "e56375bb0508c19f55caea0f4430b0972888c2d8da7032b4d7232ac09fd889ab",
+    "scripts/env.sh": "48a236db8d0a049bb2369fc604d69c102d06a18adf5b5c01af04845e7ebdf38c",
+    "upstream/PROVENANCE.json": "237d4f3fb7794409179c457fcdd45401e98cc350c5f48bb7f3ca7a496caa5bb8",
+    "uv.lock": "60fc90315d3e1df0769447e61bfb50e7a8000cd757e979656a1c64653151d8b4"
+   },
+   "item": "toolchain and corpus pins",
+   "missing": [],
+   "skipped": [],
+   "trees": {},
+   "values": {
+    "paper_holdout_deferred_without_manifest": [
+     "CVE-2022-25842",
+     "CVE-2022-31195",
+     "CVE-2022-32287"
+    ]
+   },
+   "what": "toolchain and corpus pins"
+  },
+  {
+   "files": {
+    "configs/project.yaml": "489376a0b91403cdb68b83cce4eaf73279c979d2d15346e2c5a9f5366e3b253f"
+   },
+   "item": "model settings and limits",
+   "missing": [],
+   "skipped": [],
+   "trees": {},
+   "values": {
+    "execution": {
+     "codeql_call_timeout_s": 1800,
+     "codeql_ram_mb": 8192,
+     "codeql_threads": 4,
+     "gpu_enabled": false,
+     "max_agent_concurrency": 11,
+     "max_codeql_concurrency": 12
+    },
+    "limits": {
+     "additional_label_budget": 2,
+     "context_window_timeout_s": 3600,
+     "max_candidates": 2,
+     "max_candidates_hard": 3,
+     "max_iterations": 10,
+     "max_no_progress_iterations": 3,
+     "max_refinement_rounds": 2,
+     "max_retrieved_components": 2,
+     "max_transient_retries": 2,
+     "max_turns_per_context_window": 50,
+     "memory_token_budget": 3000,
+     "run_total_tokens": 10000000,
+     "run_wall_clock_s": 14400
+    },
+    "models": {
+     "claude_code": {
+      "cheap_candidate": "claude-haiku-5-5",
+      "coding_comparator": "claude-sonnet-5-5",
+      "probe_candidates": [
+       "claude-sonnet-4-20250514",
+       "claude-opus-4-1-20250805",
+       "claude-fable-5-2"
+      ],
+      "replication_reference": "claude-sonnet-4-5-20250929",
+      "replication_weaker": "claude-haiku-4-5-20251001",
+      "reviewer": "claude-opus-5-5",
+      "strong_diagnostic": null
+     },
+     "codex": {
+      "cheap_candidate": "gpt-6-luna",
+      "coding_comparator": "gpt-6.1-sol",
+      "probe_candidates": [
+       "gpt-5",
+       "gpt-5-codex",
+       "gpt-6-astra",
+       "gpt-5-codex-mini",
+       "gpt-5.1-codex-mini",
+       "gpt-5.1",
+       "gpt-5.1-codex",
+       "gpt-5.2",
+       "gpt-5.2-codex",
+       "o4-mini",
+       "gpt-4.1"
+      ],
+      "strong_diagnostic": null
+     },
+     "primary_family": "claude",
+     "shadow_rate_cards": {}
+    },
+    "stage6_block": {
+     "harness": "claude-code",
+     "model": "claude-sonnet-5-5"
+    }
+   },
+   "what": "model settings and limits"
+  },
+  {
+   "files": {
+    "prompts/memory/alternatives.md": "71715c5a3fcfb1e7ea40b9520e8a680be0df68754229806d2c93ea76bb144b5a",
+    "prompts/memory/card.md": "9ce008472cb29e51d1d968bff6b1dc61b56a2a962af6662f450f79918b82ae2a",
+    "prompts/memory/extract.md": "fbb3093a9f319ffb2188606b1c4fb4171c6d1fb93e4ebc73af2bab2971335935",
+    "prompts/memory/history/lift_fixture.v1.md": "d1b5ce6985496949f6346052ef314e314ea083c44dfd8d57a32269656207b5b8",
+    "prompts/memory/history/lift_fixture.v2.md": "8fe2e4df0774787cd1e86bbac1493c4218d30e3c95d35368ae711abf5467b5d7",
+    "prompts/memory/history/lift_fixture.v3.md": "c8789b99294fc7a6cb7cfdbfbf677e17bc928628f3d8b516fa07a70e0eb178e4",
+    "prompts/memory/history/lift_fixture.v4.md": "f3590c37bddd155d95c31eb4e4b8cfdd6512df173c1e726645fd8527b88d2d18",
+    "prompts/memory/lift_fixture.md": "97c39567f763567c5892c67459fb29330f293906fc0d8bfb60dd9ba7f03e7f20",
+    "prompts/memory/refine.md": "383e637d63824df1d4970317cbef620f0f7b0eada45d0f15f77a4fbcf3f51244",
+    "prompts/memory/section.md": "e9ccbf8ddbd3223a4b2ebf1edc35d3e0d696d0a3d67176a5d092f240884e2eb6",
+    "prompts/r/alternatives.md": "85dfc5a407f57e274dbf4879e596b4b8a2560c52b2dce4166a4d2fd332e98b74",
+    "prompts/r/extract.md": "a2e52f323a62fb556c4496e82a068bcac428d8c2b3145e2f253d8cebeb42987b",
+    "prompts/r/refine.md": "5cf9380eb142cf38f766d0d1e75e3c5973dfa0280c56195f321f05ce8c87a0ba",
+    "prompts/review/labels_blind.md": "e6d81b77fca1a7ada1ab390df8bdff94b1356897e5f9bb6604d6ed5ba4273bef",
+    "prompts/review/labels_blind.schema.json": "60b98c1bb01a7191d771ad579d3cf7962c797ae442d0bb0f0548bd253bc2d4d8",
+    "prompts/review/labels_blind_claude.md": "24ae20178857abc13c9a207a163f14dd3623f99369f2bc56cc2782ad25134c61",
+    "prompts/review/review_output.schema.json": "077a39490ee31809992758471a5f3f53021d199882dc04cd79285d967d8df2ed",
+    "prompts/review/stage-0-focus.md": "398c90413ab684e546334eb96457ee81b7cfe413da20fa8c8eb941a1d4c48559",
+    "prompts/review/stage-1-focus.md": "5a3134a1d5beeae45e652bf5f574d95ec4e933dadf35a7f3aaf65cd1ae8e5c91",
+    "prompts/review/stage-2-focus.md": "1851fe9ff89f2a94c056961345a9f1f02132262c730aa1da90875144225c7f82",
+    "prompts/review/stage-3-focus.md": "0f3940c53679e6158fb3213c5294afca9358455b9e4780f8413ccf26e1f7db38",
+    "prompts/review/stage-4-focus.md": "d8657c1d11e2e6d3c5768f6416f921e4edba2d6398701ba7e77eaa1e0cf07eb0",
+    "prompts/review/stage-5-focus.md": "7fd55f0782963a1d42b281500c809a38c7a5214c2d79fe60bcac4b33dfe9f0f0",
+    "prompts/review/stage_review.md": "8af644651d86013eaf80611ec09695653f3d7d2fb14e35991d29834603c4c5f1",
+    "prompts/stage6/entry.md": "7d64a9e29cb1bd02f654ea2bc991c8d8aaf27c611ccdb1ab9371ec70cba8e45d",
+    "prompts/stage6/factor.md": "ac493f7db120b25ef8c869783daf4997ebf5eb112c2a81e6142fed81b9bcf160",
+    "prompts/stage6/label_builder.md": "849a3cd664c75571ff248ccf7e7fe0a24892c9e62de7c0adafdea58748981e28",
+    "prompts/stage6/label_builder_example.py": "52a76cc576ccb45b0df5776015c115b35f6d73abd94227a8da73fc072f831401",
+    "prompts/stage6/repair.md": "43a3b836aa42a113ba1c58eb6792087d0959ba4ed13ba76ff8a9e3cc355c445d"
+   },
+   "item": "prompts",
+   "missing": [],
+   "skipped": [],
+   "trees": {},
+   "values": {
+    "blind_checkers": [
+     "review/labels_blind.md",
+     "review/labels_blind.schema.json",
+     "review/labels_blind_claude.md"
+    ],
+    "label_builder": [
+     "stage6/label_builder.md",
+     "stage6/label_builder_example.py"
+    ]
+   },
+   "what": "every prompt, including the label builder's and the blind checkers'"
+  },
+  {
+   "files": {
+    "$LWT_DATA_ROOT/data/stage6/library/main/attempts.jsonl": "610ec39e528154186008da99ef947529dd81ba1b85d88c6557b1410e9b270312",
+    "$LWT_DATA_ROOT/data/stage6/library/main/fit1/LIBRARY.json": "530d84d18d88e52d9ab33c2a8bde31dcf597dc898735e12b2255d628f1ac3e62",
+    "$LWT_DATA_ROOT/data/stage6/library/main/fit2/LIBRARY.json": "2b109fe559c714eeafdb9eb84ace3b985cc1001bd1bb30221375fdbec7e46a5f",
+    "$LWT_DATA_ROOT/data/stage6/library/main/fits.jsonl": "a8675af97f91a07c800ce8a3519165a85d821d596e75a16ca0d421f37fcf7bf1",
+    "$LWT_DATA_ROOT/runs/q-CVE-2018-1002200-claude-sonnet-5-5-20261112-204914/qlcoder/output/ql_agent_CVE-2018-1002200_20261112_204916_10-iterations_claude-sonnet-5-5_full/results/CVE-2018-1002200-query-iter-1.ql": "0f88152f287b840bdff932c2924c566c07ab108776026280a8e5eebaad060ae7",
+    "$LWT_DATA_ROOT/runs/q-CVE-2018-1002201-claude-sonnet-5-5-20261112-211212/qlcoder/output/ql_agent_CVE-2018-1002201_20261112_211214_10-iterations_claude-sonnet-5-5_full/results/CVE-2018-1002201-query-iter-2.ql": "e7731e7ad96989fb6ab80875f05e84d9d0dbc22d34261d44734ef6e2b32ac798",
+    "$LWT_DATA_ROOT/runs/q-CVE-2022-4244-claude-sonnet-5-5-20261112-212156/qlcoder/output/ql_agent_CVE-2022-4244_20261112_212157_10-iterations_claude-sonnet-5-5_full/results/CVE-2022-4244-query-iter-1.ql": "716911b12b315fc830d650b307d12c848002915fa28daa16a364308c28227cd8",
+    "configs/stage6_operation_decisions.yaml": "11411ac5b73ddd922358fa3192d43c91acb1e2627f9e93641700b159e2393677",
+    "reports/memory/seeds.json": "579a6c9f2145303cd3c35eba182a674bc59ecc068155754144374b3f64e934f0",
+    "reports/stage6/library.md": "100ecc8b139f79f4f130dbbac188e25d148e7cae66e713d7e5e0a06461f13695",
+    "reports/stage6/operation_candidates.md": "9a23025c306fdcc45bbe4777163096ffcf00d0c8bde6080a58b4f3e07d6c97b7",
+    "reports/stage6/operation_replay.md": "b45fb384a72707b1b221d2f5606f33ed6174ff6b62219dfbd11bb386abdf5880"
+   },
+   "item": "library fits",
+   "missing": [],
+   "skipped": [],
+   "trees": {
+    "$LWT_DATA_ROOT/data/stage6/library/main/entries/CVE-2018-1002200-fit1-1": "44377ec2bd5629d17b792d2763bed246e4126c09abdecef3e19b60c7038b79f9",
+    "$LWT_DATA_ROOT/data/stage6/library/main/entries/CVE-2018-1002200-fit2-1": "ab3e9665f5fca685ecdb8d42bab405bcf833f42eba6dd22b098f6721df7b6e8b",
+    "$LWT_DATA_ROOT/data/stage6/library/main/entries/CVE-2018-1002201-fit1-1": "216ec70fb532551b4306596ca311feb0f189bdf3501cea9f617ce3a08c9244e2",
+    "$LWT_DATA_ROOT/data/stage6/library/main/entries/CVE-2018-1002201-fit2-1": "45dc5cc36f3c74f72e8b8d3c14d213ede6e1028bf6348803205eae482decff31",
+    "$LWT_DATA_ROOT/data/stage6/library/main/entries/CVE-2018-1002202-fit1-1": "6d7213b73f5ed757e0f5c4995893b6c6fbad555b88467af189396bf4bdf4f9ea",
+    "$LWT_DATA_ROOT/data/stage6/library/main/entries/CVE-2018-1002202-fit2-1": "7218ea5f2ae95240aad84ba64be134fc63a00ac57e1527f100a850952338122c",
+    "$LWT_DATA_ROOT/data/stage6/library/main/entries/CVE-2022-4244-fit1-1": "9de5f96950c6c00d54a4ea52ba3eb3933eb57ed28e89ce43198121db953987f6",
+    "$LWT_DATA_ROOT/data/stage6/library/main/entries/CVE-2022-4244-fit2-1": "df89e6aa16f8f4a0426d2195482bf93fd48788fa0a4894145b5b436fc1de2bfc",
+    "$LWT_DATA_ROOT/data/stage6/library/main/entries/CVE-2023-37460-fit1-1": "62746a65a0a56a7d15d448bd3fa9bd31dca3d951900255b4c303f1f82221bc52",
+    "$LWT_DATA_ROOT/data/stage6/library/main/entries/CVE-2023-37460-fit2-1": "6d32ab80895490ca557fffb7a327367cb95a59df687b2ee5be0c71f707712e61",
+    "$LWT_DATA_ROOT/data/stage6/library/main/fit1/entries": "e5f6cf9a9be70c2e29bc8b658df38404ef1a1a4cef566fb6a99194c730ef7322",
+    "$LWT_DATA_ROOT/data/stage6/library/main/fit2/entries": "2de291172ad1099746589da71947e9f2f2d4cae760609909ed082fbcbd4d5fd4",
+    "$LWT_DATA_ROOT/runs/l-CVE-2018-1002200-fit1-1-20261122-235654": "d744d45342f60f33b13ccac1e9b2121219885f31afe62464254373af34c4e5c7",
+    "$LWT_DATA_ROOT/runs/l-CVE-2018-1002200-fit1-1-20261122-235654-lift": "0e9febb6fa00bb08ed49ac007dd27f7d448c120c049c3fa1160b6c7d5a755a7f",
+    "$LWT_DATA_ROOT/runs/l-CVE-2018-1002200-fit2-1-20261123-001816": "0458e1edeffecb273adc5cd7d56a26f66adab2bd9aa0bf269778af177363cee2",
+    "$LWT_DATA_ROOT/runs/l-CVE-2018-1002200-fit2-1-20261123-001816-lift": "6e5e69579829211af2fdd4dbf865d7aed3278410bfe724a45ddcea52a8b062b0",
+    "$LWT_DATA_ROOT/runs/l-CVE-2018-1002201-fit1-1-20261122-235706": "ed2f47ac6b2a777bfbc4eaa70943411c4d36a10c80f4c90be4ddb8dbc65b00e2",
+    "$LWT_DATA_ROOT/runs/l-CVE-2018-1002201-fit1-1-20261122-235706-lift": "a15459b12fbbd86a84a92ef185ae018b13bdac2965b5bfe75c4b73fe2f87048e",
+    "$LWT_DATA_ROOT/runs/l-CVE-2018-1002201-fit2-1-20261123-001902": "209398b5a26c262a2fddddb7d06a6f7435830bf38a01ec32dfef68f9859a1275",
+    "$LWT_DATA_ROOT/runs/l-CVE-2018-1002201-fit2-1-20261123-001902-lift": "91ebbeedfb9d1af09145f52c1356cb7212e4a022d156afb7730b784b5a5de164",
+    "$LWT_DATA_ROOT/runs/l-CVE-2018-1002202-fit1-1-20261122-235700-lift": "cbb4e74cf511ed181f4b9c27634f2635d6014efd1600ff25f85c50e3a36557c7",
+    "$LWT_DATA_ROOT/runs/l-CVE-2018-1002202-fit1-1-20261122-235700-lift2": "537f1897e87bc3d124f0a7626e30a2fc04cdb24f7e91a99dcf9b75bf5c63543b",
+    "$LWT_DATA_ROOT/runs/l-CVE-2018-1002202-fit2-1-20261122-235740-lift": "53f2acc46b5dc6f47936266a5b73c2ee6d4cd9792bf86a2294565fb1515bce6b",
+    "$LWT_DATA_ROOT/runs/l-CVE-2018-1002202-fit2-1-20261122-235740-lift2": "97bf36059104d85c53e617d889bc1fa5412122a1c47a25fdff53dd70683031d0",
+    "$LWT_DATA_ROOT/runs/l-CVE-2022-4244-fit1-1-20261122-235712": "d0f8656d41d3f16690b78a7401022075ce4e01b7df52bef89b3dc3f0018a555c",
+    "$LWT_DATA_ROOT/runs/l-CVE-2022-4244-fit1-1-20261122-235712-lift": "31dadead4a1a56ca605f016c9270ca8d1720937ee90a9e47774edc8250e2c213",
+    "$LWT_DATA_ROOT/runs/l-CVE-2022-4244-fit2-1-20261123-001810": "232ec8aa6dd5e280ad77c1a4e1102eb467d6eaeab7964b14c0013aecdfaee17a",
+    "$LWT_DATA_ROOT/runs/l-CVE-2022-4244-fit2-1-20261123-001810-lift": "a60e9d1f5f494b931c17f1af5716142b8bfe1dc3e0226032a3b1723dc31b45a3",
+    "$LWT_DATA_ROOT/runs/l-CVE-2023-37460-fit1-1-20261122-235718-lift": "fb5e0fb6f850753ab644e5a9785729241e9b250a811c90a2d652df2f8baf7e16",
+    "$LWT_DATA_ROOT/runs/l-CVE-2023-37460-fit1-1-20261122-235718-lift2": "8b12857ef1556e55d7d635d36e9b3a5cec9d9a1f34622677ef3c9a57275fae84",
+    "$LWT_DATA_ROOT/runs/l-CVE-2023-37460-fit2-1-20261122-235819-lift": "6450212112650769a9734ab3f7e2fb1631758ee57e325867383d4dea1ee18d7c",
+    "$LWT_DATA_ROOT/runs/l-CVE-2023-37460-fit2-1-20261122-235819-lift2": "2b95e68d586b1485f5d67ff26e8f7c5c053d57e367b83ded7e27d7cf2ce68178",
+    "reports/stage6/library/main": "43149a30b412364df5cde7ca99f5dc53a202c33e2ee08a8383955d834b2dd3e3"
+   },
+   "values": {
+    "attempts_admitted": 3,
+    "attempts_finished": 10,
+    "fits": {
+     "fit1": {
+      "entries": [
+       "CVE-2018-1002200"
+      ],
+      "ledger_tokens": 2382191,
+      "ledger_unresolved": 0,
+      "problems": [],
+      "recorded_tokens": 2382191
+     },
+     "fit2": {
+      "entries": [
+       "CVE-2018-1002200",
+       "CVE-2022-4244"
+      ],
+      "ledger_tokens": 2080065,
+      "ledger_unresolved": 0,
+      "problems": [],
+      "recorded_tokens": 2080065
+     }
+    },
+    "runs_never_started": [
+     "l-CVE-2018-1002202-fit1-1-20261122-235700",
+     "l-CVE-2023-37460-fit1-1-20261122-235718",
+     "l-CVE-2018-1002202-fit2-1-20261122-235740",
+     "l-CVE-2023-37460-fit2-1-20261122-235819",
+     "l-CVE-2022-4244-fit1-1-20261122-235712-lift2",
+     "l-CVE-2018-1002200-fit1-1-20261122-235654-lift2",
+     "l-CVE-2018-1002201-fit1-1-20261122-235706-lift2",
+     "l-CVE-2018-1002200-fit2-1-20261123-001816-lift2",
+     "l-CVE-2022-4244-fit2-1-20261123-001810-lift2",
+     "l-CVE-2018-1002201-fit2-1-20261123-001902-lift2"
+    ],
+    "seed_queries": {
+     "CVE-2018-1002200-fit1-1": "$LWT_DATA_ROOT/runs/q-CVE-2018-1002200-claude-sonnet-5-5-20261112-204914/qlcoder/output/ql_agent_CVE-2018-1002200_20261112_204916_10-iterations_claude-sonnet-5-5_full/results/CVE-2018-1002200-query-iter-1.ql",
+     "CVE-2018-1002200-fit2-1": "$LWT_DATA_ROOT/runs/q-CVE-2018-1002200-claude-sonnet-5-5-20261112-204914/qlcoder/output/ql_agent_CVE-2018-1002200_20261112_204916_10-iterations_claude-sonnet-5-5_full/results/CVE-2018-1002200-query-iter-1.ql",
+     "CVE-2018-1002201-fit1-1": "$LWT_DATA_ROOT/runs/q-CVE-2018-1002201-claude-sonnet-5-5-20261112-211212/qlcoder/output/ql_agent_CVE-2018-1002201_20261112_211214_10-iterations_claude-sonnet-5-5_full/results/CVE-2018-1002201-query-iter-2.ql",
+     "CVE-2018-1002201-fit2-1": "$LWT_DATA_ROOT/runs/q-CVE-2018-1002201-claude-sonnet-5-5-20261112-211212/qlcoder/output/ql_agent_CVE-2018-1002201_20261112_211214_10-iterations_claude-sonnet-5-5_full/results/CVE-2018-1002201-query-iter-2.ql",
+     "CVE-2018-1002202-fit1-1": "none (the attempt stopped before its seed query)",
+     "CVE-2018-1002202-fit2-1": "none (the attempt stopped before its seed query)",
+     "CVE-2022-4244-fit1-1": "$LWT_DATA_ROOT/runs/q-CVE-2022-4244-claude-sonnet-5-5-20261112-212156/qlcoder/output/ql_agent_CVE-2022-4244_20261112_212157_10-iterations_claude-sonnet-5-5_full/results/CVE-2022-4244-query-iter-1.ql",
+     "CVE-2022-4244-fit2-1": "$LWT_DATA_ROOT/runs/q-CVE-2022-4244-claude-sonnet-5-5-20261112-212156/qlcoder/output/ql_agent_CVE-2022-4244_20261112_212157_10-iterations_claude-sonnet-5-5_full/results/CVE-2022-4244-query-iter-1.ql",
+     "CVE-2023-37460-fit1-1": "none (the attempt stopped before its seed query)",
+     "CVE-2023-37460-fit2-1": "none (the attempt stopped before its seed query)"
+    }
+   },
+   "what": "both library fits of batch main: manifests, entry trees, the attempt records, seed packs, fixtures, applicability and pair tables, A1-A4 evidence, operation decisions, ledger totals"
+  },
+  {
+   "files": {
+    "scripts/stage6_switch.py": "7d0a127d3c51096f6da1dc6ddfcf7c3ced0aff3ab6737c087aaab2ff1f6a8135",
+    "src/lwt/challenges.py": "12513446e2c19d3716d7d51a50d3f8f323f8e6ec182a5292c5c440cdb4956a05",
+    "src/lwt/contrast.py": "10fb64f80cbdb39238284e4ce0906f052448611fe3f6f9ab6846507d3d22c726",
+    "src/lwt/evaluate.py": "5c00d87ed67af9bdbcd755e8e6c2f37471bb80cf475491aecc98a1017846b45f",
+    "src/lwt/evaluate_parity.py": "31f5a65735e62b73f3654b90a914505581a9b15cb41c6b8388489855e2aba5bf",
+    "src/lwt/library.py": "bd3bd9fe97bdd7353a40510e675b7ebba1551d367ea3b1168fff93a66965be54",
+    "src/lwt/protection.py": "c667b1e57dd8300f6ae70b73c0564f71a40f71eb2a4a835c48a028b97ad56026",
+    "src/lwt/qlfiles.py": "eac0c996a4bd945eef27f3d16b97c574863cc8e81e1a0bee6423b7282bf8145d",
+    "src/lwt/reference_rule.py": "2d5ef1cc75095b4c08c76a5d5553a0313c8fbd81576ed8815bc40d7db03db2e1",
+    "src/lwt/reference_rule.qll": "ddbcd28f6576e20e15812cfad84c24f6408af486428893e8f1afb4d00293c128",
+    "src/lwt/stage6.py": "641bd12acbc68c8e35e2271124d8815564b100ef89ab92b62bd5da819a662d1f",
+    "src/lwt/stage6_labels.py": "b0d750b5e78bb4d4ee8d7e56d3148a52effa0034262455d0c86e70755b45ab24",
+    "src/lwt/stage6_records.py": "b1a0d3a84ff6d4b04c0c98ad61a449bf18d970bc9bddfac25288cc475d1c0a98",
+    "src/lwt/stage6_scoring.py": "387b243d95519e9a8deaae8cee54dc32346e049f2f40eb3b02c6e42a7cf6228b",
+    "src/lwt/stage6_target.py": "61891cf78286493a055526316c1cece33f10ad0cee0773c29bdcea3cab23aa5c"
+   },
+   "item": "components",
+   "missing": [],
+   "skipped": [],
+   "trees": {
+    "reports/memory/libraries/sonnet55-M-p1": "3e789db678e8acf20b3e646ed322e04c551e63e9751a8d8c98ca67426f594cf7"
+   },
+   "values": {
+    "components": {
+     "evaluator": [
+      "src/lwt/evaluate.py",
+      "src/lwt/evaluate_parity.py"
+     ],
+     "fixture host": [
+      "src/lwt/library.py",
+      "src/lwt/contrast.py"
+     ],
+     "hand-written rule": [
+      "src/lwt/reference_rule.py",
+      "src/lwt/reference_rule.qll"
+     ],
+     "runner": [
+      "src/lwt/stage6_target.py",
+      "src/lwt/stage6.py",
+      "src/lwt/protection.py",
+      "src/lwt/qlfiles.py",
+      "scripts/stage6_switch.py",
+      "src/lwt/stage6_labels.py"
+     ],
+     "scorer": [
+      "src/lwt/stage6_scoring.py",
+      "src/lwt/stage6_records.py",
+      "src/lwt/challenges.py"
+     ]
+    },
+    "stage5_library": "reports/memory/libraries/sonnet55-M-p1",
+    "table_generator": {
+     "command": "python3 report/tables/make_tables.py --bundle \"$OUT\"",
+     "commit": "a30f14e411a7d46f2fb420d4c603c6290c1e46b6",
+     "path": "report/tables/make_tables.py",
+     "rev": "a30f14e",
+     "sha256": "ecd07ba3955ed6435643a6bf098a4ef6307bd929c88833c896273c806efd8d4b"
+    }
+   },
+   "what": "the fixture host, the hand-written rule, the Stage 5 library, the runner, the scorer, the evaluator and the table generator"
+  },
+  {
+   "files": {},
+   "item": "draw-to-fit mapping",
+   "missing": [],
+   "skipped": [],
+   "trees": {},
+   "values": {
+    "draws": [
+     {
+      "draw": 1,
+      "fit": "$LWT_DATA_ROOT/data/stage6/library/main/fit1",
+      "library_sha256": "530d84d18d88e52d9ab33c2a8bde31dcf597dc898735e12b2255d628f1ac3e62"
+     },
+     {
+      "draw": 2,
+      "fit": "$LWT_DATA_ROOT/data/stage6/library/main/fit2",
+      "library_sha256": "2b109fe559c714eeafdb9eb84ace3b985cc1001bd1bb30221375fdbec7e46a5f"
+     }
+    ],
+    "rule": "lwt.stage6_target.draws: draw k is run with the k-th --fit of the schedule"
+   },
+   "what": "the draw-to-fit mapping"
+  },
+  {
+   "files": {
+    "src/lwt/stage6_target.py": "61891cf78286493a055526316c1cece33f10ad0cee0773c29bdcea3cab23aa5c"
+   },
+   "item": "offers",
+   "missing": [],
+   "skipped": [],
+   "trees": {},
+   "values": {
+    "code": "lwt.stage6_target.offer (eligibility and fallback) and rank (the ranking)",
+    "entry_arms": [
+     "simple_memory",
+     "learned_no_conditions",
+     "learned"
+    ]
+   },
+   "what": "the offer ranking and fallback"
+  },
+  {
+   "files": {},
+   "item": "arms and controls",
+   "missing": [],
+   "skipped": [],
+   "trees": {},
+   "values": {
+    "arms": [
+     "original",
+     "none",
+     "builtin",
+     "simple_memory",
+     "learned_no_conditions",
+     "learned",
+     "hand_written",
+     "scratch",
+     "simple_memory_stage5",
+     "matched_compute"
+    ],
+    "controls": [
+     "scratch",
+     "simple_memory_stage5",
+     "matched_compute"
+    ],
+    "draws": [
+     1,
+     2
+    ],
+    "matched_compute_retained": true,
+    "swaps": [
+     "none",
+     "builtin",
+     "simple_memory",
+     "learned_no_conditions",
+     "learned",
+     "hand_written"
+    ]
+   },
+   "what": "the arms and controls (matched compute retained)"
+  },
+  {
+   "files": {
+    "scripts/stage6_switch.py": "7d0a127d3c51096f6da1dc6ddfcf7c3ced0aff3ab6737c087aaab2ff1f6a8135"
+   },
+   "item": "switch and cut rules",
+   "missing": [],
+   "skipped": [],
+   "trees": {},
+   "values": {
+    "protocol_sections": {
+     "3. Subjects and model": "b3f846da5b8a92ef87f1df30b1077f5e6755992caf4fd7c18a7fd4b17b90eff1",
+     "8. Schedule and cut lines": "0b9a8f4518e7f812daac6c1f43f0c857443a583f58a1047082610335794aa730"
+    },
+    "required_rows": [
+     [
+      "reference",
+      "vulnerable",
+      null
+     ],
+     [
+      "reference",
+      "fixed",
+      null
+     ],
+     [
+      "challenge",
+      "fixed",
+      "T00"
+     ],
+     [
+      "challenge",
+      "fixed",
+      "T07F"
+     ],
+     [
+      "challenge",
+      "fixed",
+      "T08F"
+     ],
+     [
+      "challenge",
+      "fixed",
+      "T09F"
+     ],
+     [
+      "challenge",
+      "fixed",
+      "T04"
+     ],
+     [
+      "challenge",
+      "fixed",
+      "T04B"
+     ]
+    ]
+   },
+   "what": "the dated switch and cut rules and how the switch record assembles the final per-target schedules"
+  },
+  {
+   "files": {
+    "docs/STAGE6_RUNBOOK.md": "8bab8e597382860e68dec9c00b20266d071aff2a94a345a18c7b7f00c374ef3f"
+   },
+   "item": "commands",
+   "missing": [],
+   "skipped": [],
+   "trees": {},
+   "values": {
+    "commands": [
+     "export LWT_DATA_ROOT=$LWT_DATA_ROOT",
+     "LAUNCH=$PWD                             # the launch checkout",
+     "REPORT=~/repo/lwt-report      # the table generator's worktree, at report@a30f14e",
+     "D=$LWT_DATA_ROOT/data/stage6",
+     "FITS=$D/library/main                    # the frozen fits main-fit1 and main-fit2 (fits.jsonl)",
+     "MPXJ=CVE-2020-35460 GOOMPH=CVE-2022-26049 KARAF=CVE-2022-22932",
+     "SWITCH=$D/switch/$GOOMPH-20261127T120000.json",
+     "OUT=$D/export                           # the bundle",
+     "python scripts/stage6_freeze_manifest.py --approved-at \"$APPROVED_AT\" --approved-by \"$APPROVED_BY\"",
+     "setsid python -m lwt.stage6_target run --name stage6-mpxj --target \"$MPXJ\" \\",
+     "--fit \"$FITS/fit1\" --fit \"$FITS/fit2\" --batch main > \"$D/stage6-mpxj.run.log\" 2>&1 < /dev/null &",
+     "setsid python -m lwt.stage6_target run --name stage6-goomph --target \"$GOOMPH\" \\",
+     "--fit \"$FITS/fit1\" --fit \"$FITS/fit2\" --batch main > \"$D/stage6-goomph.run.log\" 2>&1 < /dev/null &",
+     "setsid python -m lwt.stage6_labels run --cve \"$GOOMPH\" > \"$D/labels-$GOOMPH.log\" 2>&1 < /dev/null &",
+     "setsid python -m lwt.stage6_labels run --cve \"$MPXJ\" > \"$D/labels-$MPXJ.log\" 2>&1 < /dev/null &",
+     "setsid python -m lwt.stage6_target run --name stage6-karaf --target \"$KARAF\" \\",
+     "--fit \"$FITS/fit1\" --fit \"$FITS/fit2\" --batch main > \"$D/stage6-karaf.run.log\" 2>&1 < /dev/null &",
+     "setsid python -m lwt.stage6_labels run --cve \"$KARAF\" > \"$D/labels-$KARAF.log\" 2>&1 < /dev/null &",
+     "python -c 'import json,sys; print(json.load(open(sys.argv[1]))[\"diff\"][\"path\"])' \"$D/stage6-mpxj/$MPXJ-d1/factoring.json\"",
+     "less <that path>",
+     "python -m lwt.stage6_target read-diff --name stage6-mpxj --target \"$MPXJ\" --draw 1 --disposition accepted",
+     "python -m lwt.stage6_target read-diff --name stage6-mpxj --target \"$MPXJ\" --draw 1 --disposition rejected \\",
+     "--why \"<what the diff changes beyond the extraction>\"",
+     "python scripts/stage6_switch.py --cve \"$GOOMPH\" --at 2026-11-27T12:00:00+08:00",
+     "SECOND=$GOOMPH SECOND_NAME=stage6-goomph",
+     "SECOND=$KARAF SECOND_NAME=stage6-karaf",
+     "python -m lwt.stage6_target cut --name stage6-karaf --draw 2 --why \"<the time it needs and the time left>\"",
+     "python -m lwt.stage6_target freeze-check --name stage6-mpxj",
+     "python -m lwt.stage6_target freeze-check --name \"$SECOND_NAME\"",
+     "python -m lwt.stage6_target assemble --switch \"$SWITCH\" --primary stage6-mpxj --second stage6-goomph \\",
+     "--backup stage6-karaf --out \"$OUT\"",
+     "python scripts/stage6_freeze_manifest.py --pre-scoring --bundle \"$OUT\"",
+     "python -m lwt.stage6_labels status --cve \"$MPXJ\" --cve \"$SECOND\"",
+     "python -m lwt.stage6_labels agreement --cve \"$MPXJ\" --cve \"$SECOND\"",
+     "python -m lwt.stage6_labels drops --cve \"$MPXJ\" --cve \"$SECOND\"",
+     "python -m lwt.stage6_labels disposition --cve \"$MPXJ\" --cve \"$SECOND\" --show-disagreements",
+     "python -m lwt.stage6_labels disposition --cve \"$MPXJ\" --cve \"$SECOND\" --final",
+     "setsid --wait python -m lwt.stage6_target predict --bundle \"$OUT\" && \\",
+     "python -m lwt.stage6_scoring report \"$OUT/draws.jsonl\" \"$OUT/predictions.jsonl\" --out \"$OUT/report.md\" \\",
+     "--schedule \"$OUT/targets.json\" --decisions \"$OUT/decisions.json\" \\",
+     "--level method --twin-rule named_edit --statuses accepted --title \"Stage 6 scores\"",
+     "python -m lwt.evaluate --out reports/ --stage6 \"$OUT\" --labels private_evaluation",
+     "(cd \"$REPORT\" && python3 -I report/tables/make_tables.py --bundle \"$OUT\" \\",
+     "--summary \"$LAUNCH/reports/summary.json\" --library-record \"$LAUNCH/reports/stage6/library/main\")"
+    ],
+    "table_generator": "python3 report/tables/make_tables.py --bundle \"$OUT\" (D-069), from the report checkout at a30f14e"
+   },
+   "what": "the exact run, export and evaluation commands"
+  },
+  {
+   "files": {
+    "src/lwt/stage6_scoring.py": "387b243d95519e9a8deaae8cee54dc32346e049f2f40eb3b02c6e42a7cf6228b"
+   },
+   "item": "rules",
+   "missing": [],
+   "skipped": [],
+   "trees": {},
+   "values": {
+    "break_even": "the table generator (components)",
+    "protocol_sections": {
+     "4. Arms and controls": "e395c0cfb1e0ac51f5ff19c077ad786ff0c1357227ebd5833ca8ac86235f8d75",
+     "5. Scoring": "bfa05f7ac2dc670069e387f51acb56c4d4ead27a9d7248ff1e975628ec4abc6a"
+    },
+    "scored_statuses": [
+     "accepted"
+    ]
+   },
+   "what": "the accepted-label cohort, the primary and secondary verdicts, duplicate and drift handling, the per-draw success and end-to-end rules and the per-fit break-even"
+  }
+ ],
+ "kind": "Stage 6 freeze manifest",
+ "protocol": "docs/STAGE6_PROTOCOL.md \u00a77",
+ "sha256": "9c5ecfab219691a5ef5a1099ad4d4984ce29e2c8fbe31aa39c4d71b611cbe9dc",
+ "skipped_subjects": []
+}

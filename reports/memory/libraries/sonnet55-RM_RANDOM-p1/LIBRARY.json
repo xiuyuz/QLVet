@@ -1,0 +1,79 @@
+{
+  "name": "sonnet55-RM_RANDOM-p1",
+  "block": "sonnet55",
+  "condition": "RM_RANDOM",
+  "mechanism": "java_cwe_022_path_traversal",
+  "language": "java",
+  "batch": "p1",
+  "rules": [
+    "D-034",
+    "D-036",
+    "D-037",
+    "D-044"
+  ],
+  "code_state": {
+    "commit": "7356d480d5184bd4baf6b114425d26cb86556cf7",
+    "uncommitted": false,
+    "src_digest": "3fcd8e20bb5fa7cfb5966b9cfbafb343ec0e38721a2957c1a98d1b55706d0a29",
+    "configs_sha256": {
+      "harness.lock.json": "9fd1d67d638f0b8532f90acf8dc5fe8fe9f0a8ac49f58e213e62e4b808fa6b40",
+      "project.yaml": "dcfae7525823447f285658cdd9361c7eaea7d339d146ccc05e389a903c2153ab",
+      "split.yaml": "463d740fe92d79bb1c8965350a85eeebe46c9ccdecb78127513ce452594ad439"
+    },
+    "prompts_sha256": {
+      "memory/alternatives.md": "71715c5a3fcfb1e7ea40b9520e8a680be0df68754229806d2c93ea76bb144b5a",
+      "memory/card.md": "9ce008472cb29e51d1d968bff6b1dc61b56a2a962af6662f450f79918b82ae2a",
+      "memory/extract.md": "fbb3093a9f319ffb2188606b1c4fb4171c6d1fb93e4ebc73af2bab2971335935",
+      "memory/refine.md": "383e637d63824df1d4970317cbef620f0f7b0eada45d0f15f77a4fbcf3f51244",
+      "memory/section.md": "e9ccbf8ddbd3223a4b2ebf1edc35d3e0d696d0a3d67176a5d092f240884e2eb6",
+      "r/alternatives.md": "85dfc5a407f57e274dbf4879e596b4b8a2560c52b2dce4166a4d2fd332e98b74",
+      "r/extract.md": "a2e52f323a62fb556c4496e82a068bcac428d8c2b3145e2f253d8cebeb42987b",
+      "r/refine.md": "5cf9380eb142cf38f766d0d1e75e3c5973dfa0280c56195f321f05ce8c87a0ba",
+      "review/labels_blind.md": "11d76cd7cfe2f95ac68c77572e835b9f8d2c0ac24212c58b7ae73ff5129f989c",
+      "review/labels_blind.schema.json": "e5ff9bc36023cd7c86845db12b818e13889437b60ceee59668fa8ae7d9c21538",
+      "review/review_output.schema.json": "077a39490ee31809992758471a5f3f53021d199882dc04cd79285d967d8df2ed",
+      "review/stage-0-focus.md": "398c90413ab684e546334eb96457ee81b7cfe413da20fa8c8eb941a1d4c48559",
+      "review/stage-1-focus.md": "5a3134a1d5beeae45e652bf5f574d95ec4e933dadf35a7f3aaf65cd1ae8e5c91",
+      "review/stage-2-focus.md": "1851fe9ff89f2a94c056961345a9f1f02132262c730aa1da90875144225c7f82",
+      "review/stage-3-focus.md": "0f3940c53679e6158fb3213c5294afca9358455b9e4780f8413ccf26e1f7db38",
+      "review/stage-4-focus.md": "d8657c1d11e2e6d3c5768f6416f921e4edba2d6398701ba7e77eaa1e0cf07eb0",
+      "review/stage-5-focus.md": "e30680a2b6ca0a9b27cf3062031dfad90a4f40d89f8e5d5b3c87539232d358af",
+      "review/stage_review.md": "8af644651d86013eaf80611ec09695653f3d7d2fb14e35991d29834603c4c5f1"
+    }
+  },
+  "dropped": [],
+  "entries": [
+    {
+      "ref": "C-44eb9850@v3",
+      "code_hash": "19085500d9218fb2717790bc618eeff26910457879ddf11b148a8855ce1bcad4",
+      "record_sha256": "6c3dc3eab7bbcb557248076f08fd391ef4a439bf8c5e525fbffefd974f752bb9",
+      "origin_tasks": [
+        "CVE-2018-1002200"
+      ]
+    },
+    {
+      "ref": "C-b7354331@v2",
+      "code_hash": "809927b2a0bb07b75e1b3fab66217377009e6aef4783080703a3a3241139a0b2",
+      "record_sha256": "7262d49dd3a5eaea42534b87ce4d00bec3304606b25f7cb0e209131b55f20670",
+      "origin_tasks": [
+        "CVE-2022-4244"
+      ]
+    },
+    {
+      "ref": "C-bc62b22e@v3",
+      "code_hash": "68a9880f91b9e59b44f95d3ad3f091b212f53051e9060f859a3cf0a74ca886f8",
+      "record_sha256": "fab3fc49024d810d7985f6678cfaaf4c54188fa589d6a760a5ee0a768e456235",
+      "origin_tasks": [
+        "CVE-2018-1002202"
+      ]
+    },
+    {
+      "ref": "C-f858401c@v2",
+      "code_hash": "97a7da874bcfeb67f58e701c7c026212313366ec31bf729079f45dbaab3aac65",
+      "record_sha256": "e9f0e36d885ded6852e6321876dbc823074d80a7fb27bdcca8a3d8c934fbda92",
+      "origin_tasks": [
+        "CVE-2018-1002201"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{"target": "zip4j fixture", "cve": "CVE-2018-1002202", "draw": 1, "status": "scored", "offer": {"entry": "E-1"}, "arms": {"learned": "/data/frozen/q-learned/query.ql", "none": null}, "note": ""}
+{"target": "zip4j fixture", "cve": "CVE-2018-1002202", "draw": 1, "arm": "learned", "case": "reference-vulnerable", "query": "/data/frozen/q-learned/query.ql", "method": true, "method_with_sink": true, "operation": true, "error_kind": null}
+{"target": "zip4j fixture", "cve": "CVE-2018-1002202", "draw": 1, "arm": "learned", "case": "ZS-twin", "query": "/data/frozen/q-learned/query.ql", "method": null, "method_with_sink": null, "operation": null, "error_kind": "query_timeout"}
+{"target": "zip4j fixture", "cve": "CVE-2018-1002202", "draw": 1, "arm": "learned", "case": "ZS-anchor", "query": "/data/frozen/q-stale/query.ql", "method": true, "method_with_sink": true, "operation": true, "error_kind": null}
+{"target": "zip4j fixture", "cve": "CVE-2018-1002202", "draw": 1, "arm": "none", "case": "ZS-anchor", "query": "/data/frozen/q-none/query.ql", "method": true, "method_with_sink": true, "operation": false, "error_kind": null}
+{"target": "zip4j fixture", "cve": "CVE-2018-1002202", "draw": 2, "arm": "original", "case": "ZS-anchor", "query": "/data/frozen/q-original/query.ql", "method": false, "method_with_sink": true, "operation": false, "error_kind": null}

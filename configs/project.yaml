@@ -1,0 +1,119 @@
+# Machine-readable project configuration.
+# Derived from docs/AGENT_HANDOFF.md §20 and amended by DECISIONS.md.
+# Null model, rate, or version fields block the corresponding execution;
+# nothing falls back to an implicit default.
+
+project:
+  name: qlvet
+  timezone: Asia/Singapore
+  course_deadline: "2026-11-30T23:59:00+08:00"
+
+paths:
+  data_root_env: LWT_DATA_ROOT
+  data_root_default: ~/qlvet-data
+
+execution:
+  gpu_enabled: false
+  max_agent_concurrency: 11        # parallel model-backed runs (replication, D-039, D-050); not enforced in code
+  max_codeql_concurrency: 12       # CodeQL slots on this 128-core machine, each job 4 threads / 8 GB at nice 10 (D-039)
+  codeql_threads: 4
+  codeql_ram_mb: 8192
+  codeql_call_timeout_s: 1800      # each CodeQL call: upstream QLCoder's own (lwt.codeql_wrapper; review S2-003) and each step of our analyses (CodeQLRunner.analyze; D-062)
+
+billing:
+  subscription_cli:                # D-001
+    enabled: true                  # development use authorized by the user, 2026-11-11
+    claude_code:
+      plan: claude_max_20x
+      auth: operator_login         # D-021
+      cli_version: "2.1.322"        # pinned binary, configs/harness.lock.json
+    codex:
+      plan: chatgpt_pro
+      auth: operator_login         # D-021
+      cli_version: "0.167.0"        # pinned binary, configs/harness.lock.json
+  api:                             # handoff §6, unchanged; disabled
+    live_enabled: false
+    approximate_credits_usd: 200
+    application_cap_usd: 180
+    untouched_reserve_usd: 20
+    authorized_cumulative_usd: 0
+    current_stage: offline
+    stage_cumulative_caps_usd: {A: 5, B: 20, C: 45, D: 100, E: 130, F: 160, G: 180}
+    initial_task_cap_usd: null     # D-003: re-derived from pilot measurements if the API is ever used
+
+providers:
+  openai:
+    enabled_for_live: false
+    model_id: null
+    rate_card: null
+    verification_date: null
+  anthropic:
+    enabled_for_live: false
+    model_id: null
+    rate_card: null
+    verification_date: null
+  deepseek:
+    enabled_for_live: false
+    authorized_usd: 0
+  mimo:
+    enabled_for_live: false
+    authorized_usd: 0
+
+models:                            # experiment models; roles from handoff §5
+  primary_family: claude           # D-002
+  claude_code:
+    cheap_candidate: claude-haiku-5-5       # smoke-tested 2026-11-11 (one call)
+    coding_comparator: claude-sonnet-5-5
+    strong_diagnostic: null                 # disabled
+    replication_reference: claude-sonnet-4-5-20250929   # closest served model to the paper's Sonnet 4 (D-038, D-040)
+    replication_weaker: claude-haiku-4-5-20251001       # older and smaller, beside gpt-6-luna (D-050)
+    probe_candidates: [claude-sonnet-4-20250514, claude-opus-4-1-20250805,
+                       claude-fable-5-2]   # availability probes only (D-038); claude-opus-5-5 moved to reviewer (D-065)
+    reviewer: claude-opus-5-5             # second reviewer and label checker, never an experiment model (D-064, D-065)
+  codex:                           # tiers from OpenAI's model catalog descriptions (D-022)
+    cheap_candidate: gpt-6-luna            # "Fast and affordable model for easier tasks"
+    coding_comparator: gpt-6.1-sol         # "Latest workhorse model for coding and everyday work"
+    strong_diagnostic: null                # gpt-6-astra ("Frontier intelligence") is the reviewer, not an experiment model
+    probe_candidates: [gpt-5, gpt-5-codex, gpt-6-astra, gpt-5-codex-mini, gpt-5.1-codex-mini, gpt-5.1, gpt-5.1-codex, gpt-5.2, gpt-5.2-codex, o4-mini, gpt-4.1]   # availability probes only (D-038, D-050)
+  shadow_rate_cards: {}            # official prices with source and date; missing => "unknown"
+
+review:                            # D-005; from 22 Nov gpt-6.2-astra, with claude-opus-5-5 as a second reviewer (D-064, D-065)
+  cli: codex
+  model: gpt-6.2-astra
+  second: {cli: claude-code, model: claude-opus-5-5}
+  efforts_allowed: [xhigh, max]
+
+limits:                            # D-003: harness units; frozen by the user (D-042)
+  max_iterations: 10               # D-027: upstream's documented run setting (README); paper successes reach iteration 10
+  max_turns_per_context_window: 50 # upstream Claude backend
+  context_window_timeout_s: 3600   # upstream Claude backend
+  run_wall_clock_s: 14400          # frozen (D-042); the paper's longest CVE took 7,894 s
+  run_total_tokens: 10000000       # frozen (D-042): a safety stop; the paper's largest CVE used 8.73M tokens
+  max_refinement_rounds: 2
+  max_candidates: 2
+  max_candidates_hard: 3
+  additional_label_budget: 2
+  max_retrieved_components: 2
+  memory_token_budget: 3000
+  max_transient_retries: 2         # not enforced (D-048): no condition retries a failed window
+  max_no_progress_iterations: 3    # not enforced (D-048): QLCoder's own loop runs its iterations in every condition
+
+memory:                            # Stage 5, executable memory (docs/STAGE5_DESIGN.md; D-044 to D-046); provisional ★
+  blocks:                          # each block's model builds, and consumes, its own libraries (§3.1; handoff §15)
+    sonnet55: {harness: claude-code, model: claude-sonnet-5-5}
+    sol61: {harness: codex, model: gpt-6.1-sol, effort: medium}
+  batch: p1                        # the pilot's libraries; Stage 6 rebuilds them as batch s6 (§4)
+  raw_cases: reference             # raw admission (M) on the origin reference pair; "reference+probes" adds the probes (§3.2)
+  min_support: 1                   # E4: load-bearing support cases beyond the reference pair (§3.4)
+  random_seed: 1                   # RM_RANDOM's selection, in construction and in target-local refinement (§3.3, §7.4)
+  schedule_seed: 1                 # the pilot's seeded, interleaved order, one per block (§13)
+  token_estimate: ceil(utf8_bytes / 3)   # the section's size against limits.memory_token_budget (lwt.memory.tokens; §7.3)
+  groups: [origin_group, related_group]  # retrieval excludes components from the target's groups (leave-group-out, §5);
+                                         # the pilot's declared fallback is [related_group] (leave-related-group-out, §13)
+
+experiments:
+  protected_conditions: [S, Q, R, M, RM]
+  next_controls: [VS, RM_RANDOM]
+  final_evaluation_feedback_to_agent: false
+  update_library_on_holdout: false
+  mechanism_candidate: java_cwe_022_path_traversal   # D-009, pending pilot

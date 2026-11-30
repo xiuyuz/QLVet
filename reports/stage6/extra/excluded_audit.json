@@ -1,0 +1,337 @@
+{
+  "at": "2026-11-24T12:10:16+08:00",
+  "command": "python scripts/stage6_excluded_audit.py",
+  "inputs": {
+    "launch": {
+      "log": "$LWT_DATA_ROOT/data/stage6/extra-launch.log",
+      "sha256": "dacb9a7c7cc81a9873fd629467ddc472158935adfe191953bd472a08645694e3"
+    },
+    "launched": [
+      "stage6-extra-kubernetes",
+      "stage6-extra-yamcs-45277",
+      "stage6-extra-yamcs-45278",
+      "stage6-extra-solon",
+      "stage6-extra-pf4j",
+      "stage6-extra-openrefine-untar",
+      "stage6-extra-widoco",
+      "stage6-extra-quarkus-openapi"
+    ],
+    "bundle": {
+      "path": "$LWT_DATA_ROOT/data/stage6/export-extra",
+      "assembly.json": "c4bf981c2633ced3e4d1e87ad4d89cb9ebba795ae1f2199faf86433efccd04ab",
+      "draws.jsonl": "6456ac05a77044dfaf1a0408ff0dd91df49af1661322c204d3c4619e4d43f0f0"
+    },
+    "targets": {
+      "path": "~/repo/lwt-s6-gate/configs/extra_targets/targets.yaml",
+      "sha256": "0d67cb79b1aa45fc8280cae824e5e9a642e6bd6548271e0b93ae4336fe7ca7d9"
+    },
+    "ledger": "$LWT_DATA_ROOT/ledger/usage.sqlite3"
+  },
+  "inventory": [
+    {
+      "schedule": "stage6-extra-kubernetes",
+      "target": "CVE-2020-8570",
+      "assembly": "exported",
+      "draws": 2,
+      "scored": 2,
+      "listed": 0
+    },
+    {
+      "schedule": "stage6-extra-yamcs-45277",
+      "target": "CVE-2023-45277",
+      "assembly": "not assembled",
+      "draws": 2,
+      "scored": 0,
+      "listed": 2
+    },
+    {
+      "schedule": "stage6-extra-yamcs-45278",
+      "target": "CVE-2023-45278",
+      "assembly": "not assembled",
+      "draws": 2,
+      "scored": 0,
+      "listed": 2
+    },
+    {
+      "schedule": "stage6-extra-solon",
+      "target": "CVE-2025-46096",
+      "assembly": "not assembled",
+      "draws": 2,
+      "scored": 0,
+      "listed": 2
+    },
+    {
+      "schedule": "stage6-extra-pf4j",
+      "target": "CVE-2023-40828",
+      "assembly": "exported",
+      "draws": 2,
+      "scored": 2,
+      "listed": 0
+    },
+    {
+      "schedule": "stage6-extra-openrefine-untar",
+      "target": "CVE-2023-37476",
+      "assembly": "exported",
+      "draws": 2,
+      "scored": 2,
+      "listed": 0
+    },
+    {
+      "schedule": "stage6-extra-widoco",
+      "target": "CVE-2022-4772",
+      "assembly": "exported",
+      "draws": 2,
+      "scored": 2,
+      "listed": 0
+    },
+    {
+      "schedule": "stage6-extra-quarkus-openapi",
+      "target": "CVE-2026-40180",
+      "assembly": "superseded",
+      "draws": 2,
+      "scored": 0,
+      "listed": 2
+    }
+  ],
+  "rows": [
+    {
+      "schedule": "stage6-extra-yamcs-45277",
+      "target": "CVE-2023-45277",
+      "draw": 1,
+      "state": "complete but excluded",
+      "manifest": {
+        "status": "scored",
+        "reason": "",
+        "run_status": "complete"
+      },
+      "decision": "D-075 (targets.yaml: ineligible)",
+      "reason": "The fix puts its check in a new private helper, FileSystemBucket.resolvePath, which all four fix methods call, so no target method holds the check that the one-edit twins edit (review EX-004); the label builder failed the twins check in both windows and the label chain ended unavailable. Its protected operation is also a read (EX-003). One code subject with CVE-2023-45278 (the same commits and fix methods), counted once. Schedule stopped 2026-11-23 18:54:16 (SIGTERM to process group 1903735), draw 1 complete, draw 2 stopped in its factoring; its records and costs stay in the audit.",
+      "tokens": 1054650,
+      "runs": [
+        "f-CVE-2023-45277-claude-sonnet-5-5-20261123-182008",
+        "s-CVE-2023-45277-claude-sonnet-5-5-20261123-182850",
+        "s-CVE-2023-45277-claude-sonnet-5-5-20261123-182850-lift",
+        "s-CVE-2023-45277-claude-sonnet-5-5-20261123-182850-lift2",
+        "t-CVE-2023-45277-claude-sonnet-5-5-20261123-181517",
+        "t-CVE-2023-45277-claude-sonnet-5-5-20261123-183337",
+        "t-CVE-2023-45277-claude-sonnet-5-5-20261123-184123"
+      ],
+      "unresolved": []
+    },
+    {
+      "schedule": "stage6-extra-yamcs-45277",
+      "target": "CVE-2023-45277",
+      "draw": 2,
+      "state": "stopped or interrupted",
+      "manifest": null,
+      "decision": "D-075 (targets.yaml: ineligible)",
+      "reason": "The fix puts its check in a new private helper, FileSystemBucket.resolvePath, which all four fix methods call, so no target method holds the check that the one-edit twins edit (review EX-004); the label builder failed the twins check in both windows and the label chain ended unavailable. Its protected operation is also a read (EX-003). One code subject with CVE-2023-45278 (the same commits and fix methods), counted once. Schedule stopped 2026-11-23 18:54:16 (SIGTERM to process group 1903735), draw 1 complete, draw 2 stopped in its factoring; its records and costs stay in the audit.",
+      "tokens": 191640,
+      "runs": [
+        "f-CVE-2023-45277-claude-sonnet-5-5-20261123-185000",
+        "t-CVE-2023-45277-claude-sonnet-5-5-20261123-184632"
+      ],
+      "unresolved": [
+        "5956a87d7e814b7dbe1b2c029725b1ef"
+      ]
+    },
+    {
+      "schedule": "stage6-extra-yamcs-45278",
+      "target": "CVE-2023-45278",
+      "draw": 1,
+      "state": "complete but excluded",
+      "manifest": {
+        "status": "scored",
+        "reason": "",
+        "run_status": "complete"
+      },
+      "decision": "D-075 (targets.yaml: ineligible)",
+      "reason": "As CVE-2023-45277: the check lives in the shared helper resolvePath (EX-004), and the label chain ended unavailable at the twins check; its protected operation is a delete, not a write (EX-003). One code subject with CVE-2023-45277, counted once. Schedule stopped 2026-11-23 18:54:16 (SIGTERM to process group 1904646), draw 1 complete, draw 2 stopped in its factoring; its records and costs stay in the audit.",
+      "tokens": 1045722,
+      "runs": [
+        "f-CVE-2023-45278-claude-sonnet-5-5-20261123-181849",
+        "s-CVE-2023-45278-claude-sonnet-5-5-20261123-182840",
+        "s-CVE-2023-45278-claude-sonnet-5-5-20261123-182840-lift",
+        "s-CVE-2023-45278-claude-sonnet-5-5-20261123-182840-lift2",
+        "t-CVE-2023-45278-claude-sonnet-5-5-20261123-181519",
+        "t-CVE-2023-45278-claude-sonnet-5-5-20261123-183702",
+        "t-CVE-2023-45278-claude-sonnet-5-5-20261123-184051"
+      ],
+      "unresolved": []
+    },
+    {
+      "schedule": "stage6-extra-yamcs-45278",
+      "target": "CVE-2023-45278",
+      "draw": 2,
+      "state": "stopped or interrupted",
+      "manifest": null,
+      "decision": "D-075 (targets.yaml: ineligible)",
+      "reason": "As CVE-2023-45277: the check lives in the shared helper resolvePath (EX-004), and the label chain ended unavailable at the twins check; its protected operation is a delete, not a write (EX-003). One code subject with CVE-2023-45277, counted once. Schedule stopped 2026-11-23 18:54:16 (SIGTERM to process group 1904646), draw 1 complete, draw 2 stopped in its factoring; its records and costs stay in the audit.",
+      "tokens": 246084,
+      "runs": [
+        "f-CVE-2023-45278-claude-sonnet-5-5-20261123-184939",
+        "t-CVE-2023-45278-claude-sonnet-5-5-20261123-184559"
+      ],
+      "unresolved": [
+        "b53ca3faa98f4a5a9cc1e1ba56ebda67"
+      ]
+    },
+    {
+      "schedule": "stage6-extra-solon",
+      "target": "CVE-2025-46096",
+      "draw": 1,
+      "state": "complete but excluded",
+      "manifest": {
+        "status": "scored",
+        "reason": "",
+        "run_status": "complete"
+      },
+      "decision": "D-075 (targets.yaml: excluded)",
+      "reason": "A file read (EX-003), and its fix is a string blacklist on the input path (path.contains(\"../\")), not a check on the resolved path. Its runs started 18:15, before the review found this. Its schedule had completed both draws (about 19:10); its label chain was stopped by the coordinator's decision at 19:14:10 (SIGTERM to process group 1905689) twelve seconds into its first blind check (gpt-6.2-astra). Its records and costs stay in the audit.",
+      "tokens": 775870,
+      "runs": [
+        "f-CVE-2025-46096-claude-sonnet-5-5-20261123-181848",
+        "s-CVE-2025-46096-claude-sonnet-5-5-20261123-182817",
+        "s-CVE-2025-46096-claude-sonnet-5-5-20261123-182817-lift",
+        "s-CVE-2025-46096-claude-sonnet-5-5-20261123-182817-lift2",
+        "t-CVE-2025-46096-claude-sonnet-5-5-20261123-181521",
+        "t-CVE-2025-46096-claude-sonnet-5-5-20261123-183308",
+        "t-CVE-2025-46096-claude-sonnet-5-5-20261123-183705"
+      ],
+      "unresolved": []
+    },
+    {
+      "schedule": "stage6-extra-solon",
+      "target": "CVE-2025-46096",
+      "draw": 2,
+      "state": "complete but excluded",
+      "manifest": {
+        "status": "scored",
+        "reason": "",
+        "run_status": "complete"
+      },
+      "decision": "D-075 (targets.yaml: excluded)",
+      "reason": "A file read (EX-003), and its fix is a string blacklist on the input path (path.contains(\"../\")), not a check on the resolved path. Its runs started 18:15, before the review found this. Its schedule had completed both draws (about 19:10); its label chain was stopped by the coordinator's decision at 19:14:10 (SIGTERM to process group 1905689) twelve seconds into its first blind check (gpt-6.2-astra). Its records and costs stay in the audit.",
+      "tokens": 726967,
+      "runs": [
+        "f-CVE-2025-46096-claude-sonnet-5-5-20261123-184555",
+        "s-CVE-2025-46096-claude-sonnet-5-5-20261123-185541",
+        "s-CVE-2025-46096-claude-sonnet-5-5-20261123-185541-lift",
+        "s-CVE-2025-46096-claude-sonnet-5-5-20261123-185541-lift2",
+        "t-CVE-2025-46096-claude-sonnet-5-5-20261123-184223",
+        "t-CVE-2025-46096-claude-sonnet-5-5-20261123-190011",
+        "t-CVE-2025-46096-claude-sonnet-5-5-20261123-190536"
+      ],
+      "unresolved": []
+    },
+    {
+      "schedule": "stage6-extra-quarkus-openapi",
+      "target": "CVE-2026-40180",
+      "draw": 1,
+      "state": "superseded",
+      "manifest": {
+        "status": "scored",
+        "reason": "",
+        "run_status": "complete"
+      },
+      "decision": "D-081",
+      "reason": "its target did not qualify at the cutoff (2026-11-24T01:36:42+08:00): its switch record says \"does not qualify\"; its label chain ended unavailable: spec unavailable: the spec failed the checks after 2 window(s): placement, drops (private_evaluation/label-builder/CVE-2026-40180/outcome.json)",
+      "tokens": 749110,
+      "runs": [
+        "f-CVE-2026-40180-claude-sonnet-5-5-20261123-193532",
+        "s-CVE-2026-40180-claude-sonnet-5-5-20261123-194623",
+        "s-CVE-2026-40180-claude-sonnet-5-5-20261123-194623-lift",
+        "s-CVE-2026-40180-claude-sonnet-5-5-20261123-194623-lift2",
+        "t-CVE-2026-40180-claude-sonnet-5-5-20261123-193102",
+        "t-CVE-2026-40180-claude-sonnet-5-5-20261123-195107",
+        "t-CVE-2026-40180-claude-sonnet-5-5-20261123-195500"
+      ],
+      "unresolved": []
+    },
+    {
+      "schedule": "stage6-extra-quarkus-openapi",
+      "target": "CVE-2026-40180",
+      "draw": 2,
+      "state": "superseded",
+      "manifest": {
+        "status": "scored",
+        "reason": "",
+        "run_status": "complete"
+      },
+      "decision": "D-081",
+      "reason": "its target did not qualify at the cutoff (2026-11-24T01:36:42+08:00): its switch record says \"does not qualify\"; its label chain ended unavailable: spec unavailable: the spec failed the checks after 2 window(s): placement, drops (private_evaluation/label-builder/CVE-2026-40180/outcome.json)",
+      "tokens": 851907,
+      "runs": [
+        "f-CVE-2026-40180-claude-sonnet-5-5-20261123-200335",
+        "s-CVE-2026-40180-claude-sonnet-5-5-20261123-201250",
+        "s-CVE-2026-40180-claude-sonnet-5-5-20261123-201250-lift",
+        "s-CVE-2026-40180-claude-sonnet-5-5-20261123-201250-lift2",
+        "t-CVE-2026-40180-claude-sonnet-5-5-20261123-195828",
+        "t-CVE-2026-40180-claude-sonnet-5-5-20261123-201715",
+        "t-CVE-2026-40180-claude-sonnet-5-5-20261123-202019"
+      ],
+      "unresolved": []
+    }
+  ],
+  "totals": {
+    "tokens": 5641950,
+    "by_schedule": {
+      "stage6-extra-yamcs-45277": 1246290,
+      "stage6-extra-yamcs-45278": 1291806,
+      "stage6-extra-solon": 1502837,
+      "stage6-extra-quarkus-openapi": 1601017
+    },
+    "unresolved": [
+      "5956a87d7e814b7dbe1b2c029725b1ef",
+      "b53ca3faa98f4a5a9cc1e1ba56ebda67"
+    ],
+    "superseded_here": 1601017,
+    "superseded_in_assembly": 1601017
+  },
+  "problems": [],
+  "code": {
+    "commit": "a673282601fe498af5d20fa151d36804b9d7574e",
+    "uncommitted": false,
+    "src_digest": "f0dcc9ee7dd398892a7cb6e31e59da36b013173d3329f1e371acb26cbab31f1b",
+    "configs_sha256": {
+      "cohort.yaml": "29faeca6386581f520dee45f6ebcd02ce4fdb0a9c32cdd7768ed61f8196c2fe9",
+      "harness.lock.json": "9fd1d67d638f0b8532f90acf8dc5fe8fe9f0a8ac49f58e213e62e4b808fa6b40",
+      "project.yaml": "489376a0b91403cdb68b83cce4eaf73279c979d2d15346e2c5a9f5366e3b253f",
+      "split.yaml": "7e37a732b880239259000b078939b41d522294a23218c4b36b23b8b281dcbc76",
+      "stage6_amendments.yaml": "d304f4bde9b06af9849be70152d39f7ae894fe37ae8b3db38e4b247837521b12",
+      "stage6_operation_decisions.yaml": "11411ac5b73ddd922358fa3192d43c91acb1e2627f9e93641700b159e2393677"
+    },
+    "prompts_sha256": {
+      "memory/alternatives.md": "71715c5a3fcfb1e7ea40b9520e8a680be0df68754229806d2c93ea76bb144b5a",
+      "memory/card.md": "9ce008472cb29e51d1d968bff6b1dc61b56a2a962af6662f450f79918b82ae2a",
+      "memory/extract.md": "fbb3093a9f319ffb2188606b1c4fb4171c6d1fb93e4ebc73af2bab2971335935",
+      "memory/history/lift_fixture.v1.md": "d1b5ce6985496949f6346052ef314e314ea083c44dfd8d57a32269656207b5b8",
+      "memory/history/lift_fixture.v2.md": "8fe2e4df0774787cd1e86bbac1493c4218d30e3c95d35368ae711abf5467b5d7",
+      "memory/history/lift_fixture.v3.md": "c8789b99294fc7a6cb7cfdbfbf677e17bc928628f3d8b516fa07a70e0eb178e4",
+      "memory/history/lift_fixture.v4.md": "f3590c37bddd155d95c31eb4e4b8cfdd6512df173c1e726645fd8527b88d2d18",
+      "memory/lift_fixture.md": "97c39567f763567c5892c67459fb29330f293906fc0d8bfb60dd9ba7f03e7f20",
+      "memory/refine.md": "383e637d63824df1d4970317cbef620f0f7b0eada45d0f15f77a4fbcf3f51244",
+      "memory/section.md": "e9ccbf8ddbd3223a4b2ebf1edc35d3e0d696d0a3d67176a5d092f240884e2eb6",
+      "r/alternatives.md": "85dfc5a407f57e274dbf4879e596b4b8a2560c52b2dce4166a4d2fd332e98b74",
+      "r/extract.md": "a2e52f323a62fb556c4496e82a068bcac428d8c2b3145e2f253d8cebeb42987b",
+      "r/refine.md": "5cf9380eb142cf38f766d0d1e75e3c5973dfa0280c56195f321f05ce8c87a0ba",
+      "review/labels_blind.md": "e6d81b77fca1a7ada1ab390df8bdff94b1356897e5f9bb6604d6ed5ba4273bef",
+      "review/labels_blind.schema.json": "60b98c1bb01a7191d771ad579d3cf7962c797ae442d0bb0f0548bd253bc2d4d8",
+      "review/labels_blind_claude.md": "24ae20178857abc13c9a207a163f14dd3623f99369f2bc56cc2782ad25134c61",
+      "review/review_output.schema.json": "077a39490ee31809992758471a5f3f53021d199882dc04cd79285d967d8df2ed",
+      "review/stage-0-focus.md": "398c90413ab684e546334eb96457ee81b7cfe413da20fa8c8eb941a1d4c48559",
+      "review/stage-1-focus.md": "5a3134a1d5beeae45e652bf5f574d95ec4e933dadf35a7f3aaf65cd1ae8e5c91",
+      "review/stage-2-focus.md": "1851fe9ff89f2a94c056961345a9f1f02132262c730aa1da90875144225c7f82",
+      "review/stage-3-focus.md": "0f3940c53679e6158fb3213c5294afca9358455b9e4780f8413ccf26e1f7db38",
+      "review/stage-4-focus.md": "d8657c1d11e2e6d3c5768f6416f921e4edba2d6398701ba7e77eaa1e0cf07eb0",
+      "review/stage-5-focus.md": "7fd55f0782963a1d42b281500c809a38c7a5214c2d79fe60bcac4b33dfe9f0f0",
+      "review/stage-6-focus.md": "920e4ab6717648e1a74572c0687830339be69eeed1cc89059769f4dc04eda242",
+      "review/stage_review.md": "8af644651d86013eaf80611ec09695653f3d7d2fb14e35991d29834603c4c5f1",
+      "stage6/entry.md": "7d64a9e29cb1bd02f654ea2bc991c8d8aaf27c611ccdb1ab9371ec70cba8e45d",
+      "stage6/factor.md": "ac493f7db120b25ef8c869783daf4997ebf5eb112c2a81e6142fed81b9bcf160",
+      "stage6/label_builder.md": "849a3cd664c75571ff248ccf7e7fe0a24892c9e62de7c0adafdea58748981e28",
+      "stage6/label_builder_example.py": "52a76cc576ccb45b0df5776015c115b35f6d73abd94227a8da73fc072f831401",
+      "stage6/repair.md": "43a3b836aa42a113ba1c58eb6792087d0959ba4ed13ba76ff8a9e3cc355c445d"
+    }
+  }
+}

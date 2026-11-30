@@ -1,0 +1,56 @@
+{
+  "recorded": "2026-11-11",
+  "qlcoder": {
+    "url": "https://github.com/neuralprogram/QLCoder",
+    "commit": "b879ac2c90aac7fcc0b2e73caf117c2a12bf20e9",
+    "commit_date": "2026-08-28T13:33:17-04:00",
+    "git_tree": "3dfee8be1c51311f674730d6e5883dba037bfc68",
+    "license": "MIT",
+    "vendored_path": "upstream/qlcoder",
+    "vendored_tree_digest": "8201e1209955b6caa3403ff069473bc7bdf515689c77194c6bf2b74f4caadd9b",
+    "digest_algorithm": "lwt.provenance.tree_digest",
+    "local_modifications": "none (pristine; adaptations live in src/lwt)"
+  },
+  "codeql_lsp_mcp": {
+    "url": "https://github.com/neuralprogram/codeql-lsp-mcp",
+    "commit": "a33ea82bba156dc8352a0ecd85baff34cbb950ed",
+    "commit_date": "2026-02-10T17:52:52-05:00",
+    "license": "MIT",
+    "install": "npm install --before=2026-02-11 --ignore-scripts; npm run build",
+    "package_lock_path": "upstream/codeql-lsp-mcp/package-lock.json",
+    "package_lock_sha256": "881cf5751ce0b0f213e8b2ff5ad9aa0cc10bf3d017c9b5ca3589b657c8500d75",
+    "dist_index_js_sha256": "8d78926851adadd20606e99f77e6aa003b72770ed19e178b6a3aff6968924bff",
+    "dist_tree_digest": "5cd25bcd9e2d83160b96aa7d47837de546b3f9ea8ac6c1af61c037cf1f64d7aa",
+    "node_modules_lock_sha256": "d43fcb831fe53290b7e86b15b4dfba13fe659b045bfa96b8e67649d603fdb4f5",
+    "node_modules_tree_digest": "cf7647df586e05b20802ddd328a20f52ab7340071fa2c6513f0c3ae469a38cf3",
+    "node_version": "v20.20.2",
+    "npm_version": "10.8.2",
+    "startup_check": "python -m lwt.mcp_check (Landlock-confined MCP handshake; 9 codeql_* tools; language server must report a compile error for an invalid query)",
+    "note": "Public history begins Jan 2026, after the QLCoder paper environment (Sep 2025); the paper's exact LSP-MCP version is not public.",
+    "lwt_patch": "upstream/codeql-lsp-mcp/lwt-diagnostics-race.patch",
+    "lwt_patch_sha256": "92d8cc691039ead38c622c0f55fa749d561134f8c1f5914edbe1a9015c43f1f7",
+    "lwt_dist_tree_digest": "43f458ae48c204fcf83c780d8f23f9a8b6b675da7feca98c44ebd56ccee0fa38",
+    "lwt_patch_note": "D-023: agents run dist-lwt, a copy of dist with this patch; dist itself stays pinned and unmodified."
+  },
+  "codeql": {
+    "bundle_tag": "codeql-bundle-v2.22.2",
+    "asset": "codeql-bundle-linux64.tar.gz",
+    "asset_sha256": "27168ca744654f14d32c5b6107dad2fb5a8a9cebce6a79e713e51c61181e5040",
+    "cli_version": "2.22.2",
+    "cli_sha": "38791c5942e55a7035418eef8b68c01d88078f30",
+    "java_all_pack": "7.4.0",
+    "java_queries_pack": "1.6.1",
+    "installed_tree_digest": "47a3fbf312555c337efc3cdb6ba12b634400393058cfc87e22e6fde5f5da0eba",
+    "installed_tree_note": "lwt.provenance.tree_digest(tools/codeql-2.22.2, symlinks='record'); equals the digest of the verified archive's member manifest (33,170 members), so it detects modified, missing, or extra files",
+    "license_note": "CodeQL CLI is governed by the GitHub CodeQL Terms and Conditions (not open source); do not redistribute the bundle."
+  },
+  "python": {
+    "interpreter": "cpython-3.11.18 (uv-managed)",
+    "lockfile": "uv.lock",
+    "resolution_cutoff": "2025-09-30T00:00:00Z",
+    "install": "uv sync --locked --no-build (only hash-pinned wheels; the project itself is not built)",
+    "vendored_wheels": {
+      "pypika-0.48.9-py2.py3-none-any.whl": "ba0a46dab39f1194e857964aee09b1c8cb74555a78b5ef9459356c7fdacb30b5"
+    }
+  }
+}

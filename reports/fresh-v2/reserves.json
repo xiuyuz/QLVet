@@ -1,0 +1,991 @@
+{
+ "ruling": {
+  "decision": "D-085's amendment of 24 Nov 17:53 (stage6 6e5876f)",
+  "reserves_in_order": [
+   "CVE-2025-14311",
+   "CVE-2026-23907",
+   "CVE-2026-79653"
+  ],
+  "ineligible": {
+   "CVE-2018-20227": "the write is in another method (IOUtil.writeStream), as hutool's was"
+  }
+ },
+ "what": "Reserve candidates for D-085's fresh cohort (amendment of 24 Nov 17:20, first cited here as 17:40), in CVE order, under D-075's rule. A proposal for the coordinator. A reserve is scored only if fewer than three queued CVEs end scorable for reasons that do not depend on the method, and then in order.",
+ "prepared": {
+  "at": "2026-11-24T17:50+0800",
+  "by": "agent (Claude Opus 5.5), read-only screening and web search",
+  "repo": "~/repo/lwt-stage6 (stage6, c3d4d03)"
+ },
+ "nothing_run": "No QLCoder run, label chain, CodeQL job or other model CLI was run on any CVE. No held-out label specification, label file or labelled program was opened. Web requests used a generic client name.",
+ "ordering": "CVE year, then sequence number numerically.",
+ "reserves": [
+  {
+   "position": 1,
+   "cve": "CVE-2018-20227",
+   "window": "before 2019",
+   "verdict": "eligible with caveats",
+   "confidence": "medium-low",
+   "project": "Eclipse RDF4J",
+   "repository": "eclipse-rdf4j/rdf4j (NVD links eclipse/rdf4j, which redirects)",
+   "github_url": "https://github.com/eclipse-rdf4j/rdf4j",
+   "advisories": [
+    "GHSA-x3cr-x949-h5jv"
+   ],
+   "cna": "MITRE (NVD's CWE-22)",
+   "nvd_published": "2018-12-19",
+   "fix_commits": [
+    "https://github.com/eclipse-rdf4j/rdf4j/commit/099482e52f070a3d74e5ad368cff59c91e9b4f8a (backport to 2.4.x, in 2.4.3; proposed)",
+    "https://github.com/eclipse-rdf4j/rdf4j/commit/df15a4d7a8f2789c043b27c9eafe1b30316cfa79 (the develop commit NVD links, in 2.5.0)"
+   ],
+   "buggy_commit": "fb5616eba155e00ded835bb547a13028477f7df2 (first parent of the backport)",
+   "fix_method": {
+    "file": "util/src/main/java/org/eclipse/rdf4j/common/io/ZipUtil.java",
+    "class": "ZipUtil",
+    "class_span_fixed": [
+     22,
+     117
+    ],
+    "method": "writeEntry",
+    "method_span_fixed": [
+     97,
+     116
+    ],
+    "signature": "void writeEntry(ZipFile zipFile, ZipEntry entry, File destDir)"
+   },
+   "check": "if (!outFile.getCanonicalFile().toPath().startsWith(destDir.getCanonicalFile().toPath())) throw new IOException(...) on outFile = new File(destDir, entry.getName()) (the develop commit compares with destDir.toPath(), not canonical)",
+   "protected_write": "outFile.mkdirs() for directory entries, outFile.getParentFile().mkdirs(), then IOUtil.writeStream(in, outFile), the project's helper (same module) that opens new FileOutputStream(file)",
+   "build": {
+    "system": "Maven, multi-module (1,231 Java files at 2.4.3); target module util (rdf4j-util)",
+    "dependencies": "slf4j-api (junit for tests); Maven Central",
+    "resolves_from_maven_central": true
+   },
+   "versions": {
+    "vulnerable_tag": "2.4.2 (015fa81, 2018-11-27; ZipUtil.java identical to the buggy commit's)",
+    "fixed_tag": "2.4.3 (611ea14, 2019-01-19)",
+    "note": "Release tags are not ancestors of the branch commits; the develop fix is first in 2.5.0-M1."
+   },
+   "groups": {
+    "suggested_origin_group": "rdf4j-2018 (its own: issue 1210 by an RDF4J committer; NVD cites only the issue and commit; not on Snyk's 2018 Zip Slip list)",
+    "suggested_related_group": "rdf4j",
+    "library_source_overlap": false,
+    "paper_holdout_overlap": false,
+    "in_qlcoder_dataset": false,
+    "considered_in_D075": false
+   },
+   "shared_template": "none; a canonical Path.startsWith check written by the maintainers",
+   "caveats": [
+    "The file write goes through the project's helper IOUtil.writeStream; the method's own JDK operations are the mkdirs calls. D-075 rejected Vaadin partly for a write in a project helper.",
+    "Both fix commits touch other methods: the backport rewrites extract(File, File) with try-with-resources; the develop commit reformats several method signatures.",
+    "Published in Dec 2018, six months after the Snyk disclosure, but nothing ties it to that disclosure."
+   ],
+   "draft_rows": {
+    "project_info": {
+     "project_slug": "eclipse-rdf4j__rdf4j_CVE-2018-20227_2.4.2",
+     "cve_id": "CVE-2018-20227",
+     "cwe_id": "CWE-022",
+     "cwe_name": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')",
+     "github_username": "eclipse-rdf4j",
+     "github_repository_name": "rdf4j",
+     "github_tag": "2.4.2",
+     "github_url": "https://github.com/eclipse-rdf4j/rdf4j",
+     "advisory_id": "GHSA-x3cr-x949-h5jv",
+     "buggy_commit_id": "fb5616eba155e00ded835bb547a13028477f7df2",
+     "fix_commit_ids": "099482e52f070a3d74e5ad368cff59c91e9b4f8a"
+    },
+    "fix_info": [
+     {
+      "project_slug": "eclipse-rdf4j__rdf4j_CVE-2018-20227_2.4.2",
+      "cve_id": "CVE-2018-20227",
+      "github_username": "eclipse-rdf4j",
+      "github_repository_name": "rdf4j",
+      "commit": "099482e52f070a3d74e5ad368cff59c91e9b4f8a",
+      "file": "util/src/main/java/org/eclipse/rdf4j/common/io/ZipUtil.java",
+      "class": "ZipUtil",
+      "class_start": 22,
+      "class_end": 117,
+      "method": "writeEntry",
+      "method_start": 97,
+      "method_end": 116,
+      "signature": "void writeEntry(ZipFile zipFile, ZipEntry entry, File destDir)"
+     }
+    ]
+   }
+  },
+  {
+   "position": 2,
+   "cve": "CVE-2025-14311",
+   "window": "2023-2026",
+   "verdict": "eligible with caveats",
+   "confidence": "medium (the rule fit is clean; the cost and the build are the risks)",
+   "project": "JMRI (Java Model Railroad Interface)",
+   "repository": "JMRI/JMRI",
+   "github_url": "https://github.com/JMRI/JMRI",
+   "advisories": [],
+   "cna": "GovTech CSG Singapore (cve_disclosure@tech.gov.sg); CWE-22 from the CNA only",
+   "nvd_published": "2025-12-09",
+   "fix_commits": [
+    "https://github.com/JMRI/JMRI/commit/eda873be10c3adf1c56db49cd3934d76584f5fe4 (pull request 14340, merged as e59ac15382)"
+   ],
+   "buggy_commit": "a911cacdaa7d728ffc18195580c7f143ff080fc8",
+   "fix_method": {
+    "file": "java/src/jmri/util/UnzipFileClass.java",
+    "class": "UnzipFileClass",
+    "class_span_fixed": [
+     17,
+     106
+    ],
+    "method": "unzipFunction (File, InputStream overload)",
+    "method_span_fixed": [
+     41,
+     103
+    ],
+    "signature": "void unzipFunction(File directory, InputStream input)",
+    "fix_commit_changes": "6 added lines inside this method only"
+   },
+   "check": "if (!file.toPath().normalize().startsWith(directory.toPath().normalize())) throw new IOException(\"Zip Slip vulnerability detected: ...\"); on file = new File(destinationFolder + File.separator + entryName)",
+   "protected_write": "newDir.mkdirs() for directory entries and new FileOutputStream(file) for files, in the same loop after the check",
+   "build": {
+    "system": "Ant (build.xml) and Maven (pom.xml, 110 dependencies)",
+    "java_files": {
+     "all": 11460,
+     "java_src": 6351
+    },
+    "dependencies": "mostly Maven Central; the POM also lists JitPack and JogAmp's repository, and the tree carries lib/ jars",
+    "target_file_imports": "JDK only (plus the class's logger)",
+    "resolves_from_maven_central": false
+   },
+   "versions": {
+    "vulnerable_tag": "v5.13.2 (c2ecdaf, 2025-07-12; an ancestor of the buggy commit, the target file identical)",
+    "fixed_tag": "v5.13.3 (f64a88e, 2025-08-08)"
+   },
+   "groups": {
+    "suggested_origin_group": "jmri-2025 (a GovTech-coordinated disclosure; the same batch as Robocode CVE-2025-14306, which D-075 rejected)",
+    "suggested_related_group": "jmri",
+    "library_source_overlap": false,
+    "paper_holdout_overlap": false,
+    "in_qlcoder_dataset": false,
+    "considered_in_D075": false
+   },
+   "shared_template": "the check is CodeQL's recommended Zip Slip guard (normalize, then Path.startsWith), the same form as the 2022 automated campaign's (Widoco, jLEMS, QTIWorks), written by a different author",
+   "caveats": [
+    "Very large: 6,351 files in java/src and 11,460 in the tree, so every variant database is a full rebuild, the cost the triage flagged for Flink.",
+    "The module will not compile whole from Maven Central jars alone (JitPack, JogAmp, lib/); variants rely on the inherited-error rule.",
+    "Two unzipFunction overloads; the first (String, String) is a forwarder, the Kubernetes rename issue (EX-005).",
+    "The class is adapted from a javacodegeeks unzip example."
+   ],
+   "draft_rows": {
+    "project_info": {
+     "project_slug": "JMRI__JMRI_CVE-2025-14311_v5.13.2",
+     "cve_id": "CVE-2025-14311",
+     "cwe_id": "CWE-022",
+     "cwe_name": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')",
+     "github_username": "JMRI",
+     "github_repository_name": "JMRI",
+     "github_tag": "v5.13.2",
+     "github_url": "https://github.com/JMRI/JMRI",
+     "advisory_id": "",
+     "buggy_commit_id": "a911cacdaa7d728ffc18195580c7f143ff080fc8",
+     "fix_commit_ids": "eda873be10c3adf1c56db49cd3934d76584f5fe4"
+    },
+    "fix_info": [
+     {
+      "project_slug": "JMRI__JMRI_CVE-2025-14311_v5.13.2",
+      "cve_id": "CVE-2025-14311",
+      "github_username": "JMRI",
+      "github_repository_name": "JMRI",
+      "commit": "eda873be10c3adf1c56db49cd3934d76584f5fe4",
+      "file": "java/src/jmri/util/UnzipFileClass.java",
+      "class": "UnzipFileClass",
+      "class_start": 17,
+      "class_end": 106,
+      "method": "unzipFunction",
+      "method_start": 41,
+      "method_end": 103,
+      "signature": "void unzipFunction(File directory, InputStream input)"
+     }
+    ]
+   }
+  },
+  {
+   "position": 3,
+   "cve": "CVE-2026-23907",
+   "window": "2023-2026",
+   "verdict": "eligible with caveats",
+   "confidence": "medium",
+   "project": "Apache PDFBox (examples module, ExtractEmbeddedFiles)",
+   "repository": "apache/pdfbox",
+   "github_url": "https://github.com/apache/pdfbox",
+   "advisories": [
+    "GHSA-jjwr-xmw6-gf78"
+   ],
+   "cna": "Apache",
+   "nvd_published": "2026-03-10",
+   "fix_commits": [
+    "https://github.com/apache/pdfbox/commit/2ea9b30836133103de49b40d9850fe8e95357dd3 (3.0 branch, PDFBOX-5660 'skip different directory'; 2.0 branch cc70a5ced3028cb291dad63e200f7d47bbf26e0c; trunk 1033d94a58)"
+   ],
+   "buggy_commit": "cc9146b2692e8138247ac664b10fa7712e6da62d",
+   "fix_method": {
+    "file": "examples/src/main/java/org/apache/pdfbox/examples/pdmodel/ExtractEmbeddedFiles.java",
+    "class": "ExtractEmbeddedFiles",
+    "class_span_fixed": [
+     42,
+     196
+    ],
+    "method": "extractFile",
+    "method_span_fixed": [
+     139,
+     160
+    ],
+    "signature": "void extractFile(String filename, PDEmbeddedFile embeddedFile, String directoryPath)",
+    "fix_commit_changes": "5 lines added in extractFile; one line in main canonicalizes the directory passed down"
+   },
+   "check": "if (!parentDir.getCanonicalPath().startsWith(directoryPath)) { println; return; } where file = new File(directoryPath, filename), parentDir = file.getParentFile(), and directoryPath is now the canonical PDF folder (set in main)",
+   "protected_write": "parentDir.mkdirs() and new FileOutputStream(file), after the check in the same method",
+   "build": {
+    "system": "Maven, multi-module; examples module 93 main files",
+    "dependencies": "pdfbox, pdfbox-tools, xmpbox, preflight, BouncyCastle, Lucene, Ant, log4j and others, all on Maven Central at release versions (the buggy commit itself is 3.0.7-SNAPSHOT)",
+    "resolves_from_maven_central": true
+   },
+   "versions": {
+    "vulnerable_tag": "3.0.6 (f7a84ec, 2025-10-13)",
+    "fixed_tag": "3.0.7 (928581d, 2026-03-06)",
+    "alternative": "2.0.35 -> 2.0.36 on the 2.0 branch",
+    "note": "PDFBox tags are maven-release 'copy for tag' commits, not ancestors of the branch; between 3.0.6 and the buggy commit the file was refactored (PDFBOX-5660). 3.0.7 does not yet carry the later CVE-2026-33929 change (3.0.8)."
+   },
+   "groups": {
+    "suggested_origin_group": "pdfbox-2026",
+    "suggested_related_group": "pdfbox",
+    "library_source_overlap": false,
+    "paper_holdout_overlap": false,
+    "in_qlcoder_dataset": false,
+    "considered_in_D075": "not this CVE; D-075 rejected CVE-2026-33929, the later fix that changes this check"
+   },
+   "shared_template": "a canonical String startsWith without a separator: the same partial-path form as hutool's and zt-zip's fixed checks (zt-zip is a library source)",
+   "caveats": [
+    "D-075 read the diff of CVE-2026-33929, the follow-up fix of this same method, so this method's code is not wholly new to the project.",
+    "The fix also changes main (the directory is canonicalized there), so two methods change.",
+    "No separator: the sibling witness gets through the fixed check (reference escapes = sibling), as in plexus-archiver.",
+    "The commit the advisory links (b028eafd, 'use more accurate names') is a refactor; the check is 2ea9b308, four days later.",
+    "Example code in the examples module, not the library."
+   ],
+   "draft_rows": {
+    "project_info": {
+     "project_slug": "apache__pdfbox_CVE-2026-23907_3.0.6",
+     "cve_id": "CVE-2026-23907",
+     "cwe_id": "CWE-022",
+     "cwe_name": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')",
+     "github_username": "apache",
+     "github_repository_name": "pdfbox",
+     "github_tag": "3.0.6",
+     "github_url": "https://github.com/apache/pdfbox",
+     "advisory_id": "GHSA-jjwr-xmw6-gf78",
+     "buggy_commit_id": "cc9146b2692e8138247ac664b10fa7712e6da62d",
+     "fix_commit_ids": "2ea9b30836133103de49b40d9850fe8e95357dd3"
+    },
+    "fix_info": [
+     {
+      "project_slug": "apache__pdfbox_CVE-2026-23907_3.0.6",
+      "cve_id": "CVE-2026-23907",
+      "github_username": "apache",
+      "github_repository_name": "pdfbox",
+      "commit": "2ea9b30836133103de49b40d9850fe8e95357dd3",
+      "file": "examples/src/main/java/org/apache/pdfbox/examples/pdmodel/ExtractEmbeddedFiles.java",
+      "class": "ExtractEmbeddedFiles",
+      "class_start": 42,
+      "class_end": 196,
+      "method": "extractFile",
+      "method_start": 139,
+      "method_end": 160,
+      "signature": "void extractFile(String filename, PDEmbeddedFile embeddedFile, String directoryPath)"
+     }
+    ]
+   }
+  },
+  {
+   "position": 4,
+   "cve": "CVE-2026-79653",
+   "window": "2023-2026",
+   "verdict": "eligible with caveats",
+   "confidence": "medium-low",
+   "project": "Eclipse SW360",
+   "repository": "eclipse-sw360/sw360",
+   "github_url": "https://github.com/eclipse-sw360/sw360",
+   "advisories": [
+    "Eclipse vulnerability report 765 (gitlab.eclipse.org)"
+   ],
+   "cna": "Eclipse Foundation (emo@eclipse.org)",
+   "nvd_published": "2026-08-27",
+   "fix_commits": [
+    "https://github.com/eclipse-sw360/sw360/commit/166169c7a2bb7810a55dc982fc078a514abe16d4 (releases/20; pull request 4517; the same fix is 77c88eff on releases/20.1 and 80c7d8ee on main)"
+   ],
+   "buggy_commit": "98e39a3a35c9d58d0102e35a870ee12c5438cdfc (the sw360-20.0.0 release commit itself)",
+   "fix_method": {
+    "file": "backend/common/src/main/java/org/eclipse/sw360/datahandler/db/DatabaseHandlerUtil.java",
+    "class": "DatabaseHandlerUtil",
+    "class_span_fixed": [
+     139,
+     1127
+    ],
+    "method": "prepareFileHandlerRunnable (InputStream overload)",
+    "method_span_fixed": [
+     979,
+     1010
+    ],
+    "signature": "Runnable prepareFileHandlerRunnable(InputStream content, String userEmail, String documentId, String attachmentId, String fileName)",
+    "fix_commit_changes": "adds the check and corrects Files.exists(outputFile) to Files.exists(outputFilePath), both in this method"
+   },
+   "check": "if (!outputFilePath.normalize().startsWith(outputDir.normalize())) { log; throw new IllegalArgumentException(...); } on outputFilePath = outputDir.resolve(Paths.get(fileName))",
+   "protected_write": "Files.createDirectories(outputDir), Files.createFile(outputFilePath) and Files.newOutputStream(outputFilePath, WRITE), all after the check, inside the Runnable lambda the method returns",
+   "build": {
+    "system": "Maven, multi-module; 834 hand-written Java files plus classes generated from 30 Thrift files (the Thrift 0.20 compiler is needed to build)",
+    "dependencies": "Maven Central (libthrift and the rest)",
+    "resolves_from_maven_central": "partly: the generated Thrift sources are not in the tree"
+   },
+   "versions": {
+    "vulnerable_tag": "sw360-20.0.0 (98e39a3, 2026-03-25)",
+    "fixed_tag": "sw360-20.0.1 (484bf35, 2026-08-21)",
+    "alternative": "sw360-20.1.0 -> sw360-20.1.1 on releases/20.1"
+   },
+   "groups": {
+    "suggested_origin_group": "sw360-2026",
+    "suggested_related_group": "sw360",
+    "library_source_overlap": false,
+    "paper_holdout_overlap": false,
+    "in_qlcoder_dataset": false,
+    "considered_in_D075": false
+   },
+   "shared_template": "normalize, then Path.startsWith (the common form)",
+   "caveats": [
+    "The Thrift-generated classes are missing from the source tree, so neither the module nor its variants compile whole; labels would rely on the inherited-error rule, and buildless databases lack those types.",
+    "The check and the write sit in a lambda (the Runnable) inside the fix method; CodeQL models a lambda as its own callable, while the fix method's line span still covers it.",
+    "The attachment-store feature is off by default (enable.attachment.store.to.file.system)."
+   ],
+   "draft_rows": {
+    "project_info": {
+     "project_slug": "eclipse-sw360__sw360_CVE-2026-79653_sw360-20.0.0",
+     "cve_id": "CVE-2026-79653",
+     "cwe_id": "CWE-022",
+     "cwe_name": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')",
+     "github_username": "eclipse-sw360",
+     "github_repository_name": "sw360",
+     "github_tag": "sw360-20.0.0",
+     "github_url": "https://github.com/eclipse-sw360/sw360",
+     "advisory_id": "",
+     "buggy_commit_id": "98e39a3a35c9d58d0102e35a870ee12c5438cdfc",
+     "fix_commit_ids": "166169c7a2bb7810a55dc982fc078a514abe16d4"
+    },
+    "fix_info": [
+     {
+      "project_slug": "eclipse-sw360__sw360_CVE-2026-79653_sw360-20.0.0",
+      "cve_id": "CVE-2026-79653",
+      "github_username": "eclipse-sw360",
+      "github_repository_name": "sw360",
+      "commit": "166169c7a2bb7810a55dc982fc078a514abe16d4",
+      "file": "backend/common/src/main/java/org/eclipse/sw360/datahandler/db/DatabaseHandlerUtil.java",
+      "class": "DatabaseHandlerUtil",
+      "class_start": 139,
+      "class_end": 1127,
+      "method": "prepareFileHandlerRunnable",
+      "method_start": 979,
+      "method_end": 1010,
+      "signature": "Runnable prepareFileHandlerRunnable(InputStream content, String userEmail, String documentId, String attachmentId, String fileName)"
+     }
+    ]
+   }
+  }
+ ],
+ "search_record": "reserves.md, section 3; inputs and scripts in search-reserves/",
+ "search_dropped": [
+  {
+   "cve": "CVE-2023-24057",
+   "project": "HL7 FHIR core",
+   "seen_in": "GHSA (QLCoder dataset)",
+   "why_dropped": "fix spread over 26 files"
+  },
+  {
+   "cve": "CVE-2023-28465",
+   "project": "HL7 FHIR core",
+   "seen_in": "GHSA (QLCoder dataset)",
+   "why_dropped": "a bypass of CVE-2023-24057's checks; changes existing checks"
+  },
+  {
+   "cve": "CVE-2023-35946",
+   "project": "Gradle",
+   "seen_in": "NVD",
+   "why_dropped": "Gradle's own build"
+  },
+  {
+   "cve": "CVE-2023-38702",
+   "project": "Knowage",
+   "seen_in": "NVD, GHSA advisory",
+   "why_dropped": "no fix commit linked; very large"
+  },
+  {
+   "cve": "CVE-2023-4759",
+   "project": "Eclipse JGit",
+   "seen_in": "GHSA",
+   "why_dropped": "symlink and case-insensitive overwrite, not containment"
+  },
+  {
+   "cve": "CVE-2023-48299",
+   "project": "TorchServe",
+   "seen_in": "NVD",
+   "why_dropped": "the Java frontend builds with Gradle"
+  },
+  {
+   "cve": "CVE-2023-50164",
+   "project": "Apache Struts",
+   "seen_in": "GHSA, NVD",
+   "why_dropped": "upload parameter handling, not a resolved-path check"
+  },
+  {
+   "cve": "CVE-2023-51444",
+   "project": "GeoServer",
+   "seen_in": "GHSA",
+   "why_dropped": "validation added to the Files and URIs helpers"
+  },
+  {
+   "cve": "CVE-2024-1961",
+   "project": "ModelDB",
+   "seen_in": "NVD (huntr)",
+   "why_dropped": "no fix commit linked"
+  },
+  {
+   "cve": "CVE-2024-24809",
+   "project": "Traccar",
+   "seen_in": "NVD",
+   "why_dropped": "Gradle"
+  },
+  {
+   "cve": "CVE-2024-39118",
+   "project": "AdvancedBackups",
+   "seen_in": "NVD",
+   "why_dropped": "Minecraft mod, Gradle; the fix rewrites the whole file"
+  },
+  {
+   "cve": "CVE-2024-45309",
+   "project": "OneDev",
+   "seen_in": "NVD",
+   "why_dropped": "10 files"
+  },
+  {
+   "cve": "CVE-2024-56321, CVE-2024-56324",
+   "project": "GoCD",
+   "seen_in": "NVD",
+   "why_dropped": "Gradle"
+  },
+  {
+   "cve": "CVE-2024-6854, CVE-2024-8616",
+   "project": "H2O",
+   "seen_in": "GHSA",
+   "why_dropped": "Gradle"
+  },
+  {
+   "cve": "CVE-2025-13791",
+   "project": "Scada-LTS",
+   "seen_in": "NVD (VulDB)",
+   "why_dropped": "no fix in the repository's history"
+  },
+  {
+   "cve": "CVE-2025-23011",
+   "project": "Fedora Repository 3.8.1",
+   "seen_in": "NVD",
+   "why_dropped": "no fix (end of life)"
+  },
+  {
+   "cve": "CVE-2025-24961",
+   "project": "S3Proxy",
+   "seen_in": "GHSA, NVD (QLCoder dataset)",
+   "why_dropped": "the check is a new helper (checkValidPath) used by many methods"
+  },
+  {
+   "cve": "CVE-2025-27101",
+   "project": "OBiBa Opal",
+   "seen_in": "NVD",
+   "why_dropped": "a parent/child folder check, not containment"
+  },
+  {
+   "cve": "CVE-2025-29213",
+   "project": "JeeWMS",
+   "seen_in": "NVD",
+   "why_dropped": "no fix commit"
+  },
+  {
+   "cve": "CVE-2025-32779",
+   "project": "E.D.D.I",
+   "seen_in": "NVD",
+   "why_dropped": "the fix rewrites RestImportService and ZipArchive"
+  },
+  {
+   "cve": "CVE-2025-48977",
+   "project": "Apache Ignite",
+   "seen_in": "GHSA",
+   "why_dropped": "read (log files)"
+  },
+  {
+   "cve": "CVE-2025-52465",
+   "project": "GeoServer",
+   "seen_in": "GHSA",
+   "why_dropped": "not inspected further: very large, and GeoTools comes from OSGeo's repository"
+  },
+  {
+   "cve": "CVE-2025-55017",
+   "project": "Apache IoTDB",
+   "seen_in": "GHSA",
+   "why_dropped": "the check is a new helper (getSnapshotPath) used by three methods"
+  },
+  {
+   "cve": "CVE-2025-64152",
+   "project": "Apache IoTDB",
+   "seen_in": "GHSA",
+   "why_dropped": "a parameter validator"
+  },
+  {
+   "cve": "CVE-2025-65897",
+   "project": "zdh_web",
+   "seen_in": "NVD",
+   "why_dropped": "13 files"
+  },
+  {
+   "cve": "CVE-2025-66480",
+   "project": "Wildfire IM",
+   "seen_in": "NVD",
+   "why_dropped": "basename sanitizer"
+  },
+  {
+   "cve": "CVE-2025-8343",
+   "project": "shio",
+   "seen_in": "NVD (VulDB)",
+   "why_dropped": "no identifiable fix commit"
+  },
+  {
+   "cve": "CVE-2026-101862",
+   "project": "EUSurvey",
+   "seen_in": "NVD",
+   "why_dropped": "UUID validator"
+  },
+  {
+   "cve": "CVE-2026-103412",
+   "project": "Apache Camel Karavan",
+   "seen_in": "NVD",
+   "why_dropped": "a PathUtils helper used across several files"
+  },
+  {
+   "cve": "CVE-2026-105834",
+   "project": "Rundeck",
+   "seen_in": "NVD",
+   "why_dropped": "Gradle"
+  },
+  {
+   "cve": "CVE-2026-119342",
+   "project": "Stirling-PDF",
+   "seen_in": "NVD",
+   "why_dropped": "Gradle"
+  },
+  {
+   "cve": "CVE-2026-120324",
+   "project": "Aklivity Zilla",
+   "seen_in": "NVD (VulDB)",
+   "why_dropped": "13 files"
+  },
+  {
+   "cve": "CVE-2026-124326, CVE-2026-124572",
+   "project": "Dinky",
+   "seen_in": "NVD (VulDB)",
+   "why_dropped": "the upload moved into a new helper class; the write goes through Hutool"
+  },
+  {
+   "cve": "CVE-2026-124329",
+   "project": "FlowCI",
+   "seen_in": "NVD (VulDB)",
+   "why_dropped": "no fix commit"
+  },
+  {
+   "cve": "CVE-2026-124509",
+   "project": "Floci",
+   "seen_in": "NVD (VulDB)",
+   "why_dropped": "bucket-name validator"
+  },
+  {
+   "cve": "CVE-2026-134806",
+   "project": "Opencast",
+   "seen_in": "NVD",
+   "why_dropped": "20 files"
+  },
+  {
+   "cve": "CVE-2026-15326",
+   "project": "Halo",
+   "seen_in": "NVD (VulDB)",
+   "why_dropped": "Gradle"
+  },
+  {
+   "cve": "CVE-2026-15687",
+   "project": "Kubernetes Java client",
+   "seen_in": "NVD",
+   "why_dropped": "the project of a course holdout (CVE-2020-8570)"
+  },
+  {
+   "cve": "CVE-2026-1810",
+   "project": "bolo-solo",
+   "seen_in": "NVD (VulDB)",
+   "why_dropped": "no fix in the repository's history"
+  },
+  {
+   "cve": "CVE-2026-19761",
+   "project": "DTStack Taier",
+   "seen_in": "NVD (VulDB)",
+   "why_dropped": "file-name blacklist and a helper"
+  },
+  {
+   "cve": "CVE-2026-19763",
+   "project": "DTStack Taier",
+   "seen_in": "NVD (VulDB)",
+   "why_dropped": "delete"
+  },
+  {
+   "cve": "CVE-2026-2818",
+   "project": "Spring Data Geode",
+   "seen_in": "NVD",
+   "why_dropped": "Windows only; a commercial fix"
+  },
+  {
+   "cve": "CVE-2026-3067",
+   "project": "HummerRisk",
+   "seen_in": "NVD (VulDB)",
+   "why_dropped": "no fix in the repository's history"
+  },
+  {
+   "cve": "CVE-2026-3188",
+   "project": "sz-boot-parent",
+   "seen_in": "NVD (VulDB)",
+   "why_dropped": "6 files"
+  },
+  {
+   "cve": "CVE-2026-32310",
+   "project": "Cryptomator",
+   "seen_in": "NVD",
+   "why_dropped": "the path input is replaced by a constant"
+  },
+  {
+   "cve": "CVE-2026-36767",
+   "project": "Shopizer",
+   "seen_in": "GHSA",
+   "why_dropped": "issue only"
+  },
+  {
+   "cve": "CVE-2026-40075",
+   "project": "OpenMRS",
+   "seen_in": "GHSA",
+   "why_dropped": "read (ModuleResourcesServlet)"
+  },
+  {
+   "cve": "CVE-2026-40076",
+   "project": "OpenMRS",
+   "seen_in": "GHSA",
+   "why_dropped": "the check in startModule tests WEB-INF, three levels above the write's folder, so the frozen witnesses stay inside the checked base in both versions (no contrast; the EX-010 risk); it also replaces an earlier name check"
+  },
+  {
+   "cve": "CVE-2026-40987",
+   "project": "Spring Integration",
+   "seen_in": "GHSA",
+   "why_dropped": "Gradle; no fix commit linked"
+  },
+  {
+   "cve": "CVE-2026-41863",
+   "project": "Spring AI",
+   "seen_in": "GHSA",
+   "why_dropped": "the check is a new helper (resolveSafeChildPath) with validators"
+  },
+  {
+   "cve": "CVE-2026-43975",
+   "project": "Apache Wicket",
+   "seen_in": "GHSA, NVD",
+   "why_dropped": "checks added to two methods (save and getFile) plus a new helper"
+  },
+  {
+   "cve": "CVE-2026-44257",
+   "project": "efw4.X",
+   "seen_in": "NVD, GHSA advisory",
+   "why_dropped": "`indexOf(\"..\")` blacklist"
+  },
+  {
+   "cve": "CVE-2026-45419, CVE-2026-45533",
+   "project": "DataEase",
+   "seen_in": "NVD",
+   "why_dropped": "no resolved-path check in the fix (screen)"
+  },
+  {
+   "cve": "CVE-2026-47754",
+   "project": "Metacat",
+   "seen_in": "NVD",
+   "why_dropped": "164 files"
+  },
+  {
+   "cve": "CVE-2026-47862",
+   "project": "Spring Integration ZipTransformer",
+   "seen_in": "NVD",
+   "why_dropped": "Gradle; no fix commit linked"
+  },
+  {
+   "cve": "CVE-2026-48047",
+   "project": "XWiki webjars",
+   "seen_in": "GHSA, NVD",
+   "why_dropped": "checks in two methods (copyResourceFromJAR and processCSSfile); XWiki's artifacts come from its own repository"
+  },
+  {
+   "cve": "CVE-2026-54077",
+   "project": "ArcadeDB",
+   "seen_in": "NVD",
+   "why_dropped": "read and SSRF"
+  },
+  {
+   "cve": "CVE-2026-54617",
+   "project": "GravitLauncher",
+   "seen_in": "NVD",
+   "why_dropped": "read"
+  },
+  {
+   "cve": "CVE-2026-54684",
+   "project": "jadx",
+   "seen_in": "NVD",
+   "why_dropped": "Gradle"
+  },
+  {
+   "cve": "CVE-2026-55449, CVE-2026-63663",
+   "project": "CloudBeaver",
+   "seen_in": "NVD",
+   "why_dropped": "a read (file stream into a cell) with a UUID validator; OSGi/Tycho build"
+  },
+  {
+   "cve": "CVE-2026-55631",
+   "project": "DataEase",
+   "seen_in": "NVD",
+   "why_dropped": "validators and helpers across several methods"
+  },
+  {
+   "cve": "CVE-2026-55760, CVE-2026-63490",
+   "project": "Handlebars.java",
+   "seen_in": "GHSA, NVD",
+   "why_dropped": "reads"
+  },
+  {
+   "cve": "CVE-2026-55846, CVE-2026-33166",
+   "project": "Allure 2",
+   "seen_in": "GHSA, NVD",
+   "why_dropped": "reads; Gradle"
+  },
+  {
+   "cve": "CVE-2026-60093, CVE-2026-66906",
+   "project": "Apache Camel Azure storage",
+   "seen_in": "GHSA",
+   "why_dropped": "the check is a new helper (resolveWithinDirectory), in two components"
+  },
+  {
+   "cve": "CVE-2026-66907",
+   "project": "Apache Camel Google Storage",
+   "seen_in": "GHSA",
+   "why_dropped": "the check is a helper in a new class"
+  },
+  {
+   "cve": "CVE-2026-6620",
+   "project": "sonic-server",
+   "seen_in": "NVD (VulDB)",
+   "why_dropped": "no fix commit"
+  },
+  {
+   "cve": "CVE-2026-63483",
+   "project": "X-Road",
+   "seen_in": "NVD",
+   "why_dropped": "Gradle"
+  },
+  {
+   "cve": "CVE-2026-63499",
+   "project": "zt-zip",
+   "seen_in": "GHSA, NVD",
+   "why_dropped": "a library source's repository"
+  },
+  {
+   "cve": "CVE-2026-68509",
+   "project": "FairEmail",
+   "seen_in": "NVD",
+   "why_dropped": "Android"
+  },
+  {
+   "cve": "CVE-2026-73244, CVE-2026-95140",
+   "project": "kkFileView",
+   "seen_in": "NVD",
+   "why_dropped": "a read (directory listing); helpers and validators across methods"
+  },
+  {
+   "cve": "CVE-2026-7411, CVE-2026-57898",
+   "project": "Eclipse BaSyx",
+   "seen_in": "GHSA, NVD",
+   "why_dropped": "no fix commit linked"
+  },
+  {
+   "cve": "CVE-2026-79983, -79984, -79985, -79986",
+   "project": "Apache Camel FTP, SFTP, SMB, Azure Files",
+   "seen_in": "NVD",
+   "why_dropped": "one pull request across four components"
+  },
+  {
+   "cve": "CVE-2026-82428",
+   "project": "Apache Storm",
+   "seen_in": "NVD",
+   "why_dropped": "blob-key derivation, not a check"
+  },
+  {
+   "cve": "CVE-2026-95628, CVE-2026-95629",
+   "project": "Apache Camel Docling",
+   "seen_in": "NVD",
+   "why_dropped": "argument validator"
+  },
+  {
+   "cve": "CVE-2024-37902, CVE-2026-129266",
+   "project": "Deep Java Library",
+   "seen_in": "GHSA, NVD",
+   "why_dropped": "the project of a course holdout (CVE-2025-0851)"
+  },
+  {
+   "cve": "CVE-2024-23833",
+   "project": "OpenRefine",
+   "seen_in": "GHSA, NVD",
+   "why_dropped": "a D-075 extra-target project"
+  },
+  {
+   "cve": "CVE-2025-1584",
+   "project": "Solon",
+   "seen_in": "GHSA (QLCoder dataset)",
+   "why_dropped": "a D-075 extra-target project"
+  },
+  {
+   "cve": "CVE-2025-53622, CVE-2026-49831, -49832, -49833",
+   "project": "DSpace",
+   "seen_in": "GHSA, NVD",
+   "why_dropped": "the paper holdout's repository"
+  },
+  {
+   "cve": "CVE-2019-10182",
+   "project": "IcedTea-Web",
+   "seen_in": "NVD feed (CNA-only CWE-22)",
+   "why_dropped": "cache paths containing `..` are hashed (blacklist)"
+  },
+  {
+   "cve": "CVE-2022-23612",
+   "project": "OpenMRS",
+   "seen_in": "NVD feed (CNA-only CWE-22)",
+   "why_dropped": "read (static files in StartupFilter)"
+  },
+  {
+   "cve": "CVE-2009-2693",
+   "project": "Apache Tomcat",
+   "seen_in": "GHSA",
+   "why_dropped": "fix spread over WebappClassLoader, ContextConfig and ExpandWar"
+  },
+  {
+   "cve": "CVE-2013-2186",
+   "project": "Commons FileUpload",
+   "seen_in": "GHSA",
+   "why_dropped": "null-byte validation"
+  },
+  {
+   "cve": "CVE-2014-8114",
+   "project": "UberFire",
+   "seen_in": "GHSA",
+   "why_dropped": "a 7-file refactor"
+  },
+  {
+   "cve": "CVE-2015-1830",
+   "project": "Apache ActiveMQ",
+   "seen_in": "GHSA, NVD",
+   "why_dropped": "Windows only"
+  },
+  {
+   "cve": "CVE-2016-0709",
+   "project": "Apache Jetspeed",
+   "seen_in": "NVD",
+   "why_dropped": "no public git history found (no GitHub mirror)"
+  },
+  {
+   "cve": "CVE-2016-0784",
+   "project": "Apache OpenMeetings",
+   "seen_in": "GHSA, NVD",
+   "why_dropped": "the check is a new helper (validate) within a large refactor"
+  },
+  {
+   "cve": "CVE-2016-5725",
+   "project": "JSch",
+   "seen_in": "GHSA, NVD",
+   "why_dropped": "Windows only"
+  },
+  {
+   "cve": "CVE-2017-15681",
+   "project": "Crafter Studio",
+   "seen_in": "GHSA (NVD-published 2020)",
+   "why_dropped": "no fix commit linked; it falls in the first search's window but was filtered out there by its CVE year"
+  },
+  {
+   "cve": "CVE-2018-10862",
+   "project": "WildFly Core",
+   "seen_in": "GHSA, NVD",
+   "why_dropped": "NVD cites Snyk's Zip Slip disclosure (zip-slip-2018)"
+  },
+  {
+   "cve": "CVE-2018-1261, CVE-2018-1263, CVE-2018-8008, CVE-2018-8009, CVE-2018-11762, CVE-2018-12036",
+   "project": "spring-integration-zip, Storm, Hadoop, Tika, Dependency-Check",
+   "seen_in": "GHSA, NVD",
+   "why_dropped": "Snyk's 2018 Zip Slip list (zip-slip-2018)"
+  },
+  {
+   "cve": "CVE-2018-1316",
+   "project": "Apache ODE",
+   "seen_in": "GHSA, NVD",
+   "why_dropped": "a 2009 fix (ODE 1.3.3) with no linked commit; Buildr build"
+  },
+  {
+   "cve": "CVE-2018-12914",
+   "project": "PublicCMS",
+   "seen_in": "NVD",
+   "why_dropped": "removes `..` from entry names (sanitizer)"
+  },
+  {
+   "cve": "CVE-2018-18315",
+   "project": "lemon",
+   "seen_in": "NVD",
+   "why_dropped": "suffix validator"
+  },
+  {
+   "cve": "CVE-2018-18831",
+   "project": "MCMS",
+   "seen_in": "GHSA, NVD",
+   "why_dropped": "no fix commit"
+  },
+  {
+   "cve": "CVE-2018-1999020",
+   "project": "ONOS",
+   "seen_in": "NVD",
+   "why_dropped": "Buck/Bazel build; fix on Gerrit"
+  },
+  {
+   "cve": "CVE-2018-8041",
+   "project": "Apache Camel mail",
+   "seen_in": "GHSA (QLCoder dataset)",
+   "why_dropped": "FileUtil.stripPath on attachment names; no file write"
+  }
+ ],
+ "search_summary": {
+  "windows": "NVD publication from 2023-01-01 to 2026-11-24, not named in D-075 (91 CVE ids); and before 2019, outside the 2018 Zip Slip group",
+  "ran": "2026-11-24 17:21 to 17:52 SGT (about 30 of the 120 minutes allowed)",
+  "sources": {
+   "nvd_yearly_feeds": "JSON 2.0, CVE years 2002-2026 (251 MB); 22,182 records kept by path-traversal CWE (any source) or wording",
+   "window_2023_2026": "8,512 records not named by D-075; 1,857 link a GitHub fix; 1,333 after removing other ecosystems",
+   "window_before_2019": "4,843 records; 134 link a GitHub fix",
+   "patches": "2,124 requested, 1,875 retrieved, 108 touch Java (67 repositories); 16 more fetched from advisory references",
+   "github_reviewed_maven_advisories": "2023+: 89 others (plus 53 D-075-named, 26 Jenkins, 13 in QLCoder's dataset); before 2019: 64 others (plus 10 Jenkins, 12 in QLCoder's dataset, 3 D-075-named)",
+   "records_without_fix_links": "78 (2023+) and 84 (before 2019) Java write-type records read by description",
+   "first_search_check": "123 records of 2019-2022 missed by the first search's NVD queries; 25 link a GitHub fix; none eligible"
+  },
+  "read_individually": 123,
+  "fit_the_rule": 4
+ }
+}

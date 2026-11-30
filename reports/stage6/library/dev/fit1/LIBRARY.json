@@ -1,0 +1,180 @@
+{
+  "name": "dev-fit1",
+  "batch": "dev",
+  "fit": 1,
+  "frozen_at": "20261122-194430",
+  "model": "claude-sonnet-5-5",
+  "code": {
+    "commit": "f2e4d21e364fde6bdbdbbd6d3fd69d797e7cc9f0",
+    "uncommitted": false,
+    "src_digest": "ab9abde1a05f2cfdc90bcb0c212429e90ed17e2e973388edcc0a5e153f4ded83",
+    "configs_sha256": {
+      "harness.lock.json": "9fd1d67d638f0b8532f90acf8dc5fe8fe9f0a8ac49f58e213e62e4b808fa6b40",
+      "project.yaml": "489376a0b91403cdb68b83cce4eaf73279c979d2d15346e2c5a9f5366e3b253f",
+      "split.yaml": "f4ed2ae79fed224a47b6ef18c9e6ed075441aa411e6c86100de42ec471f8bfb5"
+    },
+    "prompts_sha256": {
+      "memory/alternatives.md": "71715c5a3fcfb1e7ea40b9520e8a680be0df68754229806d2c93ea76bb144b5a",
+      "memory/card.md": "9ce008472cb29e51d1d968bff6b1dc61b56a2a962af6662f450f79918b82ae2a",
+      "memory/extract.md": "fbb3093a9f319ffb2188606b1c4fb4171c6d1fb93e4ebc73af2bab2971335935",
+      "memory/lift_fixture.md": "8fe2e4df0774787cd1e86bbac1493c4218d30e3c95d35368ae711abf5467b5d7",
+      "memory/refine.md": "383e637d63824df1d4970317cbef620f0f7b0eada45d0f15f77a4fbcf3f51244",
+      "memory/section.md": "e9ccbf8ddbd3223a4b2ebf1edc35d3e0d696d0a3d67176a5d092f240884e2eb6",
+      "r/alternatives.md": "85dfc5a407f57e274dbf4879e596b4b8a2560c52b2dce4166a4d2fd332e98b74",
+      "r/extract.md": "a2e52f323a62fb556c4496e82a068bcac428d8c2b3145e2f253d8cebeb42987b",
+      "r/refine.md": "5cf9380eb142cf38f766d0d1e75e3c5973dfa0280c56195f321f05ce8c87a0ba",
+      "review/labels_blind.md": "11d76cd7cfe2f95ac68c77572e835b9f8d2c0ac24212c58b7ae73ff5129f989c",
+      "review/labels_blind.schema.json": "e5ff9bc36023cd7c86845db12b818e13889437b60ceee59668fa8ae7d9c21538",
+      "review/review_output.schema.json": "077a39490ee31809992758471a5f3f53021d199882dc04cd79285d967d8df2ed",
+      "review/stage-0-focus.md": "398c90413ab684e546334eb96457ee81b7cfe413da20fa8c8eb941a1d4c48559",
+      "review/stage-1-focus.md": "5a3134a1d5beeae45e652bf5f574d95ec4e933dadf35a7f3aaf65cd1ae8e5c91",
+      "review/stage-2-focus.md": "1851fe9ff89f2a94c056961345a9f1f02132262c730aa1da90875144225c7f82",
+      "review/stage-3-focus.md": "0f3940c53679e6158fb3213c5294afca9358455b9e4780f8413ccf26e1f7db38",
+      "review/stage-4-focus.md": "d8657c1d11e2e6d3c5768f6416f921e4edba2d6398701ba7e77eaa1e0cf07eb0",
+      "review/stage-5-focus.md": "7fd55f0782963a1d42b281500c809a38c7a5214c2d79fe60bcac4b33dfe9f0f0",
+      "review/stage_review.md": "8af644651d86013eaf80611ec09695653f3d7d2fb14e35991d29834603c4c5f1",
+      "stage6/entry.md": "92298b3ff9b013b638e203400656f43df1dd5aff49dd5e2504cdfc973dea0d64",
+      "stage6/factor.md": "ac493f7db120b25ef8c869783daf4997ebf5eb112c2a81e6142fed81b9bcf160",
+      "stage6/repair.md": "2e673e166210e3622b7f99ca5a5ffb6d0c345e5675a5c7fcae6f7ef8b1be9777"
+    }
+  },
+  "entries": [
+    {
+      "source_cve": "CVE-2018-1002200",
+      "attempt": "CVE-2018-1002200-fit1-1",
+      "dir": "entries/CVE-2018-1002200",
+      "entry_sha256": "3680642d3b29a1061cb530cd14b3450af07bc88fa135d371f2a31f42f92c3b4b",
+      "slot_sha256": "cc7cab832c1bc7715b63907550eaba5fb13ea84c826dd0a1e39493e95b4c8753",
+      "summary_sha256": "eaf6ecf33e53ed731fa28d02e17e8c4cca9ce9e46a5244b49da8417a087b9dd0",
+      "pairs_completed": 6,
+      "operation": {
+        "type": "Files",
+        "member": "copy",
+        "operand": "Path"
+      },
+      "check_calls": [
+        {
+          "type": "File",
+          "member": "getCanonicalPath"
+        },
+        {
+          "type": "String",
+          "member": "startsWith"
+        }
+      ],
+      "groups": {
+        "origin_group": "zip-slip-2018",
+        "related_group": "plexus"
+      }
+    },
+    {
+      "source_cve": "CVE-2018-1002202",
+      "attempt": "CVE-2018-1002202-fit1-1",
+      "dir": "entries/CVE-2018-1002202",
+      "entry_sha256": "d232020fd79d792149307237639d2be42a92e3164fbd9849d89f326f4ec33923",
+      "slot_sha256": "80ae3d7c2b8d61c42bc1e8fafd41f7960e874df18c9a8b8dace2dc7f4805aa73",
+      "summary_sha256": "6875b2be5549a77058ce01e2529e969960d89a04a0990d2d8535a20fc2a2dd32",
+      "pairs_completed": 5,
+      "operation": {
+        "type": "FileOutputStream",
+        "member": "<init>",
+        "operand": "File"
+      },
+      "check_calls": [
+        {
+          "type": "File",
+          "member": "<init>"
+        },
+        {
+          "type": "File",
+          "member": "getCanonicalPath"
+        },
+        {
+          "type": "String",
+          "member": "startsWith"
+        }
+      ],
+      "groups": {
+        "origin_group": "zip-slip-2018",
+        "related_group": "zip4j"
+      }
+    }
+  ],
+  "rejected": [],
+  "missing": [
+    "CVE-2018-1002201",
+    "CVE-2022-4244",
+    "CVE-2023-37460"
+  ],
+  "attempts": [
+    "CVE-2018-1002200-fit1-1",
+    "CVE-2018-1002202-fit1-1"
+  ],
+  "cost": {
+    "runs": {
+      "l-CVE-2018-1002200-fit1-1-20261122-192240": {
+        "invocations": 3,
+        "settled": 3,
+        "tokens": {
+          "input": 75,
+          "cache_read": 886666,
+          "cache_write": 38941,
+          "output": 22912,
+          "reasoning": 4914,
+          "total": 948594
+        },
+        "unresolved": []
+      },
+      "l-CVE-2018-1002200-fit1-1-20261122-192240-lift": {
+        "invocations": 1,
+        "settled": 1,
+        "tokens": {
+          "input": 10,
+          "cache_read": 54808,
+          "cache_write": 5227,
+          "output": 2458,
+          "reasoning": 743,
+          "total": 62503
+        },
+        "unresolved": []
+      },
+      "l-CVE-2018-1002202-fit1-1-20261122-192403": {
+        "invocations": 3,
+        "settled": 3,
+        "tokens": {
+          "input": 39,
+          "cache_read": 309811,
+          "cache_write": 21365,
+          "output": 11443,
+          "reasoning": 1076,
+          "total": 342658
+        },
+        "unresolved": []
+      },
+      "l-CVE-2018-1002202-fit1-1-20261122-192403-lift": {
+        "invocations": 1,
+        "settled": 1,
+        "tokens": {
+          "input": 8,
+          "cache_read": 41610,
+          "cache_write": 4428,
+          "output": 2386,
+          "reasoning": 773,
+          "total": 48432
+        },
+        "unresolved": []
+      }
+    },
+    "total": {
+      "input": 132,
+      "cache_read": 1292895,
+      "cache_write": 69961,
+      "output": 39199,
+      "reasoning": 7506,
+      "total": 1402187
+    },
+    "invocations": 8,
+    "unresolved": []
+  },
+  "entries_digest": "fc4c230197a0a6808ab06c54ebc8e0547fd9b15ba4e32364f5772c6ae80a28f1"
+}

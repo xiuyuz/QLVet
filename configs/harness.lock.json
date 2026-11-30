@@ -1,0 +1,172 @@
+{
+  "recorded": "2026-11-11",
+  "note": "Agent CLI binaries pinned by copying the installed release into $LWT_DATA_ROOT/tools/cli and verified by SHA-256 before every run. The installed CLIs auto-update (Claude Code moved 2.1.317 -> 2.1.322 between 3 and 11 Nov 2026), so experiments never use the user's PATH binaries.",
+  "clis": {
+    "claude-code": {
+      "version": "2.1.322",
+      "provider": "anthropic",
+      "dir": "tools/cli/claude-code-2.1.322",
+      "entrypoint": "claude",
+      "files": {
+        "claude": "bfb3703ad5380242328459bc62ada4bde8ae7ba57c6e1eeadb9c00e08874c478"
+      },
+      "builtin_plugins": [
+        "cc-plugin-agents-md@builtin",
+        "cc-plugin-telemetry@builtin",
+        "cc-plugin-privacy@builtin",
+        "cc-plugin-plugin-authoring@builtin"
+      ],
+      "source": {
+        "url": "https://downloads.claude.ai/claude-code-releases/2.1.322/linux-x64/claude",
+        "sha256": "bfb3703ad5380242328459bc62ada4bde8ae7ba57c6e1eeadb9c00e08874c478",
+        "format": "binary",
+        "members": {
+          "claude": "claude"
+        },
+        "checksum_list": "https://downloads.claude.ai/claude-code-releases/2.1.322/manifest.json",
+        "note": "Native build for linux-x64 (glibc), as the official installer (https://claude.ai/install.sh) selects it; the manifest's platforms.linux-x64.checksum equals the pinned hash.",
+        "verified": "2026-11-11"
+      },
+      "builtin_agents": [
+        "claude",
+        "Explore",
+        "general-purpose",
+        "Plan",
+        "statusline-setup"
+      ],
+      "init_fields": [
+        "additional_directories",
+        "agents",
+        "analytics_disabled",
+        "apiKeySource",
+        "capabilities",
+        "claude_code_version",
+        "cwd",
+        "fast_mode_disabled_reason",
+        "fast_mode_state",
+        "mcp_servers",
+        "messaging_socket_path",
+        "model",
+        "original_cwd",
+        "output_style",
+        "per_turn_effort_active",
+        "permissionMode",
+        "plugins",
+        "product_feedback_disabled",
+        "session_id",
+        "skills",
+        "slash_commands",
+        "subtype",
+        "tools",
+        "type",
+        "ultrathink_available",
+        "ultrathink_typed_raises",
+        "uuid",
+        "view_mode"
+      ]
+    },
+    "codex": {
+      "version": "0.167.0",
+      "provider": "openai",
+      "dir": "tools/cli/codex-0.167.0",
+      "entrypoint": "codex",
+      "files": {
+        "codex": "cdcb45aaa01d0f14e298985e09465aebccd47f64ecd298aea44814af7b62bbda",
+        "codex-code-mode-host": "83f3e174c2da2f1ca8655cce686e302509640d34c0f4407c1155056f64536e0f",
+        "codex-exec-server": "43376b1af843ffc71726a35d53b6e2241cbe1e8c9e8ec758402460295eec2107"
+      },
+      "disabled_features": [
+        "plugins",
+        "hooks",
+        "memories",
+        "goals",
+        "skill_search",
+        "apps",
+        "browser_use",
+        "browser_use_external",
+        "browser_annotation_api",
+        "browser_use_full_cdp_access",
+        "computer_use",
+        "plugin_discovery_prefetch",
+        "plugin_sharing",
+        "remote_plugin",
+        "skill_mcp_dependency_install",
+        "daemon_auto_start",
+        "recommended_plugins",
+        "multi_agent",
+        "image_generation",
+        "view_image",
+        "in_app_browser",
+        "in_app_chat",
+        "in_app_dictation",
+        "in_app_local_automation",
+        "in_app_updates",
+        "in_app_voice",
+        "fast_mode",
+        "ultrafast_mode",
+        "tool_suggest",
+        "workspace_dependencies",
+        "unbounded_connection_retries"
+      ],
+      "expected_enabled_features": [
+        "api_key_cyber_access_programs",
+        "api_key_model_discovery",
+        "auth_elicitation",
+        "bedrock_setup_wizard",
+        "cli_daybreak",
+        "code_mode_host",
+        "code_mode_interrupt",
+        "collaboration_modes",
+        "compaction_image_budget",
+        "content_item_kinds",
+        "deferred_tool_world_state",
+        "enable_request_compression",
+        "guardian_approval",
+        "guardian_reuse_parent_compaction",
+        "incremental_tools",
+        "instant_interrupt",
+        "item_ids",
+        "mcp_oauth_refresh_coordination",
+        "mentions_v2",
+        "prediction_preserve_parent_tools",
+        "realtime_conversation",
+        "reasoning_effort_override",
+        "resize_all_images",
+        "shell_snapshot",
+        "shell_tool",
+        "sleep_tool",
+        "sqlite",
+        "steer",
+        "system_proxy_fallback",
+        "terminal_resize_reflow",
+        "tool_call_mcp_elicitation",
+        "tool_search_always_defer_mcp_tools",
+        "tui_app_server",
+        "unified_exec",
+        "unified_exec_tty",
+        "worktrees",
+        "write_stdin_approval"
+      ],
+      "source": {
+        "url": "https://github.com/openai/codex/releases/download/rust-v0.167.0/codex-package-x86_64-unknown-linux-musl.tar.gz",
+        "sha256": "3bbf75e83de6b58aed28f2cf6e33ad423ec31fd4700a1457b94be557ea5a7c6e",
+        "format": "tar.gz",
+        "members": {
+          "codex": "bin/codex",
+          "codex-code-mode-host": "bin/codex-code-mode-host",
+          "codex-exec-server": "bin/codex-exec-server"
+        },
+        "checksum_list": "https://github.com/openai/codex/releases/download/rust-v0.167.0/codex-package_SHA256SUMS",
+        "note": "GitHub release rust-v0.167.0 of openai/codex (published 2026-11-06); the asset digest and codex-package_SHA256SUMS both list this sha256.",
+        "verified": "2026-11-11"
+      },
+      "allowed_context": [
+        "You are Codex, an agent based on",
+        "<permissions instructions>",
+        "<collaboration_mode>",
+        "<tools>",
+        "<environment_context>"
+      ]
+    }
+  }
+}

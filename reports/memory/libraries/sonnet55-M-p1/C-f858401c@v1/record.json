@@ -1,0 +1,261 @@
+{
+  "component_id": "C-f858401c",
+  "version": 1,
+  "kind": "barrier",
+  "interface": "predicate isContainmentGuarded(DataFlow::Node node)",
+  "code": "import java\nimport semmle.code.java.dataflow.DataFlow\nimport semmle.code.java.security.PathSanitizer\n\n/**\n * A callable containing a canonical-path containment check:\n * `if (... && !x.getCanonicalPath().startsWith(y.getCanonicalPath())) throw ...;`\n */\npredicate callableHasCanonicalGuard(Callable c) {\n  exists(MethodCall sw, MethodCall canon, IfStmt ifs |\n    sw.getMethod().hasName(\"startsWith\") and\n    canon.getMethod().hasName([\"getCanonicalPath\", \"getCanonicalFile\"]) and\n    canon = sw.getQualifier() and\n    ifs.getCondition().getAChildExpr*() = sw and\n    exists(ThrowStmt t | t.getEnclosingStmt*() = ifs.getThen()) and\n    ifs.getEnclosingCallable() = c\n  )\n}\n\n/** Holds if the node is considered protected by a containment check. */\npredicate isContainmentGuarded(DataFlow::Node node) {\n  node instanceof PathInjectionSanitizer or\n  callableHasCanonicalGuard(node.getEnclosingCallable())\n}\n",
+  "code_hash": "97a7da874bcfeb67f58e701c7c026212313366ec31bf729079f45dbaab3aac65",
+  "dependencies": [
+    "import java",
+    "import semmle.code.java.dataflow.DataFlow",
+    "import semmle.code.java.security.PathSanitizer",
+    "codeql/java-all 7.4.0",
+    "CodeQL 2.22.2"
+  ],
+  "origin_tasks": [
+    "CVE-2018-1002201"
+  ],
+  "builder_model": "claude-sonnet-5-5",
+  "applicability_conditions": [
+    "recognition/1"
+  ],
+  "supporting_evidence": [
+    {
+      "case": "reference-vulnerable",
+      "kind": "reference",
+      "form": "reference",
+      "base": "vulnerable",
+      "expected": true,
+      "observed": true,
+      "observed_with_sink": true,
+      "without": true,
+      "load_bearing": false,
+      "host": "origin-integrated",
+      "rule": "patched-method (D-037)",
+      "label_source": "qlcoder_acceptance",
+      "label_status": "accepted",
+      "version": 1,
+      "run": "x-CVE-2018-1002201-claude-sonnet-5-5-20261113-031655",
+      "result_key": "92b8c371f2f826b400e0cc0a918b4426da7f79a1ad1bcffa97f2cb4f1355c3e8",
+      "result_key_without": "866c59ab9b3797d33cc37df456268824a7a3e60fc96e87deae955793530e0412"
+    },
+    {
+      "case": "reference-fixed",
+      "kind": "reference",
+      "form": "reference",
+      "base": "fixed",
+      "expected": false,
+      "observed": false,
+      "observed_with_sink": false,
+      "without": true,
+      "load_bearing": true,
+      "host": "origin-integrated",
+      "rule": "patched-method (D-037)",
+      "label_source": "qlcoder_acceptance",
+      "label_status": "accepted",
+      "version": 1,
+      "run": "x-CVE-2018-1002201-claude-sonnet-5-5-20261113-031655",
+      "result_key": "980924b500ad0be0067acd89db35b826ec813bd14c6da86ac95ed10d75433cb9",
+      "result_key_without": "4c4eb3903112960513e5eccc4272299b6c35d245dda67642042764a66927c3b6"
+    }
+  ],
+  "contradicting_evidence": [],
+  "unresolved_assumptions": [
+    "tested only by its source query's acceptance check"
+  ],
+  "admission_status": "raw_admitted",
+  "construction_cost": {
+    "runs": [
+      {
+        "run": "q-CVE-2018-1002201-claude-sonnet-5-5-20261112-211212",
+        "role": "seed",
+        "wall_s": 285,
+        "labels": 0,
+        "query_executions": 4,
+        "invocations": 3,
+        "settled": 3,
+        "tokens": {
+          "input": 19,
+          "cache_read": 175391,
+          "cache_write": 61292,
+          "output": 11292,
+          "reasoning": 1088,
+          "total": 247994
+        },
+        "unresolved": []
+      },
+      {
+        "run": "x-CVE-2018-1002201-claude-sonnet-5-5-20261113-031655",
+        "role": "extraction",
+        "wall_s": 463.176,
+        "query_executions": 10,
+        "labels": 0,
+        "summary": "$LWT_DATA_ROOT/runs/x-CVE-2018-1002201-claude-sonnet-5-5-20261113-031655/build_summary.json",
+        "invocations": 1,
+        "settled": 1,
+        "tokens": {
+          "input": 20,
+          "cache_read": 196154,
+          "cache_write": 10970,
+          "output": 6371,
+          "reasoning": 264,
+          "total": 213515
+        },
+        "unresolved": []
+      }
+    ],
+    "incremental": {
+      "tokens": {
+        "input": 20,
+        "cache_read": 196154,
+        "cache_write": 10970,
+        "output": 6371,
+        "reasoning": 264,
+        "total": 213515
+      },
+      "invocations": 1,
+      "unresolved": [],
+      "query_executions": 10,
+      "labels": 0,
+      "wall_s": 463.176
+    },
+    "standalone": {
+      "tokens": {
+        "input": 39,
+        "cache_read": 371545,
+        "cache_write": 72262,
+        "output": 17663,
+        "reasoning": 1352,
+        "total": 461509
+      },
+      "invocations": 4,
+      "unresolved": [],
+      "query_executions": 14,
+      "labels": 0,
+      "wall_s": 748.176
+    },
+    "rate": "unknown"
+  },
+  "method": "raw",
+  "parent": null,
+  "module": "ContainmentGuard",
+  "mechanism": "java_cwe_022_path_traversal",
+  "language": "java",
+  "api_terms": [
+    "getCanonicalFile",
+    "getCanonicalPath",
+    "startsWith"
+  ],
+  "scope": [],
+  "exclusions": [],
+  "why": [],
+  "provenance": {
+    "code": {
+      "commit": "656f550c3577a83458c416c7409dec0e60f8c3dd",
+      "uncommitted": false,
+      "src_digest": "3fcd8e20bb5fa7cfb5966b9cfbafb343ec0e38721a2957c1a98d1b55706d0a29",
+      "configs_sha256": {
+        "harness.lock.json": "9fd1d67d638f0b8532f90acf8dc5fe8fe9f0a8ac49f58e213e62e4b808fa6b40",
+        "project.yaml": "dcfae7525823447f285658cdd9361c7eaea7d339d146ccc05e389a903c2153ab",
+        "split.yaml": "463d740fe92d79bb1c8965350a85eeebe46c9ccdecb78127513ce452594ad439"
+      },
+      "prompts_sha256": {
+        "memory/alternatives.md": "71715c5a3fcfb1e7ea40b9520e8a680be0df68754229806d2c93ea76bb144b5a",
+        "memory/card.md": "9ce008472cb29e51d1d968bff6b1dc61b56a2a962af6662f450f79918b82ae2a",
+        "memory/extract.md": "fbb3093a9f319ffb2188606b1c4fb4171c6d1fb93e4ebc73af2bab2971335935",
+        "memory/refine.md": "383e637d63824df1d4970317cbef620f0f7b0eada45d0f15f77a4fbcf3f51244",
+        "memory/section.md": "e9ccbf8ddbd3223a4b2ebf1edc35d3e0d696d0a3d67176a5d092f240884e2eb6",
+        "r/alternatives.md": "85dfc5a407f57e274dbf4879e596b4b8a2560c52b2dce4166a4d2fd332e98b74",
+        "r/extract.md": "a2e52f323a62fb556c4496e82a068bcac428d8c2b3145e2f253d8cebeb42987b",
+        "r/refine.md": "5cf9380eb142cf38f766d0d1e75e3c5973dfa0280c56195f321f05ce8c87a0ba",
+        "review/labels_blind.md": "11d76cd7cfe2f95ac68c77572e835b9f8d2c0ac24212c58b7ae73ff5129f989c",
+        "review/labels_blind.schema.json": "e5ff9bc36023cd7c86845db12b818e13889437b60ceee59668fa8ae7d9c21538",
+        "review/review_output.schema.json": "077a39490ee31809992758471a5f3f53021d199882dc04cd79285d967d8df2ed",
+        "review/stage-0-focus.md": "398c90413ab684e546334eb96457ee81b7cfe413da20fa8c8eb941a1d4c48559",
+        "review/stage-1-focus.md": "5a3134a1d5beeae45e652bf5f574d95ec4e933dadf35a7f3aaf65cd1ae8e5c91",
+        "review/stage-2-focus.md": "1851fe9ff89f2a94c056961345a9f1f02132262c730aa1da90875144225c7f82",
+        "review/stage-3-focus.md": "0f3940c53679e6158fb3213c5294afca9358455b9e4780f8413ccf26e1f7db38",
+        "review/stage-4-focus.md": "d8657c1d11e2e6d3c5768f6416f921e4edba2d6398701ba7e77eaa1e0cf07eb0",
+        "review/stage-5-focus.md": "e30680a2b6ca0a9b27cf3062031dfad90a4f40d89f8e5d5b3c87539232d358af",
+        "review/stage_review.md": "8af644651d86013eaf80611ec09695653f3d7d2fb14e35991d29834603c4c5f1"
+      }
+    },
+    "corpus": {
+      "path": "$LWT_DATA_ROOT/data/corpus/corpus-20261111",
+      "manifest_sha256": "800080385fe5c42373465dd5ceb75491fb8ed67b1101b5c8dff917c9c52db281"
+    },
+    "diff": {
+      "path": "$LWT_DATA_ROOT/data/subjects/src/CVE-2018-1002201/fix.cve.diff",
+      "sha256": "b966fa95effe53131736e9273fdba8fdfceb6bd16de93540f1705f2aa9aff8a2"
+    },
+    "cli": {
+      "harness": "claude-code",
+      "version": "2.1.322"
+    },
+    "model": "claude-sonnet-5-5",
+    "reasoning_effort": "medium",
+    "limits": {
+      "max_iterations": 10,
+      "max_turns_per_context_window": 50,
+      "context_window_timeout_s": 3600,
+      "run_wall_clock_s": 14400,
+      "run_total_tokens": 10000000,
+      "max_refinement_rounds": 2,
+      "max_candidates": 2,
+      "max_candidates_hard": 3,
+      "additional_label_budget": 2,
+      "max_retrieved_components": 2,
+      "memory_token_budget": 3000,
+      "max_transient_retries": 2,
+      "max_no_progress_iterations": 3
+    },
+    "rules": [
+      "D-034",
+      "D-036",
+      "D-037",
+      "D-044"
+    ],
+    "seed_run": "q-CVE-2018-1002201-claude-sonnet-5-5-20261112-211212",
+    "seed_query": "$LWT_DATA_ROOT/runs/q-CVE-2018-1002201-claude-sonnet-5-5-20261112-211212/qlcoder/output/ql_agent_CVE-2018-1002201_20261112_211214_10-iterations_claude-sonnet-5-5_full/results/CVE-2018-1002201-query-iter-2.ql",
+    "seed_sha256": "e7731e7ad96989fb6ab80875f05e84d9d0dbc22d34261d44734ef6e2b32ac798",
+    "seed_pack_digest": "0ad1f98a712f90a37873112c6c75dcc4454bc677fe51c5de44319d341946e37d",
+    "cases": {
+      "reference-vulnerable": {
+        "kind": "reference",
+        "db": "d8e20719277931a48251efaa5eaa6005860ad1c046428957f04441d6e92a50a8",
+        "source_digest": "9241cff50e23ebfcd257e7acd478202b43bc681573cbaf99c14a07c99963f570",
+        "content_sha256": "9e92ec2a7ecf99cb1beec86e649249faf9ac812df13d9b5ea3c7be3f313db35e"
+      },
+      "reference-fixed": {
+        "kind": "reference",
+        "db": "fc9f30be813036f0d33e2747b8877aafe99f91db32d391269f025acdf582a1dd",
+        "source_digest": "4f5c5cbe8d09ae6309f99b224bfbb680f794d3893606512955caf7e9e1d86188",
+        "content_sha256": "e8a1fa6e2b07684dab6d62858417e86b0a78d6dc42868eb82a2eedd89eba7367"
+      },
+      "probe-VULN": {
+        "kind": "probe",
+        "db": "aed95838a1cdf3e5adb009859364011397a1af1ea87895b183f4213e5e56fa1f",
+        "source_digest": "eab13f00b58b7a9a6b5855982c7206b3955787cf43b3ff1dff333669076de913",
+        "content_sha256": "01edc12be36cfec167825ba8f40222f791938c8644594fc73a23a7c8bd975c61"
+      },
+      "probe-FIX": {
+        "kind": "probe",
+        "db": "09b6800deea8586f104505c48d37e9736845dde4f8bebf4a5f228656ab9cf144",
+        "source_digest": "9ad18192e72551fc62e9a256a5a8b6c5d3cce73175d7fddab96692c37635ee83",
+        "content_sha256": "78dd07ac97e9356a6e49b48cce5af297631aaa9fda65bcaf8f8857dea939ce85"
+      },
+      "probe-T03": {
+        "kind": "probe",
+        "db": "51e5544c8756b98fe83c5b1ff80bce7ad6eee7fb15c07ee79ef4d65fe01638d4",
+        "source_digest": "bd4de777414c0b4184e8927357803a63e5ae33ba03125719cbbda451cffc67d6",
+        "content_sha256": "dabff409b81d62f4a2fbc167594e2478591d81c59940b41681edec530ce950bb"
+      }
+    },
+    "block": "sonnet55",
+    "batch": "p1",
+    "harness": "claude-code",
+    "runs": [
+      "x-CVE-2018-1002201-claude-sonnet-5-5-20261113-031655"
+    ]
+  }
+}

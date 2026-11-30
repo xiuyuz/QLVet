@@ -1,0 +1,26 @@
+[
+ {
+  "service": "Claude Code (Max 20x)",
+  "window": "Weekly, all models",
+  "used_pct": 23.0,
+  "resets_at": "2026-11-19T13:59:59.970198+00:00",
+  "as_of": "2026-11-13T03:28:55+00:00",
+  "note": "live"
+ },
+ {
+  "service": "Codex (ChatGPT Pro)",
+  "window": "Weekly",
+  "used_pct": 35.0,
+  "resets_at": "2026-11-17T11:55:34+00:00",
+  "as_of": "2026-11-13T02:46:54.867Z",
+  "note": "as of last Codex call"
+ },
+ {
+  "service": "Codex (ChatGPT Pro)",
+  "window": "Extra credits balance",
+  "used_pct": null,
+  "resets_at": null,
+  "as_of": "2026-11-13T02:46:54.867Z",
+  "note": "balance 62,500"
+ }
+]

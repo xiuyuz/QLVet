@@ -1,0 +1,775 @@
+{
+  "rule": "A block's designated seed on a construction subject is its first D-040 replication run there (fix.cve.diff). It seeds only if it is a condition-Q run, accepted, with both evaluations run on its accepted iteration (D-031) and no isolation violation (D-032). Nothing is substituted (FAIR-10).",
+  "sources": [
+    "reports/replication/qlcoder_runs.jsonl",
+    "reports/replication/pre_protocol_runs.jsonl",
+    "reports/calibration/qlcoder_runs.jsonl"
+  ],
+  "blocks": {
+    "sonnet55": {
+      "harness": "claude-code",
+      "model": "claude-sonnet-5-5",
+      "seeds": {
+        "CVE-2018-1002200": "q-CVE-2018-1002200-claude-sonnet-5-5-20261112-204914",
+        "CVE-2018-1002201": "q-CVE-2018-1002201-claude-sonnet-5-5-20261112-211212",
+        "CVE-2018-1002202": "q-CVE-2018-1002202-claude-sonnet-5-5-20261112-205237",
+        "CVE-2022-4244": "q-CVE-2022-4244-claude-sonnet-5-5-20261112-212156",
+        "CVE-2023-37460": "q-CVE-2023-37460-claude-sonnet-5-5-20261112-211658"
+      },
+      "runs": [
+        {
+          "run_id": "q-CVE-2018-1002202-claude-sonnet-4-5-20250929-20261112-180717",
+          "cve": "CVE-2018-1002202",
+          "model": "claude-sonnet-4-5-20250929",
+          "source": "replication",
+          "wall_s": 439,
+          "iterations": 1,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2022-4244-gpt-6.1-sol-20261112-180717",
+          "cve": "CVE-2022-4244",
+          "model": "gpt-6.1-sol",
+          "source": "replication",
+          "wall_s": 580,
+          "iterations": 2,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2023-37460-gpt-6.1-sol-20261112-180717",
+          "cve": "CVE-2023-37460",
+          "model": "gpt-6.1-sol",
+          "source": "replication",
+          "wall_s": 703,
+          "iterations": 3,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002200-claude-sonnet-4-5-20250929-20261112-180717",
+          "cve": "CVE-2018-1002200",
+          "model": "claude-sonnet-4-5-20250929",
+          "source": "replication",
+          "wall_s": 777,
+          "iterations": 2,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002202-gpt-6.1-sol-20261112-181658",
+          "cve": "CVE-2018-1002202",
+          "model": "gpt-6.1-sol",
+          "source": "replication",
+          "wall_s": 722,
+          "iterations": 3,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002200-gpt-6.1-sol-20261112-182722",
+          "cve": "CVE-2018-1002200",
+          "model": "gpt-6.1-sol",
+          "source": "replication",
+          "wall_s": 461,
+          "iterations": 1,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002201-claude-sonnet-4-5-20250929-20261112-180717",
+          "cve": "CVE-2018-1002201",
+          "model": "claude-sonnet-4-5-20250929",
+          "source": "replication",
+          "wall_s": 1783,
+          "iterations": 4,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2022-4244-claude-sonnet-4-5-20250929-20261112-183555",
+          "cve": "CVE-2022-4244",
+          "model": "claude-sonnet-4-5-20250929",
+          "source": "replication",
+          "wall_s": 808,
+          "iterations": 2,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002201-gpt-6.1-sol-20261112-184015",
+          "cve": "CVE-2018-1002201",
+          "model": "gpt-6.1-sol",
+          "source": "replication",
+          "wall_s": 1180,
+          "iterations": 4,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2023-37460-claude-sonnet-4-5-20250929-20261112-182015",
+          "cve": "CVE-2023-37460",
+          "model": "claude-sonnet-4-5-20250929",
+          "source": "replication",
+          "wall_s": 2404,
+          "iterations": 6,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002200-claude-sonnet-5-5-20261112-204914",
+          "cve": "CVE-2018-1002200",
+          "model": "claude-sonnet-5-5",
+          "source": "replication",
+          "wall_s": 202,
+          "iterations": 1,
+          "verdict": "seed"
+        },
+        {
+          "run_id": "q-CVE-2018-1002202-claude-sonnet-5-5-20261112-205237",
+          "cve": "CVE-2018-1002202",
+          "model": "claude-sonnet-5-5",
+          "source": "replication",
+          "wall_s": 307,
+          "iterations": 1,
+          "verdict": "seed"
+        },
+        {
+          "run_id": "q-CVE-2018-1002201-claude-sonnet-5-5-20261112-211212",
+          "cve": "CVE-2018-1002201",
+          "model": "claude-sonnet-5-5",
+          "source": "replication",
+          "wall_s": 285,
+          "iterations": 2,
+          "verdict": "seed"
+        },
+        {
+          "run_id": "q-CVE-2023-37460-claude-sonnet-5-5-20261112-211658",
+          "cve": "CVE-2023-37460",
+          "model": "claude-sonnet-5-5",
+          "source": "replication",
+          "wall_s": 297,
+          "iterations": 1,
+          "verdict": "seed"
+        },
+        {
+          "run_id": "q-CVE-2022-4244-claude-sonnet-5-5-20261112-212156",
+          "cve": "CVE-2022-4244",
+          "model": "claude-sonnet-5-5",
+          "source": "replication",
+          "wall_s": 329,
+          "iterations": 1,
+          "verdict": "seed"
+        },
+        {
+          "run_id": "q-CVE-2023-37460-gpt-6-luna-20261112-215744",
+          "cve": "CVE-2023-37460",
+          "model": "gpt-6-luna",
+          "source": "replication",
+          "wall_s": 842,
+          "iterations": 3,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002201-gpt-6-luna-20261112-215744",
+          "cve": "CVE-2018-1002201",
+          "model": "gpt-6-luna",
+          "source": "replication",
+          "wall_s": 895,
+          "iterations": 7,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2022-4244-gpt-6-luna-20261112-215744",
+          "cve": "CVE-2022-4244",
+          "model": "gpt-6-luna",
+          "source": "replication",
+          "wall_s": 927,
+          "iterations": 10,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002202-claude-haiku-4-5-20251001-20261112-215744",
+          "cve": "CVE-2018-1002202",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "replication",
+          "wall_s": 2267,
+          "iterations": 10,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002202-gpt-6-luna-20261112-223542",
+          "cve": "CVE-2018-1002202",
+          "model": "gpt-6-luna",
+          "source": "replication",
+          "wall_s": 602,
+          "iterations": 1,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002200-claude-haiku-4-5-20251001-20261112-215744",
+          "cve": "CVE-2018-1002200",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "replication",
+          "wall_s": 3517,
+          "iterations": 10,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002200-gpt-6-luna-20261112-225636",
+          "cve": "CVE-2018-1002200",
+          "model": "gpt-6-luna",
+          "source": "replication",
+          "wall_s": 893,
+          "iterations": 4,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2023-37460-claude-haiku-4-5-20251001-20261112-225621",
+          "cve": "CVE-2023-37460",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "replication",
+          "wall_s": 1111,
+          "iterations": 2,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002201-claude-haiku-4-5-20251001-20261112-223532",
+          "cve": "CVE-2018-1002201",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "replication",
+          "wall_s": 2463,
+          "iterations": 10,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2022-4244-claude-haiku-4-5-20251001-20261112-231453",
+          "cve": "CVE-2022-4244",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "replication",
+          "wall_s": 2178,
+          "iterations": 10,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2022-4244-claude-sonnet-5-5-20261112-172350",
+          "cve": "CVE-2022-4244",
+          "model": "claude-sonnet-5-5",
+          "source": "pre-protocol",
+          "wall_s": 202,
+          "iterations": 1,
+          "verdict": "whole diff (before D-041)"
+        },
+        {
+          "run_id": "q-CVE-2018-1002201-claude-sonnet-5-5-20261112-172712",
+          "cve": "CVE-2018-1002201",
+          "model": "claude-sonnet-5-5",
+          "source": "pre-protocol",
+          "wall_s": 401,
+          "iterations": 3,
+          "verdict": "whole diff (before D-041)"
+        },
+        {
+          "run_id": "q-CVE-2023-37460-claude-sonnet-5-5-20261112-173353",
+          "cve": "CVE-2023-37460",
+          "model": "claude-sonnet-5-5",
+          "source": "pre-protocol",
+          "wall_s": 1304,
+          "iterations": 2,
+          "verdict": "whole diff (before D-041)"
+        },
+        {
+          "run_id": "q-CVE-2018-1002200-gpt-6.1-sol-20261112-180034",
+          "cve": "CVE-2018-1002200",
+          "model": "gpt-6.1-sol",
+          "source": "pre-protocol",
+          "wall_s": 103,
+          "iterations": 0,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "smoke-adapter-haiku-2",
+          "cve": "CVE-2018-1002200",
+          "model": "claude-haiku-5-5",
+          "source": "calibration",
+          "wall_s": null,
+          "iterations": 1,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002202-claude-haiku-5-5-20261112-005213",
+          "cve": "CVE-2018-1002202",
+          "model": "claude-haiku-5-5",
+          "source": "calibration",
+          "wall_s": 1330,
+          "iterations": 2,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002200-claude-sonnet-5-5-20261112-011423",
+          "cve": "CVE-2018-1002200",
+          "model": "claude-sonnet-5-5",
+          "source": "calibration",
+          "wall_s": 3229,
+          "iterations": 1,
+          "verdict": "whole diff (before D-041)"
+        },
+        {
+          "run_id": "q-CVE-2018-1002202-claude-sonnet-5-5-20261112-020813",
+          "cve": "CVE-2018-1002202",
+          "model": "claude-sonnet-5-5",
+          "source": "calibration",
+          "wall_s": 849,
+          "iterations": 2,
+          "verdict": "whole diff (before D-041)"
+        },
+        {
+          "run_id": "q-CVE-2018-1002200-gpt-6-luna-20261112-022222",
+          "cve": "CVE-2018-1002200",
+          "model": "gpt-6-luna",
+          "source": "calibration",
+          "wall_s": 967,
+          "iterations": 4,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002202-gpt-6-luna-20261112-023829",
+          "cve": "CVE-2018-1002202",
+          "model": "gpt-6-luna",
+          "source": "calibration",
+          "wall_s": 475,
+          "iterations": 2,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002200-gpt-6.1-sol-20261112-024624",
+          "cve": "CVE-2018-1002200",
+          "model": "gpt-6.1-sol",
+          "source": "calibration",
+          "wall_s": 832,
+          "iterations": 3,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002202-gpt-6.1-sol-20261112-030016",
+          "cve": "CVE-2018-1002202",
+          "model": "gpt-6.1-sol",
+          "source": "calibration",
+          "wall_s": 639,
+          "iterations": 2,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002200-claude-haiku-5-5-20261112-031055",
+          "cve": "CVE-2018-1002200",
+          "model": "claude-haiku-5-5",
+          "source": "calibration",
+          "wall_s": 315,
+          "iterations": 1,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002200-claude-sonnet-5-5-20261112-031613",
+          "cve": "CVE-2018-1002200",
+          "model": "claude-sonnet-5-5",
+          "source": "calibration",
+          "wall_s": 318,
+          "iterations": 2,
+          "verdict": "whole diff (before D-041)"
+        },
+        {
+          "run_id": "q-CVE-2018-1002200-gpt-6.1-sol-20261112-065755",
+          "cve": "CVE-2018-1002200",
+          "model": "gpt-6.1-sol",
+          "source": "calibration",
+          "wall_s": 400,
+          "iterations": 1,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002202-gpt-6.1-sol-20261112-070435",
+          "cve": "CVE-2018-1002202",
+          "model": "gpt-6.1-sol",
+          "source": "calibration",
+          "wall_s": 604,
+          "iterations": 2,
+          "verdict": "not the block's model"
+        }
+      ]
+    },
+    "sol61": {
+      "harness": "codex",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "seeds": {
+        "CVE-2018-1002200": "q-CVE-2018-1002200-gpt-6.1-sol-20261112-182722",
+        "CVE-2018-1002201": "q-CVE-2018-1002201-gpt-6.1-sol-20261112-184015",
+        "CVE-2018-1002202": "q-CVE-2018-1002202-gpt-6.1-sol-20261112-181658",
+        "CVE-2022-4244": "q-CVE-2022-4244-gpt-6.1-sol-20261112-180717",
+        "CVE-2023-37460": "q-CVE-2023-37460-gpt-6.1-sol-20261112-180717"
+      },
+      "runs": [
+        {
+          "run_id": "q-CVE-2018-1002202-claude-sonnet-4-5-20250929-20261112-180717",
+          "cve": "CVE-2018-1002202",
+          "model": "claude-sonnet-4-5-20250929",
+          "source": "replication",
+          "wall_s": 439,
+          "iterations": 1,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2022-4244-gpt-6.1-sol-20261112-180717",
+          "cve": "CVE-2022-4244",
+          "model": "gpt-6.1-sol",
+          "source": "replication",
+          "wall_s": 580,
+          "iterations": 2,
+          "verdict": "seed"
+        },
+        {
+          "run_id": "q-CVE-2023-37460-gpt-6.1-sol-20261112-180717",
+          "cve": "CVE-2023-37460",
+          "model": "gpt-6.1-sol",
+          "source": "replication",
+          "wall_s": 703,
+          "iterations": 3,
+          "verdict": "seed"
+        },
+        {
+          "run_id": "q-CVE-2018-1002200-claude-sonnet-4-5-20250929-20261112-180717",
+          "cve": "CVE-2018-1002200",
+          "model": "claude-sonnet-4-5-20250929",
+          "source": "replication",
+          "wall_s": 777,
+          "iterations": 2,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002202-gpt-6.1-sol-20261112-181658",
+          "cve": "CVE-2018-1002202",
+          "model": "gpt-6.1-sol",
+          "source": "replication",
+          "wall_s": 722,
+          "iterations": 3,
+          "verdict": "seed"
+        },
+        {
+          "run_id": "q-CVE-2018-1002200-gpt-6.1-sol-20261112-182722",
+          "cve": "CVE-2018-1002200",
+          "model": "gpt-6.1-sol",
+          "source": "replication",
+          "wall_s": 461,
+          "iterations": 1,
+          "verdict": "seed"
+        },
+        {
+          "run_id": "q-CVE-2018-1002201-claude-sonnet-4-5-20250929-20261112-180717",
+          "cve": "CVE-2018-1002201",
+          "model": "claude-sonnet-4-5-20250929",
+          "source": "replication",
+          "wall_s": 1783,
+          "iterations": 4,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2022-4244-claude-sonnet-4-5-20250929-20261112-183555",
+          "cve": "CVE-2022-4244",
+          "model": "claude-sonnet-4-5-20250929",
+          "source": "replication",
+          "wall_s": 808,
+          "iterations": 2,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002201-gpt-6.1-sol-20261112-184015",
+          "cve": "CVE-2018-1002201",
+          "model": "gpt-6.1-sol",
+          "source": "replication",
+          "wall_s": 1180,
+          "iterations": 4,
+          "verdict": "seed"
+        },
+        {
+          "run_id": "q-CVE-2023-37460-claude-sonnet-4-5-20250929-20261112-182015",
+          "cve": "CVE-2023-37460",
+          "model": "claude-sonnet-4-5-20250929",
+          "source": "replication",
+          "wall_s": 2404,
+          "iterations": 6,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002200-claude-sonnet-5-5-20261112-204914",
+          "cve": "CVE-2018-1002200",
+          "model": "claude-sonnet-5-5",
+          "source": "replication",
+          "wall_s": 202,
+          "iterations": 1,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002202-claude-sonnet-5-5-20261112-205237",
+          "cve": "CVE-2018-1002202",
+          "model": "claude-sonnet-5-5",
+          "source": "replication",
+          "wall_s": 307,
+          "iterations": 1,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002201-claude-sonnet-5-5-20261112-211212",
+          "cve": "CVE-2018-1002201",
+          "model": "claude-sonnet-5-5",
+          "source": "replication",
+          "wall_s": 285,
+          "iterations": 2,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2023-37460-claude-sonnet-5-5-20261112-211658",
+          "cve": "CVE-2023-37460",
+          "model": "claude-sonnet-5-5",
+          "source": "replication",
+          "wall_s": 297,
+          "iterations": 1,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2022-4244-claude-sonnet-5-5-20261112-212156",
+          "cve": "CVE-2022-4244",
+          "model": "claude-sonnet-5-5",
+          "source": "replication",
+          "wall_s": 329,
+          "iterations": 1,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2023-37460-gpt-6-luna-20261112-215744",
+          "cve": "CVE-2023-37460",
+          "model": "gpt-6-luna",
+          "source": "replication",
+          "wall_s": 842,
+          "iterations": 3,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002201-gpt-6-luna-20261112-215744",
+          "cve": "CVE-2018-1002201",
+          "model": "gpt-6-luna",
+          "source": "replication",
+          "wall_s": 895,
+          "iterations": 7,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2022-4244-gpt-6-luna-20261112-215744",
+          "cve": "CVE-2022-4244",
+          "model": "gpt-6-luna",
+          "source": "replication",
+          "wall_s": 927,
+          "iterations": 10,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002202-claude-haiku-4-5-20251001-20261112-215744",
+          "cve": "CVE-2018-1002202",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "replication",
+          "wall_s": 2267,
+          "iterations": 10,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002202-gpt-6-luna-20261112-223542",
+          "cve": "CVE-2018-1002202",
+          "model": "gpt-6-luna",
+          "source": "replication",
+          "wall_s": 602,
+          "iterations": 1,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002200-claude-haiku-4-5-20251001-20261112-215744",
+          "cve": "CVE-2018-1002200",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "replication",
+          "wall_s": 3517,
+          "iterations": 10,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002200-gpt-6-luna-20261112-225636",
+          "cve": "CVE-2018-1002200",
+          "model": "gpt-6-luna",
+          "source": "replication",
+          "wall_s": 893,
+          "iterations": 4,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2023-37460-claude-haiku-4-5-20251001-20261112-225621",
+          "cve": "CVE-2023-37460",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "replication",
+          "wall_s": 1111,
+          "iterations": 2,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002201-claude-haiku-4-5-20251001-20261112-223532",
+          "cve": "CVE-2018-1002201",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "replication",
+          "wall_s": 2463,
+          "iterations": 10,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2022-4244-claude-haiku-4-5-20251001-20261112-231453",
+          "cve": "CVE-2022-4244",
+          "model": "claude-haiku-4-5-20251001",
+          "source": "replication",
+          "wall_s": 2178,
+          "iterations": 10,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2022-4244-claude-sonnet-5-5-20261112-172350",
+          "cve": "CVE-2022-4244",
+          "model": "claude-sonnet-5-5",
+          "source": "pre-protocol",
+          "wall_s": 202,
+          "iterations": 1,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002201-claude-sonnet-5-5-20261112-172712",
+          "cve": "CVE-2018-1002201",
+          "model": "claude-sonnet-5-5",
+          "source": "pre-protocol",
+          "wall_s": 401,
+          "iterations": 3,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2023-37460-claude-sonnet-5-5-20261112-173353",
+          "cve": "CVE-2023-37460",
+          "model": "claude-sonnet-5-5",
+          "source": "pre-protocol",
+          "wall_s": 1304,
+          "iterations": 2,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002200-gpt-6.1-sol-20261112-180034",
+          "cve": "CVE-2018-1002200",
+          "model": "gpt-6.1-sol",
+          "source": "pre-protocol",
+          "wall_s": 103,
+          "iterations": 0,
+          "verdict": "whole diff (before D-041)"
+        },
+        {
+          "run_id": "smoke-adapter-haiku-2",
+          "cve": "CVE-2018-1002200",
+          "model": "claude-haiku-5-5",
+          "source": "calibration",
+          "wall_s": null,
+          "iterations": 1,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002202-claude-haiku-5-5-20261112-005213",
+          "cve": "CVE-2018-1002202",
+          "model": "claude-haiku-5-5",
+          "source": "calibration",
+          "wall_s": 1330,
+          "iterations": 2,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002200-claude-sonnet-5-5-20261112-011423",
+          "cve": "CVE-2018-1002200",
+          "model": "claude-sonnet-5-5",
+          "source": "calibration",
+          "wall_s": 3229,
+          "iterations": 1,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002202-claude-sonnet-5-5-20261112-020813",
+          "cve": "CVE-2018-1002202",
+          "model": "claude-sonnet-5-5",
+          "source": "calibration",
+          "wall_s": 849,
+          "iterations": 2,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002200-gpt-6-luna-20261112-022222",
+          "cve": "CVE-2018-1002200",
+          "model": "gpt-6-luna",
+          "source": "calibration",
+          "wall_s": 967,
+          "iterations": 4,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002202-gpt-6-luna-20261112-023829",
+          "cve": "CVE-2018-1002202",
+          "model": "gpt-6-luna",
+          "source": "calibration",
+          "wall_s": 475,
+          "iterations": 2,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002200-gpt-6.1-sol-20261112-024624",
+          "cve": "CVE-2018-1002200",
+          "model": "gpt-6.1-sol",
+          "source": "calibration",
+          "wall_s": 832,
+          "iterations": 3,
+          "verdict": "whole diff (before D-041)"
+        },
+        {
+          "run_id": "q-CVE-2018-1002202-gpt-6.1-sol-20261112-030016",
+          "cve": "CVE-2018-1002202",
+          "model": "gpt-6.1-sol",
+          "source": "calibration",
+          "wall_s": 639,
+          "iterations": 2,
+          "verdict": "whole diff (before D-041)"
+        },
+        {
+          "run_id": "q-CVE-2018-1002200-claude-haiku-5-5-20261112-031055",
+          "cve": "CVE-2018-1002200",
+          "model": "claude-haiku-5-5",
+          "source": "calibration",
+          "wall_s": 315,
+          "iterations": 1,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002200-claude-sonnet-5-5-20261112-031613",
+          "cve": "CVE-2018-1002200",
+          "model": "claude-sonnet-5-5",
+          "source": "calibration",
+          "wall_s": 318,
+          "iterations": 2,
+          "verdict": "not the block's model"
+        },
+        {
+          "run_id": "q-CVE-2018-1002200-gpt-6.1-sol-20261112-065755",
+          "cve": "CVE-2018-1002200",
+          "model": "gpt-6.1-sol",
+          "source": "calibration",
+          "wall_s": 400,
+          "iterations": 1,
+          "verdict": "whole diff (before D-041)"
+        },
+        {
+          "run_id": "q-CVE-2018-1002202-gpt-6.1-sol-20261112-070435",
+          "cve": "CVE-2018-1002202",
+          "model": "gpt-6.1-sol",
+          "source": "calibration",
+          "wall_s": 604,
+          "iterations": 2,
+          "verdict": "whole diff (before D-041)"
+        }
+      ]
+    }
+  }
+}

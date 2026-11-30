@@ -1,0 +1,60 @@
+ok    t-CVE-2018-1002201-claude-sonnet-5-5-20261113-062101: accepted=True calls=22 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2023-37460-claude-sonnet-5-5-20261113-062101: accepted=True calls=29 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2022-4244-gpt-6.1-sol-20261113-062101: accepted=True calls=22 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2018-1002201-claude-sonnet-5-5-20261113-062657: accepted=True calls=15 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2023-37460-claude-sonnet-5-5-20261113-062909: accepted=True calls=13 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2018-1002201-claude-sonnet-5-5-20261113-063320: accepted=True calls=15 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2018-1002200-claude-sonnet-5-5-20261113-062101: accepted=True calls=15 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2022-4244-gpt-6.1-sol-20261113-063234: accepted=True calls=22 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2018-1002201-claude-sonnet-5-5-20261113-063947: accepted=True calls=15 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2023-37460-claude-sonnet-5-5-20261113-063621: accepted=True calls=36 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2018-1002200-claude-sonnet-5-5-20261113-064229: accepted=True calls=13 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2018-1002201-claude-sonnet-5-5-20261113-064431: accepted=True calls=22 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2018-1002202-gpt-6.1-sol-20261113-062101: accepted=True calls=22 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2023-37460-claude-sonnet-5-5-20261113-064605: accepted=True calls=22 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2022-4244-gpt-6.1-sol-20261113-064405: accepted=True calls=22 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2023-37460-claude-sonnet-5-5-20261113-065256: accepted=True calls=13 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2018-1002200-claude-sonnet-5-5-20261113-065021: accepted=True calls=15 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2022-4244-gpt-6.1-sol-20261113-065515: accepted=True calls=22 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2018-1002201-gpt-6.1-sol-20261113-065031: accepted=True calls=36 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2022-4244-claude-sonnet-5-5-20261113-070712: accepted=True calls=13 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2023-37460-gpt-6.1-sol-20261113-070659: accepted=True calls=13 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2018-1002200-claude-sonnet-5-5-20261113-070037: accepted=True calls=22 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2022-4244-claude-sonnet-5-5-20261113-071250: accepted=True calls=14 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2022-4244-claude-sonnet-5-5-20261113-071929: accepted=True calls=13 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2023-37460-gpt-6.1-sol-20261113-071629: accepted=True calls=13 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2018-1002202-gpt-6.1-sol-20261113-065248: accepted=True calls=23 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2018-1002201-gpt-6.1-sol-20261113-070946: accepted=True calls=37 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2022-4244-claude-sonnet-5-5-20261113-072541: accepted=True calls=13 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2022-4244-claude-sonnet-5-5-20261113-073018: accepted=True calls=13 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2023-37460-gpt-6.1-sol-20261113-072732: accepted=True calls=13 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2018-1002200-claude-sonnet-5-5-20261113-071814: accepted=True calls=15 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2018-1002202-gpt-6.1-sol-20261113-072805: accepted=True calls=22 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2018-1002201-gpt-6.1-sol-20261113-072951: accepted=True calls=14 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2023-37460-gpt-6.1-sol-20261113-073836: accepted=True calls=13 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2023-37460-gpt-6.1-sol-20261113-074807: accepted=True calls=13 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2018-1002201-gpt-6.1-sol-20261113-074355: accepted=True calls=30 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2018-1002200-claude-sonnet-5-5-20261113-074137: accepted=True calls=13 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2022-4244-gpt-6.1-sol-20261113-075905: accepted=True calls=22 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2018-1002202-gpt-6.1-sol-20261113-074304: accepted=True calls=22 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2018-1002200-gpt-6.1-sol-20261113-080824: accepted=True calls=22 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2018-1002202-gpt-6.1-sol-20261113-081803: accepted=True calls=22 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2018-1002202-gpt-6.1-sol-20261113-085324: accepted=True calls=22 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2018-1002200-gpt-6.1-sol-20261113-084338: accepted=True calls=22 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+CHECK t-CVE-2018-1002201-gpt-6.1-sol-20261113-080051: accepted=True calls=51 max_wait=0.0s waited>5s=0 near_limit=4 killed=0 lost_to_query_errors=0 lost_otherwise=1 log_timeouts=0 terminal=harness
+      R step: seed on reference-fixed: query_timeout
+ok    t-CVE-2018-1002202-claude-sonnet-5-5-20261113-090838: accepted=True calls=22 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2018-1002200-gpt-6.1-sol-20261113-092348: accepted=True calls=13 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2018-1002200-gpt-6.1-sol-20261113-094750: accepted=True calls=22 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+CHECK t-CVE-2018-1002202-claude-sonnet-5-5-20261113-093637: accepted=True calls=23 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=1 log_timeouts=0
+      removal test: C-b7354331@v2: inconclusive, 26 cases not run
+ok    t-CVE-2018-1002200-gpt-6.1-sol-20261113-100044: accepted=True calls=22 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+CHECK t-CVE-2018-1002202-claude-sonnet-5-5-20261113-100938: accepted=True calls=22 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=1 log_timeouts=0
+      removal test: C-7f668292@v1: inconclusive, 26 cases not run
+ok    t-CVE-2018-1002202-claude-sonnet-5-5-20261113-103934: accepted=True calls=22 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+ok    t-CVE-2018-1002200-gpt-6.1-sol-20261113-101459: accepted=True calls=22 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=0 log_timeouts=0
+CHECK t-CVE-2018-1002202-claude-sonnet-5-5-20261113-104839: accepted=True calls=22 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=1 log_timeouts=0
+      removal test: C-b7354331@v1: inconclusive, 26 cases not run
+CHECK t-CVE-2018-1002202-claude-sonnet-5-5-20261113-105742: accepted=True calls=23 max_wait=0.0s waited>5s=0 near_limit=0 killed=0 lost_to_query_errors=0 lost_otherwise=1 log_timeouts=0
+      removal test: C-b7354331@v2: inconclusive, 26 cases not run
+54 runs; 5 need a look

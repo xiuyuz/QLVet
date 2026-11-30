@@ -1,0 +1,13 @@
+{
+ "tag": "28be32d",
+ "base": "2f32cc9",
+ "first_round": {
+  "case_levels": 897,
+  "violations": []
+ },
+ "scale": {
+  "fits": 64,
+  "bound_violations": [],
+  "changes_vs_base": []
+ }
+}

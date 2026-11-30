@@ -1,0 +1,152 @@
+{
+ "at": "2026-11-23T15:00:06+08:00",
+ "audit": {
+  "opened_not_pinned": []
+ },
+ "command": "python scripts/stage6_freeze_manifest.py --pre-scoring --dry-run --bundle $LWT_DATA_ROOT/data/stage6/dryrun-integrated-zip4j/export --schedule dryrun-integrated-zip4j --schedule dryrun-offered-ztzip --skip CVE-2020-35460 --skip CVE-2022-26049 --skip CVE-2022-22932",
+ "dry_run": true,
+ "items": [
+  {
+   "files": {
+    "$LWT_DATA_ROOT/data/stage6/dryrun-integrated-zip4j/export/draws.jsonl": "f4f888973ebe425d7c924e9b719607b142bfcd0addc1ac60969a2671d51d5bf5",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-integrated-zip4j/export/targets.json": "9c459bc908506bdba4c0e6a5fe77141244c3bfa9d8607536af4cb13a59974151"
+   },
+   "item": "assembled export",
+   "missing": [
+    "$LWT_DATA_ROOT/data/stage6/dryrun-integrated-zip4j/export/assembly.json: not found, no assembled export (a dry run's bundle has none)",
+    "the bundle already holds predictions.jsonl, decisions.json: this record should precede scoring"
+   ],
+   "skipped": [],
+   "trees": {},
+   "values": {
+    "scoring_started": [
+     "predictions.jsonl",
+     "decisions.json"
+    ]
+   },
+   "what": "the assembled export: assembly.json (the switch record and its hash, the exported schedules' freeze.json hashes, the cut draws, matched compute, the audit of superseded work, the bundle's hashes) and the bundle's draw records and schedule"
+  },
+  {
+   "files": {
+    "$LWT_DATA_ROOT/data/stage6/dryrun-integrated-zip4j/CVE-2018-1002202-d1/arms.json": "ab2cdea63273ab8eb9a7c9eb1752fff32a53486904a04cd15378f474524ef7c5",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-integrated-zip4j/CVE-2018-1002202-d1/controls/matched_compute.json": "47679e54296972772e1603773bd6f91160a6d63a68c88dab75cd7d0ce69b4e99",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-integrated-zip4j/CVE-2018-1002202-d1/controls/matched_compute.run": "e9fe7e4772dd18b48da07a99435b794e3c1f42a20b0699b815d3ea69e34fab67",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-integrated-zip4j/CVE-2018-1002202-d1/controls/scratch.json": "60ce4461f0371c60f1293f135aafc12fe9a717a81262e1ff2ff3c8fb8e755f30",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-integrated-zip4j/CVE-2018-1002202-d1/controls/scratch.run": "2825f546a1dac814313b51e854c51f990640a37d47fed2f3125bd7048f023221",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-integrated-zip4j/CVE-2018-1002202-d1/controls/scratch.runs.json": "02f92e3d77086a821e45697fd996eb8ec315c274d78f230f02e575e6c94673d6",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-integrated-zip4j/CVE-2018-1002202-d1/controls/simple_memory_stage5.json": "9b6ee674b86afc3e32f98c72e9d36911ae92f6326bcbfd5da9a13d7e02012730",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-integrated-zip4j/CVE-2018-1002202-d1/controls/simple_memory_stage5.run": "619a634e8e8e7c8345fc6b0841d606d692167f5d03b10b6c23a4cf16e830a0b9",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-integrated-zip4j/CVE-2018-1002202-d1/factoring.json": "e974c6f23b54562d6e61d53cccda979ca98ba68ba061d6115f46c30f79bc7b4e",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-integrated-zip4j/CVE-2018-1002202-d1/factoring.read.json": "908ee12998b4893e4cb46ed516af972bc71e1ed8208b0cd4c6a6702fb02a4c34",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-integrated-zip4j/CVE-2018-1002202-d1/factoring.run": "d597513b4d85852d6d27f54ae540c7d09d202fc5f209969ac7ab880caf213fa5",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-integrated-zip4j/CVE-2018-1002202-d1/manifest.json": "64e807a0ef6bd12e454725cc4568214488d225598217f6dd1c2b53c2b408a46a",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-integrated-zip4j/CVE-2018-1002202-d1/offer.json": "8136f8586cfe4a1401aa891dec46a7ab09f4aec491e0e0cc1615889f82adcb6c",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-integrated-zip4j/CVE-2018-1002202-d1/synthesis.json": "f4c2493bb327f99d474aad4f746676a5a01be515656a09f553ce7f7aa3f360ed",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-integrated-zip4j/CVE-2018-1002202-d1/synthesis.run": "231d766da5120b228eb4161ec821ae974892dfd1bebad773527a7ab0ceb412ea",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-integrated-zip4j/draws.jsonl": "f4f888973ebe425d7c924e9b719607b142bfcd0addc1ac60969a2671d51d5bf5",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-integrated-zip4j/freeze.json": "929ce7a0d000dbfcc02ae9d69758535b87343bb37f9bb211c8db9a378eb22192",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-integrated-zip4j/schedule.json": "97178287c6770fea2107daf2d887e2f293b807c7202d349fcab11fafe49ed4b6",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-integrated-zip4j/targets.json": "9c459bc908506bdba4c0e6a5fe77141244c3bfa9d8607536af4cb13a59974151"
+   },
+   "item": "schedule dryrun-integrated-zip4j",
+   "missing": [],
+   "skipped": [],
+   "trees": {
+    "$LWT_DATA_ROOT/data/stage6/dryrun-integrated-zip4j/CVE-2018-1002202-d1/arms/builtin": "1aeb7091425d8be32913e6effbc70c41e60a594bfe0759649041d0c485ce196a",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-integrated-zip4j/CVE-2018-1002202-d1/arms/hand_written": "2d75a7578cec23ccf1618b9de4145aec906a48ebbbc13536fdf02f5e9bc232a8",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-integrated-zip4j/CVE-2018-1002202-d1/arms/none": "47e72399af79536aae133c41c9aba613fa10248f5c4be762a8e66ff1799b171b",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-integrated-zip4j/CVE-2018-1002202-d1/controls/matched_compute": "687ab608f4013037e3443634c53a8fd9badda2e458310a2731916ba08cc85710",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-integrated-zip4j/CVE-2018-1002202-d1/controls/scratch/arm": "f05ecde0b0b9e7f7f2a527a76e6ac4f052e464aa4d4fba3273ca4bddf44fe3e0",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-integrated-zip4j/CVE-2018-1002202-d1/controls/simple_memory_stage5": "84d1f313f02284fba8332e59f2cb75fafeae9fd8e82bdf77e4d9a9bbab91f6b6",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-integrated-zip4j/CVE-2018-1002202-d1/original": "bdb6d1ae26f840206f1054cbd1b8d2419a2b2366f597bac6d7f27fe30c9671f7"
+   },
+   "values": {
+    "cut": [],
+    "draws": [
+     "CVE-2018-1002202-d1"
+    ],
+    "query_packs": 7,
+    "role": "named"
+   },
+   "what": "the effective schedule, the terminal draw records, the factoring-diff dispositions, the offers and every exported query pack (the draws' records, run ids and query packs: original, arms, controls, offer checks)"
+  },
+  {
+   "files": {
+    "$LWT_DATA_ROOT/data/stage6/dryrun-offered-ztzip/CVE-2018-1002201-d1/arms.json": "3ce3776d66a7ef1fde85a48220645def9bc61b9ff33f5935005900ed2c318cd3",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-offered-ztzip/CVE-2018-1002201-d1/controls/matched_compute.json": "9a2990aeac94fa038200ab88f69c5f04ae874d2b2499e4d7edd8f6c2603838e2",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-offered-ztzip/CVE-2018-1002201-d1/controls/scratch.json": "58303d9f4afaa743c902aabb904ee83da5071643497fa01852e330f55cd53019",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-offered-ztzip/CVE-2018-1002201-d1/controls/simple_memory_stage5.json": "f4d468f223a3d7fb3c37b6998c7a9ade56cc8e3394af2d65ce6154ef67fa7e1d",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-offered-ztzip/CVE-2018-1002201-d1/factoring.json": "b315f472104fff7700061ea2db6fd589cfb63330a7b1805bac8283ac0a4382b0",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-offered-ztzip/CVE-2018-1002201-d1/factoring.read.json": "3a5ddc3625e2d347fb44fde069372cfe35b6596e7bcea19259b5bccaede13926",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-offered-ztzip/CVE-2018-1002201-d1/factoring.run": "972c057c54ff63b7f2c68d92004b847c969376bcda3933081d6ad5c7414bc69e",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-offered-ztzip/CVE-2018-1002201-d1/manifest.json": "0893ff3b62435cdef5771bd86894f64afed0c484cc10e5ae984917bb215f7250",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-offered-ztzip/CVE-2018-1002201-d1/offer.json": "4fc7d87d38a66b855c9258af754a50015f78e4a015dd16399627d65d2ddb5e5f",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-offered-ztzip/CVE-2018-1002201-d1/synthesis.json": "7b6768f1c4bf754c9905ad827ff9c9c9335a942db68cb211c808a3b99bc411c9",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-offered-ztzip/CVE-2018-1002201-d1/synthesis.run": "a0a2c9c2dc573cde75284d58248efd70de61acec9d0ae97785a7c689853b26bd",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-offered-ztzip/draws.jsonl": "31306320054ee204225debfd3884e3d598017703b5ab34c1751a10b8246c129f",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-offered-ztzip/freeze.json": "6908b555ec30d0cf35c4465a965bae4e62529a3d92bde37a8be7fd005f203bd0",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-offered-ztzip/schedule.json": "034dd67ddff314b2c4add1c2b42f9455eff40f40f46b81de9f1d07d334cbefdf",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-offered-ztzip/targets.json": "18a775bb4fe5d92edc77608caeeca1be2766b2e6549b3f59375791c43d9b9efd"
+   },
+   "item": "schedule dryrun-offered-ztzip",
+   "missing": [],
+   "skipped": [],
+   "trees": {
+    "$LWT_DATA_ROOT/data/stage6/dryrun-offered-ztzip/CVE-2018-1002201-d1/arms/builtin": "439d9680c12316292fa2e0b927610c21cf01d7423ed4c23a684bd1eb3fdd9e5d",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-offered-ztzip/CVE-2018-1002201-d1/arms/hand_written": "5917a63cae231ec54480470cf61b690d42050f52155a1af4ce53f62fbd113b30",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-offered-ztzip/CVE-2018-1002201-d1/arms/learned": "390a70522c855e9ad02afb538ad2d15d74a7bda11472e1055365ab8ca340b034",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-offered-ztzip/CVE-2018-1002201-d1/arms/learned_no_conditions": "cc2560a27e2d200793a5d28fe6ce4df363e18ccb0774ef4745091aca31c7950a",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-offered-ztzip/CVE-2018-1002201-d1/arms/none": "aa6ae58ecca82fe9ab5c5c0a3f6f971d8bc2c56f026e6d90eaae5933ebe292f9",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-offered-ztzip/CVE-2018-1002201-d1/arms/simple_memory": "4e539da24657fc69a5414ecec59a104a247246e1534385121ef0616980f4f034",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-offered-ztzip/CVE-2018-1002201-d1/offer/consistency/entry": "390a70522c855e9ad02afb538ad2d15d74a7bda11472e1055365ab8ca340b034",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-offered-ztzip/CVE-2018-1002201-d1/offer/consistency/none": "aa6ae58ecca82fe9ab5c5c0a3f6f971d8bc2c56f026e6d90eaae5933ebe292f9",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-offered-ztzip/CVE-2018-1002201-d1/offer/entries/CVE-2022-4244/calls": "ed4b73cd5d98856c7e4aec78156544c5665c56d9b67c3edfc310b979ac4f8e8a",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-offered-ztzip/CVE-2018-1002201-d1/offer/entries/CVE-2022-4244/entry": "390a70522c855e9ad02afb538ad2d15d74a7bda11472e1055365ab8ca340b034",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-offered-ztzip/CVE-2018-1002201-d1/offer/entries/CVE-2022-4244/operation": "a76ca466bfb38450367215e9369dfc5918ad355a1df7cd4bdac4c3c586aa5783",
+    "$LWT_DATA_ROOT/data/stage6/dryrun-offered-ztzip/CVE-2018-1002201-d1/original": "924985772aad75a5b7fb6ed615f706ecddc76f18c2e5908b8b724393eb0ee054"
+   },
+   "values": {
+    "cut": [],
+    "draws": [
+     "CVE-2018-1002201-d1"
+    ],
+    "query_packs": 12,
+    "role": "named"
+   },
+   "what": "the effective schedule, the terminal draw records, the factoring-diff dispositions, the offers and every exported query pack (the draws' records, run ids and query packs: original, arms, controls, offer checks)"
+  },
+  {
+   "files": {
+    "$LWT_DATA_ROOT/data/stage6/switch/CVE-2018-1002200-20261122T211543.json": "a209025b506322ddc0af13071526cd09b1ec09f8eff65588fe1fd5da86e42d6b",
+    "$LWT_DATA_ROOT/data/stage6/switch/CVE-2018-1002200-20261122T213115.json": "a492462bcca5de3ba577c081d1dcf48063bd8f65d944834151387930c5690ed7",
+    "$LWT_DATA_ROOT/data/stage6/switch/CVE-2018-1002200-20261122T223000.json": "3b2aa76bd3889a0368e74f668038cf1a07db48cd04aaf99993ac65b390a4ece7"
+   },
+   "item": "switch records",
+   "missing": [],
+   "skipped": [],
+   "trees": {},
+   "values": {},
+   "what": "any switch (the cuts are each schedule's cuts/ records)"
+  },
+  {
+   "files": {},
+   "item": "label chains",
+   "missing": [],
+   "skipped": [],
+   "trees": {},
+   "values": {
+    "final": false,
+    "markers": []
+   },
+   "what": "each subject's label-chain marker (labels/<CVE>.json, lwt.stage6_labels) and, once the final disposition is made, labels/final.json"
+  }
+ ],
+ "kind": "Stage 6 pre-scoring record",
+ "protocol": "docs/STAGE6_PROTOCOL.md \u00a77",
+ "sha256": "c95b6df4ddb6957af9a47c69b387e018e6704cd30bc936e6090b7e3955d885c0",
+ "skipped_subjects": [
+  "CVE-2020-35460",
+  "CVE-2022-22932",
+  "CVE-2022-26049"
+ ]
+}

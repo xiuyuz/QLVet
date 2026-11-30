@@ -1,0 +1,222 @@
+{
+  "block": "sol61",
+  "seed": "1/sol61/1",
+  "units": [
+    {
+      "block": "sol61",
+      "cve": "CVE-2018-1002200",
+      "condition": "R",
+      "replicate": 1,
+      "library": null,
+      "order": 1
+    },
+    {
+      "block": "sol61",
+      "cve": "CVE-2018-1002202",
+      "condition": "RM_RANDOM",
+      "replicate": 1,
+      "library": "sol61-RM_RANDOM-p1",
+      "order": 2
+    },
+    {
+      "block": "sol61",
+      "cve": "CVE-2023-37460",
+      "condition": "RM",
+      "replicate": 1,
+      "library": "sol61-RM-p1",
+      "order": 3
+    },
+    {
+      "block": "sol61",
+      "cve": "CVE-2023-37460",
+      "condition": "VS",
+      "replicate": 1,
+      "library": "sol61-VS-p1",
+      "order": 4
+    },
+    {
+      "block": "sol61",
+      "cve": "CVE-2018-1002201",
+      "condition": "M",
+      "replicate": 1,
+      "library": "sol61-M-p1",
+      "order": 5
+    },
+    {
+      "block": "sol61",
+      "cve": "CVE-2023-37460",
+      "condition": "Q",
+      "replicate": 1,
+      "library": null,
+      "order": 6
+    },
+    {
+      "block": "sol61",
+      "cve": "CVE-2022-4244",
+      "condition": "M",
+      "replicate": 1,
+      "library": "sol61-M-p1",
+      "order": 7
+    },
+    {
+      "block": "sol61",
+      "cve": "CVE-2022-4244",
+      "condition": "Q",
+      "replicate": 1,
+      "library": null,
+      "order": 8
+    },
+    {
+      "block": "sol61",
+      "cve": "CVE-2018-1002201",
+      "condition": "RM_RANDOM",
+      "replicate": 1,
+      "library": "sol61-RM_RANDOM-p1",
+      "order": 9
+    },
+    {
+      "block": "sol61",
+      "cve": "CVE-2018-1002200",
+      "condition": "VS",
+      "replicate": 1,
+      "library": "sol61-VS-p1",
+      "order": 10
+    },
+    {
+      "block": "sol61",
+      "cve": "CVE-2018-1002202",
+      "condition": "RM",
+      "replicate": 1,
+      "library": "sol61-RM-p1",
+      "order": 11
+    },
+    {
+      "block": "sol61",
+      "cve": "CVE-2018-1002201",
+      "condition": "Q",
+      "replicate": 1,
+      "library": null,
+      "order": 12
+    },
+    {
+      "block": "sol61",
+      "cve": "CVE-2018-1002200",
+      "condition": "RM",
+      "replicate": 1,
+      "library": "sol61-RM-p1",
+      "order": 13
+    },
+    {
+      "block": "sol61",
+      "cve": "CVE-2023-37460",
+      "condition": "RM_RANDOM",
+      "replicate": 1,
+      "library": "sol61-RM_RANDOM-p1",
+      "order": 14
+    },
+    {
+      "block": "sol61",
+      "cve": "CVE-2018-1002201",
+      "condition": "VS",
+      "replicate": 1,
+      "library": "sol61-VS-p1",
+      "order": 15
+    },
+    {
+      "block": "sol61",
+      "cve": "CVE-2018-1002202",
+      "condition": "M",
+      "replicate": 1,
+      "library": "sol61-M-p1",
+      "order": 16
+    },
+    {
+      "block": "sol61",
+      "cve": "CVE-2018-1002201",
+      "condition": "RM",
+      "replicate": 1,
+      "library": "sol61-RM-p1",
+      "order": 17
+    },
+    {
+      "block": "sol61",
+      "cve": "CVE-2022-4244",
+      "condition": "RM_RANDOM",
+      "replicate": 1,
+      "library": "sol61-RM_RANDOM-p1",
+      "order": 18
+    },
+    {
+      "block": "sol61",
+      "cve": "CVE-2018-1002202",
+      "condition": "VS",
+      "replicate": 1,
+      "library": "sol61-VS-p1",
+      "order": 19
+    },
+    {
+      "block": "sol61",
+      "cve": "CVE-2018-1002200",
+      "condition": "M",
+      "replicate": 1,
+      "library": "sol61-M-p1",
+      "order": 20
+    },
+    {
+      "block": "sol61",
+      "cve": "CVE-2018-1002200",
+      "condition": "Q",
+      "replicate": 1,
+      "library": null,
+      "order": 21
+    },
+    {
+      "block": "sol61",
+      "cve": "CVE-2018-1002202",
+      "condition": "R",
+      "replicate": 1,
+      "library": null,
+      "order": 22
+    },
+    {
+      "block": "sol61",
+      "cve": "CVE-2023-37460",
+      "condition": "M",
+      "replicate": 1,
+      "library": "sol61-M-p1",
+      "order": 23
+    },
+    {
+      "block": "sol61",
+      "cve": "CVE-2022-4244",
+      "condition": "VS",
+      "replicate": 1,
+      "library": "sol61-VS-p1",
+      "order": 24
+    },
+    {
+      "block": "sol61",
+      "cve": "CVE-2018-1002202",
+      "condition": "Q",
+      "replicate": 1,
+      "library": null,
+      "order": 25
+    },
+    {
+      "block": "sol61",
+      "cve": "CVE-2022-4244",
+      "condition": "RM",
+      "replicate": 1,
+      "library": "sol61-RM-p1",
+      "order": 26
+    },
+    {
+      "block": "sol61",
+      "cve": "CVE-2018-1002200",
+      "condition": "RM_RANDOM",
+      "replicate": 1,
+      "library": "sol61-RM_RANDOM-p1",
+      "order": 27
+    }
+  ]
+}

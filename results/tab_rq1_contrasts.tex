@@ -1,0 +1,30 @@
+% tables/tab_rq1_contrasts.tex -- body of the table "stored rule versions on the contrast tests" (RQ1); the float and
+% its caption are in sections/4_evaluation.tex.
+% HAND-COPIED from the draft of 22 Nov (branch report, a30f14e, chapters/3_findings.tex, tab:rq1-contrasts); the row
+% labels are shortened to fit one column, the numbers are unchanged.
+% Source of every cell: reports/memory/contrast_generator_validation.md, Summary, section 5 (per-version scores on
+%   six programs) and section 6 (patterns by rule); branch s6-contrast, re-checked at 2a74bf1 (round 6: "all 264
+%   published rows reproduce exactly"). Admitted counts: section 5, column "Construction decision".
+% Group members (section 6): built-in plus other clauses = C-4497c2ac@v1-v3, C-d81c4223@v1, C-b7354331@v1-v2,
+%   C-7f668292@v1, C-ad89a0fa@v1-v2, C-d4e46856@v1 (10; C-4497c2ac@v3 rejected); zip4j's exact check =
+%   C-47cbf9f6@v1-v3, C-fe313f2c@v1 (4); after the check's line = C-bc62b22e@v1-v3, C-894e3c10@v1 (4);
+%   built-in or a method with the check = C-f858401c@v1-v2, C-c78bdd49@v1 (3); a method with the check and a throw =
+%   C-44eb9850@v1-v3, C-fddf65ed@v1 (4); neither = C-0ae41bab@v1-v2, C-75fe3333@v1, C-932ddf93@v1, C-3f7d6865@v1,
+%   C-f0ae6ebb@v1-v2, C-f2cfd6d8@v1 (8; 2 admitted). Sum 33, admitted 26.
+% Cell format: forms right of 11 . pairs complete of 6, on each of the three lifted programs of the CVE.
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.55cm}|c|cc}
+\toprule
+\textbf{What the slot accepts} & \textbf{Versions (admitted)} & \textbf{plexus-archiver} & \textbf{zip4j} \\
+\midrule
+CodeQL's built-in rule alone & -- & 10 $\cdot$ 5 & 10 $\cdot$ 5 \\
+\midrule
+The built-in rule, plus clauses that change nothing here & 10 (9) & 10 $\cdot$ 5 & 10 $\cdot$ 5 \\
+Values guarded by zip4j's exact check & 4 (4) & 6 $\cdot$ 0 & 9 $\cdot$ 4 \\
+Any node after the check's line & 4 (4) & 6 $\cdot$ 0 & 8 $\cdot$ 3 \\
+The built-in rule, or any node of a method with the check & 3 (3) & 10 $\cdot$ 5 & 7 $\cdot$ 3 \\
+Any node of a method with the check and a throw & 4 (4) & 6 $\cdot$ 2 & 5--6 $\cdot$ 1--2 \\
+Neither program's check & 8 (2) & 6 $\cdot$ 0 & 6 $\cdot$ 0 \\
+\midrule
+Hand-written rule (positive control) & -- & 11 $\cdot$ 6 & 11 $\cdot$ 6 \\
+\bottomrule
+\end{tabular}

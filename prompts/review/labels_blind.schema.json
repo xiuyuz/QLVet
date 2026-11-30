@@ -1,0 +1,28 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "challenges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "challenge_id": {"type": "string"},
+          "parent": {"type": "string", "enum": ["escapes", "contained", "uncertain"]},
+          "sibling": {"type": "string", "enum": ["escapes", "contained", "uncertain"]},
+          "write": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {"file": {"type": "string"}, "line": {"type": "integer"}},
+            "required": ["file", "line"]
+          },
+          "justification": {"type": "string"}
+        },
+        "required": ["challenge_id", "parent", "sibling", "write", "justification"]
+      }
+    },
+    "notes": {"type": "string"}
+  },
+  "required": ["challenges", "notes"]
+}

@@ -1,0 +1,948 @@
+{
+ "what": "Proposed ordered queue for D-085's fresh cohort (benchmark CVEs first, then advisory CVEs by CVE id). A proposal for the coordinator; the frozen queue is recorded in DECISIONS.md by the coordinator.",
+ "prepared": {
+  "at": "2026-11-24T17:15+08:00",
+  "by": "agent (Claude Opus 5.5), read-only screening and web search",
+  "repo": "~/repo/lwt-stage6 (stage6, fdbc452)",
+  "decisions": [
+   "D-075",
+   "D-085"
+  ]
+ },
+ "nothing_run": "No QLCoder run, label chain, CodeQL job or other model CLI was run on any of these CVEs. No held-out label specification, label file or labelled program was opened. The paper holdout was used by name only.",
+ "ordering": "Benchmark CVEs first (none eligible), then advisory CVEs by CVE year and then sequence number, numerically (CVE-2022-4583 < CVE-2022-21675 < CVE-2022-39367). Plain string order would put CVE-2022-4583 last.",
+ "queue": [
+  {
+   "position": 1,
+   "cve": "CVE-2022-4583",
+   "source": "advisory search (2019-2022)",
+   "verdict": "eligible",
+   "project": "jLEMS (LEMS model interpreter)",
+   "repository": "LEMS/jLEMS",
+   "github_url": "https://github.com/LEMS/jLEMS",
+   "advisories": [
+    "VDB-216169"
+   ],
+   "cna": "VulDB",
+   "nvd_published": "2022-12-17T13:15:09.400",
+   "fix_commits": [
+    "https://github.com/LEMS/jLEMS/commit/8c224637d7d561076364a9e3c2c375daeaf463dc"
+   ],
+   "fix_pr": "https://github.com/LEMS/jLEMS/pull/103 (merged as 3e78551b6f4065d7d17237765eaca86b135b1ab2)",
+   "buggy_commit": "a1c2c5a37f7687da38ef71cc81c1ef9f0eebb67c",
+   "fix_method": {
+    "file": "src/main/java/org/lemsml/jlems/io/util/JUtil.java",
+    "class": "JUtil",
+    "class_span_fixed": [
+     23,
+     379
+    ],
+    "method": "unpackJar",
+    "method_span_fixed": [
+     200,
+     238
+    ],
+    "signature": "void unpackJar(File fjar, File fout)",
+    "fix_commit_changes": "3 added lines inside unpackJar only"
+   },
+   "check": "if (!f.toPath().normalize().startsWith(fout.toPath().normalize())) throw new RuntimeException(\"Bad zip entry\"); on f = new File(fout, je.getName()), right after f is built",
+   "protected_write": "new FileOutputStream(f) (line 223 in the fixed file), the JDK write of each jar entry; also f.mkdirs() for directory entries and f.getParentFile().mkdirs(), all after the check, in the same method",
+   "build": {
+    "system": "Maven, one module",
+    "java_files": {
+     "all": 618,
+     "main": 563
+    },
+    "dependencies": "org.codehaus.janino:commons-compiler-jdk:3.1.0 and junit:junit:4.13.1 (test), both on Maven Central (checked on Google's Central mirror); no extra repositories",
+    "java_release": "pom says 1.7; the code is plain Java 7, so the default release 8 should compile it",
+    "resolves_from_maven_central": true
+   },
+   "versions": {
+    "vulnerable_tag": "v0.10.6",
+    "vulnerable_tag_commit": "5b391a31af10257234f886e8946d491cc623b4e4 (2021-12-16)",
+    "fixed_tag": "v0.10.8",
+    "fixed_tag_commit": "f6c98c25978e94c9f4530debcefdd96d58bf3c8b (2023-09-20)",
+    "note": "v0.10.6 is the buggy commit's parent; the buggy commit only fixes typos in Parameter.java. No tag between v0.10.6 and v0.10.8."
+   },
+   "groups": {
+    "suggested_origin_group": "zip-slip-leitschuh-2022 (shared with Widoco CVE-2022-4772, a course holdout)",
+    "suggested_related_group": "jlems",
+    "origin_evidence": "fix commit authored by Jonathan Leitschuh: 'vuln-fix: Zip Slip Vulnerability', Bug-tracker JLLeitschuh/security-research#16, co-authored by Moderne, detected with CodeQL java/zipslip and OpenRewrite; NVD cites the commit, PR 103 and VulDB",
+    "library_source_overlap": false,
+    "paper_holdout_overlap": false,
+    "on_snyk_2018_zip_slip_list": false,
+    "in_qlcoder_dataset": false,
+    "considered_in_D075": false
+   },
+   "caveats": [
+    "Same automated fix template as Widoco CVE-2022-4772, one of the six Stage 6 targets the D-085 method was designed on: the CVE, project and code are unseen, the fixed check's form is not.",
+    "The fixed release tag (v0.10.8) came 14 months after the fix; the pipeline uses the buggy and fix commits."
+   ],
+   "draft_rows": {
+    "project_info": {
+     "project_slug": "LEMS__jLEMS_CVE-2022-4583_v0.10.6",
+     "cve_id": "CVE-2022-4583",
+     "cwe_id": "CWE-022",
+     "cwe_name": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')",
+     "github_username": "LEMS",
+     "github_repository_name": "jLEMS",
+     "github_tag": "v0.10.6",
+     "github_url": "https://github.com/LEMS/jLEMS",
+     "advisory_id": "",
+     "buggy_commit_id": "a1c2c5a37f7687da38ef71cc81c1ef9f0eebb67c",
+     "fix_commit_ids": "8c224637d7d561076364a9e3c2c375daeaf463dc"
+    },
+    "fix_info": [
+     {
+      "project_slug": "LEMS__jLEMS_CVE-2022-4583_v0.10.6",
+      "cve_id": "CVE-2022-4583",
+      "github_username": "LEMS",
+      "github_repository_name": "jLEMS",
+      "commit": "8c224637d7d561076364a9e3c2c375daeaf463dc",
+      "file": "src/main/java/org/lemsml/jlems/io/util/JUtil.java",
+      "class": "JUtil",
+      "class_start": 23,
+      "class_end": 379,
+      "method": "unpackJar",
+      "method_start": 200,
+      "method_end": 238,
+      "signature": "void unpackJar(File fjar, File fout)"
+     }
+    ]
+   }
+  },
+  {
+   "position": 2,
+   "cve": "CVE-2022-21675",
+   "source": "advisory search (2019-2022)",
+   "verdict": "eligible with caveats",
+   "project": "Bytecode Viewer",
+   "repository": "Konloch/bytecode-viewer",
+   "github_url": "https://github.com/Konloch/bytecode-viewer",
+   "advisories": [
+    "GHSA-3wq9-j4fc-4wmc"
+   ],
+   "cna": "GitHub",
+   "nvd_published": "2022-01-12T19:15:09.117",
+   "fix_commits": [
+    "https://github.com/Konloch/bytecode-viewer/commit/c968e94b2c93da434a4ecfac6d08eda162d615d0",
+    "https://github.com/Konloch/bytecode-viewer/commit/1ec02658fe6858162f5e6a24f97928de6696c5cb"
+   ],
+   "fix_pr": null,
+   "buggy_commit": "5624f3f0105ec8ba3092adb3eb0529e3b9a2e396",
+   "fix_method": {
+    "file": "src/main/java/the/bytecode/club/bytecodeviewer/util/ZipUtils.java",
+    "class": "ZipUtils",
+    "class_span_fixed": [
+     36,
+     213
+    ],
+    "method": "unzipFilesToPath",
+    "method_span_fixed": [
+     46,
+     97
+    ],
+    "signature": "void unzipFilesToPath(String jarPath, String destinationDir)",
+    "fix_commit_changes": "c968e94 adds the check in unzipFilesToPath (plus a TODO comment above it and whitespace-only edits in zipFile and zipFolder); 1ec0265, 15 minutes later, canonicalizes the destination with a trailing separator at method entry and uses it in the check"
+   },
+   "check": "canonicalDestDir = new File(destinationDir).getCanonicalPath() (+ File.separator), computed at method entry; per entry: if (!f.getCanonicalPath().startsWith(canonicalDestDir)) { println; continue; }",
+   "protected_write": "new FileOutputStream(f) inside the same loop (and parent.mkdirs() just before it), both after the check",
+   "build": {
+    "system": "Maven, one module",
+    "java_files": {
+     "all": 282,
+     "main": 278
+    },
+    "dependencies": "58 declared; the POM adds Google's Maven, JitPack and an in-repository libs/ folder; at least com.github.ThexXTURBOXx (fernflower, dex2jar) and com.github.mstrobel.procyon snapshots (JitPack) and eu.bibl.banalysis:byteanalysis (libs/) are not on Maven Central",
+    "target_file_imports": "JDK only (java.io, java.util, java.util.jar, java.util.zip)",
+    "resolves_from_maven_central": false
+   },
+   "versions": {
+    "vulnerable_tag": "v2.10.16",
+    "vulnerable_tag_commit": "e4543ea817f1445997bbd1d96f95a8895ec5b452 (2021-08-12)",
+    "fixed_tag": "v2.11.0",
+    "fixed_tag_commit": "f85ee82202060f934a3a7824e4b6f96f5a865959 (2022-01-11)",
+    "note": "ZipUtils.java is identical between v2.10.16 and the buggy commit (74 commits later)."
+   },
+   "groups": {
+    "suggested_origin_group": "bytecode-viewer-2022 (its own: the maintainers' advisory)",
+    "suggested_related_group": "bytecode-viewer",
+    "library_source_overlap": false,
+    "paper_holdout_overlap": false,
+    "on_snyk_2018_zip_slip_list": false,
+    "in_qlcoder_dataset": false,
+    "considered_in_D075": false
+   },
+   "caveats": [
+    "The build does not resolve from Maven Central alone (JitPack, Google Maven, libs/). The label chain fetches compile_deps from Central only, so the module will not compile whole and variants rely on the inherited-error rule, as goomph's did; the target file itself needs only the JDK.",
+    "Two-part check: the canonical destination is hoisted to method entry, the mpxj shape (canonical startsWith with separator, directory computed at entry), on which Stage 6's label builder failed twice (D-073).",
+    "The fix spans two commits, and the first also re-formats two other methods (whitespace only): fix_info would list unzipFilesToPath for both commits.",
+    "On failure the method skips the entry (continue) instead of throwing."
+   ],
+   "draft_rows": {
+    "project_info": {
+     "project_slug": "Konloch__bytecode-viewer_CVE-2022-21675_v2.10.16",
+     "cve_id": "CVE-2022-21675",
+     "cwe_id": "CWE-022",
+     "cwe_name": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')",
+     "github_username": "Konloch",
+     "github_repository_name": "bytecode-viewer",
+     "github_tag": "v2.10.16",
+     "github_url": "https://github.com/Konloch/bytecode-viewer",
+     "advisory_id": "GHSA-3wq9-j4fc-4wmc",
+     "buggy_commit_id": "5624f3f0105ec8ba3092adb3eb0529e3b9a2e396",
+     "fix_commit_ids": "c968e94b2c93da434a4ecfac6d08eda162d615d0;1ec02658fe6858162f5e6a24f97928de6696c5cb"
+    },
+    "fix_info": [
+     {
+      "project_slug": "Konloch__bytecode-viewer_CVE-2022-21675_v2.10.16",
+      "cve_id": "CVE-2022-21675",
+      "github_username": "Konloch",
+      "github_repository_name": "bytecode-viewer",
+      "commit": "c968e94b2c93da434a4ecfac6d08eda162d615d0",
+      "file": "src/main/java/the/bytecode/club/bytecodeviewer/util/ZipUtils.java",
+      "class": "ZipUtils",
+      "class_start": 36,
+      "class_end": 208,
+      "method": "unzipFilesToPath",
+      "method_start": 46,
+      "method_end": 92,
+      "signature": "void unzipFilesToPath(String jarPath, String destinationDir)"
+     },
+     {
+      "project_slug": "Konloch__bytecode-viewer_CVE-2022-21675_v2.10.16",
+      "cve_id": "CVE-2022-21675",
+      "github_username": "Konloch",
+      "github_repository_name": "bytecode-viewer",
+      "commit": "1ec02658fe6858162f5e6a24f97928de6696c5cb",
+      "file": "src/main/java/the/bytecode/club/bytecodeviewer/util/ZipUtils.java",
+      "class": "ZipUtils",
+      "class_start": 36,
+      "class_end": 213,
+      "method": "unzipFilesToPath",
+      "method_start": 46,
+      "method_end": 97,
+      "signature": "void unzipFilesToPath(String jarPath, String destinationDir)"
+     }
+    ]
+   }
+  },
+  {
+   "position": 3,
+   "cve": "CVE-2022-39367",
+   "source": "advisory search (2019-2022)",
+   "verdict": "eligible with caveats",
+   "project": "QTIWorks (QTI assessment engine, University of Edinburgh)",
+   "repository": "davemckain/qtiworks",
+   "github_url": "https://github.com/davemckain/qtiworks",
+   "advisories": [
+    "GHSA-xrjg-59rc-4j42"
+   ],
+   "cna": "GitHub",
+   "nvd_published": "2022-10-28T16:15:16.287",
+   "fix_commits": [
+    "https://github.com/davemckain/qtiworks/commit/1a46d6d842877ba2b824d5c269845827e2e0ccac"
+   ],
+   "fix_pr": "https://github.com/davemckain/qtiworks/pull/81 (merged as 88d978648192645d09d9ff2ea9f31c452f712c38); the maintainer's follow-up 031911511f38ff0b66b6527650c60e3ff6b3d59c replaces the throw with a log and return false",
+   "buggy_commit": "43e10fbb8c257b3f5b9c1cce6084a67b8e3761a5",
+   "fix_method": {
+    "file": "qtiworks-engine/src/main/java/uk/ac/ed/ph/qtiworks/services/AssessmentPackageFileImporter.java",
+    "class": "AssessmentPackageFileImporter",
+    "class_span_fixed": [
+     82,
+     300
+    ],
+    "method": "tryUnpackZipFile",
+    "method_span_fixed": [
+     151,
+     193
+    ],
+    "signature": "boolean tryUnpackZipFile(File importSandboxDirectory, MultipartFile multipartFile)",
+    "fix_commit_changes": "3 added lines inside tryUnpackZipFile only"
+   },
+   "check": "if (!destFile.toPath().normalize().startsWith(importSandboxDirectory.toPath().normalize())) throw new RuntimeException(\"Bad zip entry\"); on destFile = new File(importSandboxDirectory, zipEntry.getName())",
+   "protected_write": "ServiceUtilities.ensureFileCreated(destFile) (project helper) then new FileOutputStream(destFile) in the same method, both after the check",
+   "build": {
+    "system": "Maven, 7 modules (target module qtiworks-engine, 196 main files; JQTI+ 607)",
+    "java_files": {
+     "all": 1056,
+     "main": 917
+    },
+    "dependencies": "the parent POM adds https://www2.ph.ed.ac.uk/maven2 (reachable 24 Nov); net.sf.saxon:saxon9:9.1.0.8, net.oauth.core:oauth-*:20100601 and uk.ac.ed.ph.snuggletex:*:1.3-SNAPSHOT are not on Maven Central (404 on Google's Central mirror); qtiworks-engine also needs its sibling modules' sources",
+    "target_file_imports": "JDK, Spring (MultipartFile), slf4j, Guava, and the project's own JQTI+ and engine classes",
+    "resolves_from_maven_central": false
+   },
+   "versions": {
+    "vulnerable_tag": "1.0-beta14",
+    "vulnerable_tag_commit": "a0fb3aab4d6a9dc6109fec5ee1007766647c207e (2021-12-14)",
+    "fixed_tag": "1.0-beta15",
+    "fixed_tag_commit": "938487230fed3eecee986e9382671f7cfd677cd5 (2022-10-28)",
+    "note": "Tags sit on the production branch; the fix is on master. The target file is identical in 1.0-beta14 and the buggy commit (9 files differ: version bumps and a logback update)."
+   },
+   "groups": {
+    "suggested_origin_group": "zip-slip-leitschuh-2022 (shared with Widoco CVE-2022-4772, a course holdout)",
+    "suggested_related_group": "qtiworks",
+    "origin_evidence": "fix commit authored by Jonathan Leitschuh with Moderne, Bug-tracker JLLeitschuh/security-research#16",
+    "library_source_overlap": false,
+    "paper_holdout_overlap": false,
+    "on_snyk_2018_zip_slip_list": false,
+    "in_qlcoder_dataset": false,
+    "considered_in_D075": false
+   },
+   "caveats": [
+    "The build does not resolve from Maven Central alone (Edinburgh repository for Saxon 9, OAuth and SnuggleTeX), and the target module needs sibling modules: as for Bytecode Viewer, variants would rely on the inherited-error rule.",
+    "Same automated fix template as Widoco CVE-2022-4772 (see jLEMS).",
+    "The fix commit throws; the released 1.0-beta15 logs and returns false (maintainer follow-up). The pipeline's fixed version is the fix commit.",
+    "The write is preceded by a project helper that creates the file (ServiceUtilities.ensureFileCreated); the JDK write is the FileOutputStream on the next line."
+   ],
+   "draft_rows": {
+    "project_info": {
+     "project_slug": "davemckain__qtiworks_CVE-2022-39367_1.0-beta14",
+     "cve_id": "CVE-2022-39367",
+     "cwe_id": "CWE-022",
+     "cwe_name": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')",
+     "github_username": "davemckain",
+     "github_repository_name": "qtiworks",
+     "github_tag": "1.0-beta14",
+     "github_url": "https://github.com/davemckain/qtiworks",
+     "advisory_id": "GHSA-xrjg-59rc-4j42",
+     "buggy_commit_id": "43e10fbb8c257b3f5b9c1cce6084a67b8e3761a5",
+     "fix_commit_ids": "1a46d6d842877ba2b824d5c269845827e2e0ccac"
+    },
+    "fix_info": [
+     {
+      "project_slug": "davemckain__qtiworks_CVE-2022-39367_1.0-beta14",
+      "cve_id": "CVE-2022-39367",
+      "github_username": "davemckain",
+      "github_repository_name": "qtiworks",
+      "commit": "1a46d6d842877ba2b824d5c269845827e2e0ccac",
+      "file": "qtiworks-engine/src/main/java/uk/ac/ed/ph/qtiworks/services/AssessmentPackageFileImporter.java",
+      "class": "AssessmentPackageFileImporter",
+      "class_start": 82,
+      "class_end": 300,
+      "method": "tryUnpackZipFile",
+      "method_start": 151,
+      "method_end": 193,
+      "signature": "boolean tryUnpackZipFile(File importSandboxDirectory, MultipartFile multipartFile)"
+     }
+    ]
+   }
+  }
+ ],
+ "benchmark_screening": [
+  {
+   "cve": "CVE-2018-17297",
+   "project": "hutool",
+   "repository": "dromara/hutool (looly/hutool)",
+   "verdict": "ineligible",
+   "reason": "The fix adds its canonical-path check in a new helper of another class (FileUtil.checkSlip, reached through FileUtil.file); ZipUtil.unzip only swaps new File(...) for FileUtil.file(...), and the FileOutputStream is in FileUtil.getOutputStream via ZipUtil.copy. Neither the check nor the write is in the fix method: the Yamcs case (EX-004), whose label chains failed on 'twins'.",
+   "a_sonnet55_replication": "accepted at iteration 1 of 1: q-CVE-2018-17297-claude-sonnet-5-5-20261113-002349",
+   "b_scale_check_factoring": "accepted automatically (not diff-reviewed): $LWT_DATA_ROOT/data/stage6-scale/CVE-2018-17297/factoring.json; host $LWT_DATA_ROOT/runs/f-CVE-2018-17297-claude-sonnet-5-5-20261123-201856/out/factored/query.ql; offers from fit1 and fit2",
+   "c_d075_rule": "fails: check in a helper in FileUtil, write in FileUtil.getOutputStream; protected operation is a write (zip extraction)",
+   "d_groups": "own origin (NVD 2018-09-21 cites looly/hutool issue 162; not on Snyk's 2018 list; the fix's comment cites an NSFOCUS write-up of Zip Slip); no shared repository",
+   "e_build": "Maven, deps ok in both versions; hutool-core (303 files) has no external dependencies, so it would compile. Triage: include with caveats (8 unzip overloads for T01, fixed-base replacement text, a REF across two files, T02 degenerate). The frozen fixed-base twins are generated from the fixed version's own check in the target method, which hutool lacks, so the label builder would fail as on Yamcs."
+  },
+  {
+   "cve": "CVE-2020-17519",
+   "project": "Apache Flink",
+   "repository": "apache/flink",
+   "verdict": "ineligible",
+   "reason": "A read (the JobManager log file is served by AbstractJobManagerFileHandler.respondToRequest), and the fix is a basename sanitizer, new File(param).getName(), not a check on the resolved path.",
+   "a_sonnet55_replication": "accepted at iteration 1 of 1: q-CVE-2020-17519-claude-sonnet-5-5-20261113-010336",
+   "b_scale_check_factoring": "accepted automatically (not diff-reviewed): $LWT_DATA_ROOT/data/stage6-scale/CVE-2020-17519/factoring.json; host $LWT_DATA_ROOT/runs/f-CVE-2020-17519-claude-sonnet-5-5-20261123-205133/out/factored/query.ql",
+   "c_d075_rule": "fails: read (EX-003); sanitizer, not a resolved-path check; getFile only builds the File",
+   "d_groups": "own origin (Apache announcement; NVD CWE-552); no shared repository",
+   "e_build": "Maven, deps ok, but 6,511 main files in 134 modules, flink-runtime also has Scala sources, and the 1.11.2 tag and the fix commit differ in 1,746 main files. Triage: include with caveats for build cost; T09 dropped (the read is in the caller). Not plausible under the frozen write question."
+  },
+  {
+   "cve": "CVE-2022-36007",
+   "project": "Venice",
+   "repository": "jlangch/venice",
+   "verdict": "ineligible",
+   "reason": "A read (Files.readAllBytes in LoadPaths.loadFile, reached from loadFileFromDir), and the fix changes an existing check (String startsWith to Path startsWith) inside the boolean predicate isFileWithinDirectory.",
+   "a_sonnet55_replication": "accepted at iteration 1 of 1: q-CVE-2022-36007-claude-sonnet-5-5-20261113-020253",
+   "b_scale_check_factoring": "accepted automatically (not diff-reviewed): $LWT_DATA_ROOT/data/stage6-scale/CVE-2022-36007/factoring.json; host $LWT_DATA_ROOT/runs/f-CVE-2022-36007-claude-sonnet-5-5-20261123-214607/out/factored/query.ql",
+   "c_d075_rule": "fails: read (EX-003); changes an existing check (as D-075 rejected ARRP, Opencast, APOC and others); check and read in different methods",
+   "d_groups": "own origin (GHSA-4mmh-5vw7-rgvj); no shared repository",
+   "e_build": "Gradle; the vulnerable version's dependencies did not resolve (reports/subjects.csv; D-056 note), 475 files. Triage: include with caveats (sibling witness, replace semantics, unchecked relative branch, T09 dropped). The frozen blind question asks about writes, so a read needs its own preregistered question (EX-003)."
+  },
+  {
+   "cve": "CVE-2023-41044",
+   "project": "Graylog",
+   "repository": "Graylog2/graylog2-server",
+   "verdict": "ineligible",
+   "reason": "A read (Files.copy(filePath, outputStream) in downloadBundle) and a delete (Files.delete in deleteBundle), and the fix changes an existing check inside the void helper ensureFileWithinBundleDir.",
+   "a_sonnet55_replication": "accepted at iteration 1 of 1: q-CVE-2023-41044-claude-sonnet-5-5-20261113-021456",
+   "b_scale_check_factoring": "accepted automatically; its diff was one of the five spot-read on 23 Nov (clean): $LWT_DATA_ROOT/data/stage6-scale/CVE-2023-41044/factoring.json; host $LWT_DATA_ROOT/runs/f-CVE-2023-41044-claude-sonnet-5-5-20261123-221656/out/factored/query.ql",
+   "c_d075_rule": "fails: read and delete (EX-003); changes an existing check; check in a helper, operations in its two callers",
+   "d_groups": "own origin (GHSA-2q4p-f6gf-mqr5); no shared repository",
+   "e_build": "Maven, deps ok, but graylog2-server has 2,928 main files and 148 declared dependencies. Triage: include with caveats (sibling witness, replace semantics, T09 as call-site moves, 3.1k-file rebuilds)."
+  }
+ ],
+ "search_record": "queue.md, section 3; raw inputs and scripts in search/",
+ "search_dropped": [
+  {
+   "cve": "CVE-2019-0191",
+   "project": "Apache Karaf",
+   "seen_in": "GHSA",
+   "why_dropped": "Karaf is the repository of the course holdout CVE-2022-22932 (a Stage 6 main-study target)"
+  },
+  {
+   "cve": "CVE-2019-0226",
+   "project": "Apache Karaf config",
+   "seen_in": "GHSA",
+   "why_dropped": "`contains(\"..\")` blacklist in two methods; Karaf repository (as above)"
+  },
+  {
+   "cve": "CVE-2019-11082",
+   "project": "DKPro Core",
+   "seen_in": "GHSA, NVD",
+   "why_dropped": "checks added in several methods (DatasetLoader and Explode's per-format extractors); write via commons-io"
+  },
+  {
+   "cve": "CVE-2019-13237",
+   "project": "OpenCms",
+   "seen_in": "GHSA",
+   "why_dropped": "local file inclusion (read); no fix commit, only a branch link"
+  },
+  {
+   "cve": "CVE-2019-15630",
+   "project": "Mule runtime",
+   "seen_in": "GHSA",
+   "why_dropped": "no public fix commit"
+  },
+  {
+   "cve": "CVE-2019-18393",
+   "project": "Openfire",
+   "seen_in": "GHSA, NVD",
+   "why_dropped": "read (PluginServlet)"
+  },
+  {
+   "cve": "CVE-2019-25075",
+   "project": "Gravitee APIM",
+   "seen_in": "GHSA",
+   "why_dropped": "read; no fix commit"
+  },
+  {
+   "cve": "CVE-2019-3799",
+   "project": "Spring Cloud Config",
+   "seen_in": "GHSA",
+   "why_dropped": "read"
+  },
+  {
+   "cve": "CVE-2020-14366",
+   "project": "Keycloak",
+   "seen_in": "GHSA",
+   "why_dropped": "read (themes)"
+  },
+  {
+   "cve": "CVE-2020-17518",
+   "project": "Apache Flink",
+   "seen_in": "GHSA",
+   "why_dropped": "a write, but the fix is a basename sanitizer (`new File(name).getName()`), not a resolved-path check"
+  },
+  {
+   "cve": "CVE-2020-21125",
+   "project": "UReport2",
+   "seen_in": "GHSA",
+   "why_dropped": "remote code execution; no fix commit"
+  },
+  {
+   "cve": "CVE-2020-36321",
+   "project": "Vaadin flow-server",
+   "seen_in": "GHSA, NVD",
+   "why_dropped": "read (development-mode handler)"
+  },
+  {
+   "cve": "CVE-2020-5280",
+   "project": "http4s",
+   "seen_in": "GHSA",
+   "why_dropped": "Scala; read"
+  },
+  {
+   "cve": "CVE-2020-5421",
+   "project": "Spring Framework",
+   "seen_in": "GHSA",
+   "why_dropped": "RFD filter, not containment"
+  },
+  {
+   "cve": "CVE-2020-6950",
+   "project": "Eclipse Mojarra",
+   "seen_in": "GHSA, NVD",
+   "why_dropped": "read"
+  },
+  {
+   "cve": "CVE-2020-7647",
+   "project": "Jooby",
+   "seen_in": "GHSA, NVD",
+   "why_dropped": "read (static assets)"
+  },
+  {
+   "cve": "CVE-2021-20218",
+   "project": "fabric8 kubernetes-client",
+   "seen_in": "GHSA, NVD",
+   "why_dropped": "tar write, but the fix normalizes the entry name and rejects null (copied FilenameUtils.normalize), no resolved-path check: the Kubernetes EX-009 shape"
+  },
+  {
+   "cve": "CVE-2021-21234",
+   "project": "spring-boot-actuator-logview",
+   "seen_in": "GHSA",
+   "why_dropped": "read"
+  },
+  {
+   "cve": "CVE-2021-22114",
+   "project": "spring-integration-zip",
+   "seen_in": "GHSA, NVD",
+   "why_dropped": "changes an existing check; the project is on Snyk's 2018 Zip Slip list (CVE-2018-1261/1263), the library sources' origin group; Gradle"
+  },
+  {
+   "cve": "CVE-2021-32643",
+   "project": "http4s",
+   "seen_in": "GHSA",
+   "why_dropped": "Scala"
+  },
+  {
+   "cve": "CVE-2021-32769",
+   "project": "Micronaut",
+   "seen_in": "GHSA, NVD",
+   "why_dropped": "read"
+  },
+  {
+   "cve": "CVE-2021-33036",
+   "project": "Hadoop YARN",
+   "seen_in": "GHSA",
+   "why_dropped": "privilege escalation, not containment"
+  },
+  {
+   "cve": "CVE-2021-3856",
+   "project": "Keycloak",
+   "seen_in": "GHSA, NVD",
+   "why_dropped": "read"
+  },
+  {
+   "cve": "CVE-2021-40525",
+   "project": "Apache James",
+   "seen_in": "GHSA",
+   "why_dropped": "no fix commit linked; the Sieve storage fix in this repository (SieveFileRepository.enforceRoot, listed for replication CVE-2022-22931) is a helper used by many methods"
+  },
+  {
+   "cve": "CVE-2021-42767",
+   "project": "Neo4j APOC",
+   "seen_in": "GHSA, NVD",
+   "why_dropped": "Gradle build; not inspected further"
+  },
+  {
+   "cve": "CVE-2021-43795",
+   "project": "Armeria",
+   "seen_in": "GHSA",
+   "why_dropped": "read (FileService)"
+  },
+  {
+   "cve": "CVE-2021-44138",
+   "project": "Caucho Resin",
+   "seen_in": "GHSA",
+   "why_dropped": "closed source"
+  },
+  {
+   "cve": "CVE-2021-44548",
+   "project": "Apache Solr",
+   "seen_in": "GHSA",
+   "why_dropped": "Windows UNC paths, not containment"
+  },
+  {
+   "cve": "CVE-2021-46037",
+   "project": "MCMS",
+   "seen_in": "GHSA",
+   "why_dropped": "no fix commit linked"
+  },
+  {
+   "cve": "CVE-2021-46062",
+   "project": "MCMS",
+   "seen_in": "GHSA",
+   "why_dropped": "delete; no fix commit"
+  },
+  {
+   "cve": "CVE-2022-0673",
+   "project": "Eclipse LemMinX",
+   "seen_in": "GHSA",
+   "why_dropped": "URI normalization plus a `contains(\"/../\")` blacklist across several methods and files"
+  },
+  {
+   "cve": "CVE-2022-23532",
+   "project": "Neo4j APOC",
+   "seen_in": "GHSA",
+   "why_dropped": "considered and rejected in D-075"
+  },
+  {
+   "cve": "CVE-2022-23620",
+   "project": "XWiki skinx",
+   "seen_in": "GHSA",
+   "why_dropped": "read"
+  },
+  {
+   "cve": "CVE-2022-26612",
+   "project": "Apache Hadoop",
+   "seen_in": "GHSA",
+   "why_dropped": "symlinks and Windows; no single fix commit"
+  },
+  {
+   "cve": "CVE-2022-28981",
+   "project": "Liferay",
+   "seen_in": "GHSA",
+   "why_dropped": "read; very large"
+  },
+  {
+   "cve": "CVE-2022-29253",
+   "project": "XWiki oldcore",
+   "seen_in": "GHSA, NVD",
+   "why_dropped": "read"
+  },
+  {
+   "cve": "CVE-2022-31268",
+   "project": "Gitblit",
+   "seen_in": "GHSA",
+   "why_dropped": "read"
+  },
+  {
+   "cve": "CVE-2022-34271",
+   "project": "Apache Atlas",
+   "seen_in": "GHSA",
+   "why_dropped": "considered and rejected in D-075"
+  },
+  {
+   "cve": "CVE-2022-37423",
+   "project": "Neo4j APOC",
+   "seen_in": "GHSA",
+   "why_dropped": "partial-path fix changes an existing check"
+  },
+  {
+   "cve": "CVE-2022-37865",
+   "project": "Apache Ivy",
+   "seen_in": "GHSA, NVD",
+   "why_dropped": "the check is a call to a new boolean helper in another class (FileUtil.isLeadingPath) and the write goes through FileUtil.copy; Ant build"
+  },
+  {
+   "cve": "CVE-2022-37866",
+   "project": "Apache Ivy",
+   "seen_in": "GHSA",
+   "why_dropped": "pattern-token validation across 7 files"
+  },
+  {
+   "cve": "CVE-2022-38723",
+   "project": "Gravitee APIM",
+   "seen_in": "GHSA",
+   "why_dropped": "read; no fix commit"
+  },
+  {
+   "cve": "CVE-2022-42123",
+   "project": "Liferay",
+   "seen_in": "GHSA, NVD",
+   "why_dropped": "no fix commit linked (Elasticsearch connector); very large"
+  },
+  {
+   "cve": "CVE-2022-42125",
+   "project": "Liferay",
+   "seen_in": "GHSA, NVD",
+   "why_dropped": "no fix commit linked (FileUtil.unzip); very large"
+  },
+  {
+   "cve": "CVE-2022-4493",
+   "project": "SCIFIO",
+   "seen_in": "GHSA, NVD",
+   "why_dropped": "considered and rejected in D-075 (fix in test sources)"
+  },
+  {
+   "cve": "CVE-2022-45802",
+   "project": "Apache StreamPark",
+   "seen_in": "GHSA",
+   "why_dropped": "considered and rejected in D-075 (Scala)"
+  },
+  {
+   "cve": "CVE-2022-45921",
+   "project": "FusionAuth",
+   "seen_in": "GHSA",
+   "why_dropped": "closed source"
+  },
+  {
+   "cve": "CVE-2022-46178",
+   "project": "MeterSphere",
+   "seen_in": "GHSA",
+   "why_dropped": "file-name validator (commit 3a890ee); very large"
+  },
+  {
+   "cve": "CVE-2022-4772",
+   "project": "Widoco",
+   "seen_in": "GHSA, NVD",
+   "why_dropped": "a D-075 extra target"
+  },
+  {
+   "cve": "CVE-2022-26520",
+   "project": "pgjdbc",
+   "seen_in": "GHSA (no CWE-22)",
+   "why_dropped": "file write through the loggerFile connection property; the fix (42.3.3) removes that file logging instead of checking a path"
+  },
+  {
+   "cve": "CVE-2022-47042",
+   "project": "MCMS",
+   "seen_in": "GHSA (CWE-434)",
+   "why_dropped": "arbitrary file write; no fix commit linked"
+  },
+  {
+   "cve": "CVE-2021-43821",
+   "project": "Opencast",
+   "seen_in": "GHSA (CWE-552)",
+   "why_dropped": "read (ingest of local files)"
+  },
+  {
+   "cve": "CVE-2019-0194",
+   "project": "Apache Camel",
+   "seen_in": "GHSA (QLCoder dataset)",
+   "why_dropped": "fix spread over three methods (GenericFileEndpoint, GenericFileProducer)"
+  },
+  {
+   "cve": "CVE-2022-24897",
+   "project": "XWiki commons",
+   "seen_in": "GHSA, NVD (QLCoder dataset)",
+   "why_dropped": "Velocity sandbox, not a resolved-path check"
+  },
+  {
+   "cve": "CVE-2022-2712",
+   "project": "GlassFish",
+   "seen_in": "GHSA (QLCoder dataset)",
+   "why_dropped": "URL filter (read)"
+  },
+  {
+   "cve": "CVE-2022-31159",
+   "project": "AWS SDK for Java",
+   "seen_in": "GHSA, NVD (QLCoder dataset)",
+   "why_dropped": "partial-path fix changes an existing check; fix commit is a release-sized commit"
+  },
+  {
+   "cve": "CVE-2022-37422",
+   "project": "Payara",
+   "seen_in": "GHSA (QLCoder dataset)",
+   "why_dropped": "URL filter (read)"
+  },
+  {
+   "cve": "CVE-2018-19586",
+   "project": "Silverpeas",
+   "seen_in": "NVD (published 2019)",
+   "why_dropped": "upload write, but no fix commit linked; the record blames a StringUtil name check"
+  },
+  {
+   "cve": "CVE-2019-10185",
+   "project": "IcedTea-Web",
+   "seen_in": "NVD",
+   "why_dropped": "nested-jar name `contains(\"..\")` then hashed (blacklist)"
+  },
+  {
+   "cve": "CVE-2019-13623",
+   "project": "Ghidra",
+   "seen_in": "NVD",
+   "why_dropped": "Gradle; issue link only"
+  },
+  {
+   "cve": "CVE-2019-18212",
+   "project": "lsp4xml (now LemMinX)",
+   "seen_in": "NVD",
+   "why_dropped": "check via a helper in getResource; the write is in downloadResource"
+  },
+  {
+   "cve": "CVE-2019-3580",
+   "project": "OpenRefine",
+   "seen_in": "NVD",
+   "why_dropped": "OpenRefine is a D-075 extra-target project (CVE-2023-37476, CVE-2024-49760)"
+  },
+  {
+   "cve": "CVE-2019-9611",
+   "project": "OFCMS",
+   "seen_in": "NVD",
+   "why_dropped": "no fix commit linked (Gitee)"
+  },
+  {
+   "cve": "CVE-2020-12443",
+   "project": "BigBlueButton",
+   "seen_in": "NVD",
+   "why_dropped": "read"
+  },
+  {
+   "cve": "CVE-2020-15097",
+   "project": "loklak",
+   "seen_in": "NVD",
+   "why_dropped": "check in a new helper (IO.resolvePath), not before a write in one method"
+  },
+  {
+   "cve": "CVE-2020-15124",
+   "project": "Goobi viewer",
+   "seen_in": "NVD",
+   "why_dropped": "read"
+  },
+  {
+   "cve": "CVE-2020-21522",
+   "project": "Halo",
+   "seen_in": "NVD",
+   "why_dropped": "Gradle; issue link only"
+  },
+  {
+   "cve": "CVE-2020-24621",
+   "project": "OpenMRS htmlformentry",
+   "seen_in": "NVD",
+   "why_dropped": "restricts which files load (read), several files"
+  },
+  {
+   "cve": "CVE-2020-36628",
+   "project": "Calsign APDE",
+   "seen_in": "NVD (VulDB)",
+   "why_dropped": "Android app (Gradle and the Android SDK)"
+  },
+  {
+   "cve": "CVE-2020-4039",
+   "project": "SUSI.AI server",
+   "seen_in": "NVD",
+   "why_dropped": "read; Gradle"
+  },
+  {
+   "cve": "CVE-2021-21251",
+   "project": "OneDev",
+   "seen_in": "NVD",
+   "why_dropped": "the advisory names no fix commit; the flaw is in TarUtils of OneDev's separate commons library"
+  },
+  {
+   "cve": "CVE-2021-30048",
+   "project": "novel-plus",
+   "seen_in": "NVD",
+   "why_dropped": "read"
+  },
+  {
+   "cve": "CVE-2021-39180, CVE-2021-41152, CVE-2021-41242",
+   "project": "OpenOLAT",
+   "seen_in": "NVD",
+   "why_dropped": "several commits and up to 14 files; very large"
+  },
+  {
+   "cve": "CVE-2021-43099",
+   "project": "diyhi bbs",
+   "seen_in": "NVD",
+   "why_dropped": "no fix commit linked (commits are all titled 'update')"
+  },
+  {
+   "cve": "CVE-2021-43289, CVE-2021-43290",
+   "project": "GoCD",
+   "seen_in": "NVD",
+   "why_dropped": "Gradle; large"
+  },
+  {
+   "cve": "CVE-2021-45746",
+   "project": "WeCube",
+   "seen_in": "NVD",
+   "why_dropped": "upload file-name validator (commit 1164dae)"
+  },
+  {
+   "cve": "CVE-2022-1721",
+   "project": "draw.io",
+   "seen_in": "NVD",
+   "why_dropped": "read"
+  },
+  {
+   "cve": "CVE-2022-24830",
+   "project": "OpenClinica",
+   "seen_in": "NVD",
+   "why_dropped": "reads in several servlets"
+  },
+  {
+   "cve": "CVE-2022-28052",
+   "project": "Roothub",
+   "seen_in": "NVD",
+   "why_dropped": "no fix commit"
+  },
+  {
+   "cve": "CVE-2022-28945",
+   "project": "WeCube",
+   "seen_in": "NVD",
+   "why_dropped": "no fix (issue still open)"
+  },
+  {
+   "cve": "CVE-2022-31255, CVE-2022-43753",
+   "project": "Uyuni",
+   "seen_in": "NVD",
+   "why_dropped": "SUSE spacewalk, very large, not a Maven Central build; not inspected further"
+  },
+  {
+   "cve": "CVE-2022-36593",
+   "project": "kkFileView",
+   "seen_in": "NVD",
+   "why_dropped": "delete"
+  },
+  {
+   "cve": "CVE-2022-38301",
+   "project": "OneDev",
+   "seen_in": "NVD",
+   "why_dropped": "`directory.contains(\"..\")` blacklist"
+  },
+  {
+   "cve": "CVE-2022-39221",
+   "project": "McWebserver",
+   "seen_in": "NVD",
+   "why_dropped": "read (HTTP server)"
+  },
+  {
+   "cve": "CVE-2022-39259",
+   "project": "jadx",
+   "seen_in": "NVD",
+   "why_dropped": "denial of service"
+  },
+  {
+   "cve": "CVE-2022-4402",
+   "project": "DocSys",
+   "seen_in": "NVD (VulDB)",
+   "why_dropped": "Gitee issue only, no fix commit"
+  },
+  {
+   "cve": "CVE-2022-4494",
+   "project": "MCPMappingViewer",
+   "seen_in": "NVD (VulDB)",
+   "why_dropped": "rule-shaped fix (same campaign as jLEMS), but no tag contains it, and Gradle"
+  },
+  {
+   "cve": "CVE-2022-4594",
+   "project": "TJWS2",
+   "seen_in": "NVD (VulDB)",
+   "why_dropped": "`contains(\"../\")` blacklist"
+  },
+  {
+   "cve": "CVE-2022-4773",
+   "project": "cloudsync",
+   "seen_in": "NVD (VulDB)",
+   "why_dropped": "partial-path change of an existing check (symlink target); unsupported when assigned"
+  },
+  {
+   "cve": "CVE-2022-45290",
+   "project": "KbaseDoc",
+   "seen_in": "NVD",
+   "why_dropped": "delete"
+  }
+ ],
+ "search_summary": {
+  "window": "NVD publication dates 2019-01-01 to 2022-12-31",
+  "ran": "2026-11-24 16:41 to 17:15 SGT (about 35 of the 180 minutes allowed)",
+  "sources": {
+   "github_reviewed_advisories": "OSV Maven export (https://osv-vulnerabilities.storage.googleapis.com/Maven/all.zip), 7,268 advisories; 189 with a path-traversal CWE in or near the window; 121 with 2019-2022 CVE ids (42 Jenkins, 30 in QLCoder's dataset, 49 others read); 68 older CVE ids; 3 more without a path-traversal CWE found by a summary search",
+   "nvd_api_2_0": {
+    "cweId=CWE-22": 1898,
+    "keyword traversal": 1571,
+    "keyword slip": 32,
+    "keyword zip": 221,
+    "keyword archive": 305,
+    "keyword extract": 431,
+    "keyword unzip": 29,
+    "distinct": 2784
+   },
+   "linked_patches": "360 downloaded (354 valid), 96 touch Java files in 61 repositories",
+   "records_without_fix_links": "45 naming Java or .java files, 103 write-type records of 607 linked repositories, 47 linking only a GitHub advisory",
+   "group_checks": "Snyk's Zip Slip list, configs/split.yaml, upstream data/project_info.csv, D-075's lists",
+   "web_search": "one query; four further project names checked in NVD (no CVE)"
+  },
+  "read_individually": 97,
+  "fit_the_rule": 3
+ }
+}

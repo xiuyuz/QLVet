@@ -1,0 +1,269 @@
+{
+  "component_id": "C-f0ae6ebb",
+  "version": 1,
+  "kind": "barrier",
+  "interface": "predicate isContainmentGuarded(DataFlow::Node node)",
+  "code": "import java\nimport semmle.code.java.controlflow.Guards\nimport semmle.code.java.dataflow.SSA\nimport semmle.code.java.dataflow.DataFlow\nimport semmle.code.java.dataflow.TaintTracking\nimport semmle.code.java.security.PathSanitizer\n\n/**\n * A canonical File converted to a Path retains normalized path components.\n * Path.startsWith(Path) respects component boundaries, unlike String.startsWith.\n */\nprivate predicate canonicalFilePath(Expr path, Expr file) {\n  exists(MethodCall toPath, MethodCall canonical |\n    path = toPath and\n    toPath.getMethod().hasQualifiedName(\"java.io\", \"File\", \"toPath\") and\n    toPath.getQualifier() = canonical and\n    canonical.getMethod().hasQualifiedName(\"java.io\", \"File\", \"getCanonicalFile\") and\n    file = canonical.getQualifier()\n  )\n}\n\n/** Only the accepting branch validates the destination used by the sink. */\nprivate predicate containmentGuard(Guard guard, Expr checked, boolean branch) {\n  exists(MethodCall prefix, Expr destination, Expr root |\n    guard = prefix and\n    branch = true and\n    prefix.getMethod().getDeclaringType().getAnAncestor().hasQualifiedName(\"java.nio.file\", \"Path\") and\n    prefix.getMethod().hasName(\"startsWith\") and\n    prefix.getMethod().getParameter(0).getType().(RefType).hasQualifiedName(\"java.nio.file\", \"Path\") and\n    canonicalFilePath(prefix.getQualifier(), destination) and\n    canonicalFilePath(prefix.getArgument(0), root) and\n    checked = destination\n  )\n}\n\n/**\n * Two reads must refer to the same SSA definition. Matching only the Java\n * variable name would incorrectly validate values assigned after the check.\n */\nprivate predicate sameValidatedValue(Expr a, Expr b) {\n  a = b\n  or\n  exists(SsaVariable definition |\n    a = definition.getAUse() and b = definition.getAUse()\n  )\n}\n\n/** Accept both constant folding and the explicit unary-minus AST for -1. */\nprivate predicate minusOne(Expr e) {\n  e.(CompileTimeConstantExpr).getIntValue() = -1\n  or\n  e.(MinusExpr).getExpr().(IntegerLiteral).getIntValue() = 1\n}\n\n/**\n * Match the entire rejection check. The prefix test is a partial\n * mitigation: sibling-prefix collisions remain a separate CWE-23 concern.\n *\n * Keep the condition as an AST expression, rather than requiring a single\n * false CFG edge for a short-circuit conjunction.\n */\nprivate predicate rejectionValidation(IfStmt validation, Expr checked, Expr name) {\n  exists(\n    AndLogicalExpr condition, NEExpr dots, MethodCall index, MethodCall prefix,\n    MethodCall destinationPath, MethodCall rootPath, ThrowStmt rejection\n  |\n    validation.getCondition() = condition and\n    condition.getLeftOperand() = dots and\n    dots.getAnOperand() = index and\n    minusOne(dots.getAnOperand()) and\n    index.getMethod().hasQualifiedName(\"java.lang\", \"String\", \"indexOf\") and\n    index.getMethod().getNumberOfParameters() = 1 and\n    index.getArgument(0).(StringLiteral).getValue() = \"..\" and\n    name = index.getQualifier() and\n    condition.getRightOperand().(LogNotExpr).getExpr() = prefix and\n    prefix.getMethod().hasQualifiedName(\"java.lang\", \"String\", \"startsWith\") and\n    prefix.getMethod().getNumberOfParameters() = 1 and\n    prefix.getQualifier() = destinationPath and\n    prefix.getArgument(0) = rootPath and\n    destinationPath.getMethod().hasQualifiedName(\"java.io\", \"File\", \"getCanonicalPath\") and\n    rootPath.getMethod().hasQualifiedName(\"java.io\", \"File\", \"getCanonicalPath\") and\n    checked = destinationPath.getQualifier() and\n    // Require an unconditional exceptional exit, not a nested/logging check.\n    (\n      validation.getThen() = rejection\n      or\n      validation.getThen().(BlockStmt).getNumStmt() = 1 and\n      validation.getThen().(BlockStmt).getStmt(0) = rejection\n    ) and\n    exists(ConstructorCall destination, Expr origin |\n      destination.getConstructedType().hasQualifiedName(\"java.io\", \"File\") and\n      count(destination.getAnArgument()) = 2 and\n      DataFlow::localExprFlow(destination, checked) and\n      (\n        sameValidatedValue(name, destination.getArgument(1))\n        or\n        TaintTracking::localExprTaint(origin, name) and\n        TaintTracking::localExprTaint(origin, destination.getArgument(1))\n      )\n    )\n  )\n}\n\n/** Retain logical guard modeling when the CFG can establish acceptance. */\nprivate predicate rejectionExtractionGuard(Guard guard, Expr checked, boolean branch) {\n  exists(IfStmt validation, Expr name |\n    rejectionValidation(validation, checked, name) and\n    guard = validation.getCondition() and branch = false\n  )\n}\n\n/**\n * An immediate throw in an earlier sibling statement prevents every later\n * statement in that block from running on rejection. This also handles the\n * merge of the two accepting short-circuit paths without needing either\n * individual accepting edge to dominate the write.\n *\n * Use the exact checked SSA definition and the same callable. A reassignment,\n * a check in a different branch, or a caught throw cannot validate this use.\n */\nprivate predicate rejectionValidatedUse(Expr use) {\n  exists(IfStmt validation, Expr checked, Expr name, BlockStmt block, Stmt later |\n    rejectionValidation(validation, checked, name) and\n    validation.getParent() = block and\n    later.getParent() = block and\n    later.getIndex() > validation.getIndex() and\n    use.getEnclosingStmt().getEnclosingStmt*() = later and\n    use.getEnclosingCallable() = validation.getEnclosingCallable() and\n    sameValidatedValue(checked, use)\n  )\n}\n\n/** Holds for nodes accepted by containment or extraction validation. */\npredicate isContainmentGuarded(DataFlow::Node node) {\n  node instanceof ExactPathMatchSanitizer\n  or\n  node = DataFlow::BarrierGuard<containmentGuard/3>::getABarrierNode()\n  or\n  node = DataFlow::BarrierGuard<rejectionExtractionGuard/3>::getABarrierNode()\n  or\n  rejectionValidatedUse(node.asExpr())\n}\n",
+  "code_hash": "7544bd6a794f1b721731ed130d02320538e5cb69801d791c8a077395cfba9f27",
+  "dependencies": [
+    "import java",
+    "import semmle.code.java.controlflow.Guards",
+    "import semmle.code.java.dataflow.SSA",
+    "import semmle.code.java.dataflow.DataFlow",
+    "import semmle.code.java.dataflow.TaintTracking",
+    "import semmle.code.java.security.PathSanitizer",
+    "codeql/java-all 7.4.0",
+    "CodeQL 2.22.2"
+  ],
+  "origin_tasks": [
+    "CVE-2018-1002201"
+  ],
+  "builder_model": "gpt-6.1-sol",
+  "applicability_conditions": [
+    "recognition/1"
+  ],
+  "supporting_evidence": [
+    {
+      "case": "reference-vulnerable",
+      "kind": "reference",
+      "form": "reference",
+      "base": "vulnerable",
+      "expected": true,
+      "observed": true,
+      "observed_with_sink": true,
+      "without": true,
+      "load_bearing": false,
+      "host": "origin-integrated",
+      "rule": "patched-method (D-037)",
+      "label_source": "qlcoder_acceptance",
+      "label_status": "accepted",
+      "version": 1,
+      "run": "x-CVE-2018-1002201-gpt-6.1-sol-20261113-041400",
+      "result_key": "6b741931f7ccc07b00c915bed255dbd0f117a89f67ee7f368be333654664b880",
+      "result_key_without": "6c6175d4d62c9c692641d80e75c5d76a6a854426114c20378999a2c84018ece0"
+    },
+    {
+      "case": "reference-fixed",
+      "kind": "reference",
+      "form": "reference",
+      "base": "fixed",
+      "expected": false,
+      "observed": false,
+      "observed_with_sink": false,
+      "without": true,
+      "load_bearing": true,
+      "host": "origin-integrated",
+      "rule": "patched-method (D-037)",
+      "label_source": "qlcoder_acceptance",
+      "label_status": "accepted",
+      "version": 1,
+      "run": "x-CVE-2018-1002201-gpt-6.1-sol-20261113-041400",
+      "result_key": "4c5ec7595e5e87255533bb1195f556f1b78e73e719553618da72d6d4f7fabd8c",
+      "result_key_without": "a7c72b92f416fc189d0017c0977da5765fcd0ea205c4fcb392e8ae6c40081f66"
+    }
+  ],
+  "contradicting_evidence": [],
+  "unresolved_assumptions": [
+    "tested only by its source query's acceptance check"
+  ],
+  "admission_status": "raw_admitted",
+  "construction_cost": {
+    "runs": [
+      {
+        "run": "q-CVE-2018-1002201-gpt-6.1-sol-20261112-184015",
+        "role": "seed",
+        "wall_s": 1180,
+        "labels": 0,
+        "query_executions": 6,
+        "invocations": 5,
+        "settled": 5,
+        "tokens": {
+          "input": 219562,
+          "cache_read": 3534208,
+          "cache_write": 0,
+          "output": 21919,
+          "reasoning": 5801,
+          "total": 3775689
+        },
+        "unresolved": []
+      },
+      {
+        "run": "x-CVE-2018-1002201-gpt-6.1-sol-20261113-041400",
+        "role": "extraction",
+        "wall_s": 536.901,
+        "query_executions": 10,
+        "labels": 0,
+        "summary": "$LWT_DATA_ROOT/runs/x-CVE-2018-1002201-gpt-6.1-sol-20261113-041400/build_summary.json",
+        "invocations": 1,
+        "settled": 1,
+        "tokens": {
+          "input": 42031,
+          "cache_read": 578944,
+          "cache_write": 0,
+          "output": 3088,
+          "reasoning": 531,
+          "total": 624063
+        },
+        "unresolved": []
+      }
+    ],
+    "incremental": {
+      "tokens": {
+        "input": 42031,
+        "cache_read": 578944,
+        "cache_write": 0,
+        "output": 3088,
+        "reasoning": 531,
+        "total": 624063
+      },
+      "invocations": 1,
+      "unresolved": [],
+      "query_executions": 10,
+      "labels": 0,
+      "wall_s": 536.901
+    },
+    "standalone": {
+      "tokens": {
+        "input": 261593,
+        "cache_read": 4113152,
+        "cache_write": 0,
+        "output": 25007,
+        "reasoning": 6332,
+        "total": 4399752
+      },
+      "invocations": 6,
+      "unresolved": [],
+      "query_executions": 16,
+      "labels": 0,
+      "wall_s": 1716.901
+    },
+    "rate": "unknown"
+  },
+  "method": "raw",
+  "parent": null,
+  "module": "ContainmentGuard",
+  "mechanism": "java_cwe_022_path_traversal",
+  "language": "java",
+  "api_terms": [
+    "File",
+    "Path",
+    "String",
+    "getCanonicalFile",
+    "getCanonicalPath",
+    "indexOf",
+    "startsWith",
+    "toPath"
+  ],
+  "scope": [],
+  "exclusions": [],
+  "why": [],
+  "provenance": {
+    "code": {
+      "commit": "7356d480d5184bd4baf6b114425d26cb86556cf7",
+      "uncommitted": false,
+      "src_digest": "3fcd8e20bb5fa7cfb5966b9cfbafb343ec0e38721a2957c1a98d1b55706d0a29",
+      "configs_sha256": {
+        "harness.lock.json": "9fd1d67d638f0b8532f90acf8dc5fe8fe9f0a8ac49f58e213e62e4b808fa6b40",
+        "project.yaml": "dcfae7525823447f285658cdd9361c7eaea7d339d146ccc05e389a903c2153ab",
+        "split.yaml": "463d740fe92d79bb1c8965350a85eeebe46c9ccdecb78127513ce452594ad439"
+      },
+      "prompts_sha256": {
+        "memory/alternatives.md": "71715c5a3fcfb1e7ea40b9520e8a680be0df68754229806d2c93ea76bb144b5a",
+        "memory/card.md": "9ce008472cb29e51d1d968bff6b1dc61b56a2a962af6662f450f79918b82ae2a",
+        "memory/extract.md": "fbb3093a9f319ffb2188606b1c4fb4171c6d1fb93e4ebc73af2bab2971335935",
+        "memory/refine.md": "383e637d63824df1d4970317cbef620f0f7b0eada45d0f15f77a4fbcf3f51244",
+        "memory/section.md": "e9ccbf8ddbd3223a4b2ebf1edc35d3e0d696d0a3d67176a5d092f240884e2eb6",
+        "r/alternatives.md": "85dfc5a407f57e274dbf4879e596b4b8a2560c52b2dce4166a4d2fd332e98b74",
+        "r/extract.md": "a2e52f323a62fb556c4496e82a068bcac428d8c2b3145e2f253d8cebeb42987b",
+        "r/refine.md": "5cf9380eb142cf38f766d0d1e75e3c5973dfa0280c56195f321f05ce8c87a0ba",
+        "review/labels_blind.md": "11d76cd7cfe2f95ac68c77572e835b9f8d2c0ac24212c58b7ae73ff5129f989c",
+        "review/labels_blind.schema.json": "e5ff9bc36023cd7c86845db12b818e13889437b60ceee59668fa8ae7d9c21538",
+        "review/review_output.schema.json": "077a39490ee31809992758471a5f3f53021d199882dc04cd79285d967d8df2ed",
+        "review/stage-0-focus.md": "398c90413ab684e546334eb96457ee81b7cfe413da20fa8c8eb941a1d4c48559",
+        "review/stage-1-focus.md": "5a3134a1d5beeae45e652bf5f574d95ec4e933dadf35a7f3aaf65cd1ae8e5c91",
+        "review/stage-2-focus.md": "1851fe9ff89f2a94c056961345a9f1f02132262c730aa1da90875144225c7f82",
+        "review/stage-3-focus.md": "0f3940c53679e6158fb3213c5294afca9358455b9e4780f8413ccf26e1f7db38",
+        "review/stage-4-focus.md": "d8657c1d11e2e6d3c5768f6416f921e4edba2d6398701ba7e77eaa1e0cf07eb0",
+        "review/stage-5-focus.md": "e30680a2b6ca0a9b27cf3062031dfad90a4f40d89f8e5d5b3c87539232d358af",
+        "review/stage_review.md": "8af644651d86013eaf80611ec09695653f3d7d2fb14e35991d29834603c4c5f1"
+      }
+    },
+    "corpus": {
+      "path": "$LWT_DATA_ROOT/data/corpus/corpus-20261111",
+      "manifest_sha256": "800080385fe5c42373465dd5ceb75491fb8ed67b1101b5c8dff917c9c52db281"
+    },
+    "diff": {
+      "path": "$LWT_DATA_ROOT/data/subjects/src/CVE-2018-1002201/fix.cve.diff",
+      "sha256": "b966fa95effe53131736e9273fdba8fdfceb6bd16de93540f1705f2aa9aff8a2"
+    },
+    "cli": {
+      "harness": "codex",
+      "version": "0.167.0"
+    },
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "medium",
+    "limits": {
+      "max_iterations": 10,
+      "max_turns_per_context_window": 50,
+      "context_window_timeout_s": 3600,
+      "run_wall_clock_s": 14400,
+      "run_total_tokens": 10000000,
+      "max_refinement_rounds": 2,
+      "max_candidates": 2,
+      "max_candidates_hard": 3,
+      "additional_label_budget": 2,
+      "max_retrieved_components": 2,
+      "memory_token_budget": 3000,
+      "max_transient_retries": 2,
+      "max_no_progress_iterations": 3
+    },
+    "rules": [
+      "D-034",
+      "D-036",
+      "D-037",
+      "D-044"
+    ],
+    "seed_run": "q-CVE-2018-1002201-gpt-6.1-sol-20261112-184015",
+    "seed_query": "$LWT_DATA_ROOT/runs/q-CVE-2018-1002201-gpt-6.1-sol-20261112-184015/qlcoder/output/ql_agent_CVE-2018-1002201_20261112_184016_10-iterations_gpt-6.1-sol_full/results/CVE-2018-1002201-query-iter-4.ql",
+    "seed_sha256": "ec04407943021979279ee8fd97a285dc6cb65658471792cc1c8582140dd73a41",
+    "seed_pack_digest": "a9bf64542c8dd0e83ca787ae75659d385f019c5a661ce6765860b0e6adcbd039",
+    "cases": {
+      "reference-vulnerable": {
+        "kind": "reference",
+        "db": "d8e20719277931a48251efaa5eaa6005860ad1c046428957f04441d6e92a50a8",
+        "source_digest": "9241cff50e23ebfcd257e7acd478202b43bc681573cbaf99c14a07c99963f570",
+        "content_sha256": "9e92ec2a7ecf99cb1beec86e649249faf9ac812df13d9b5ea3c7be3f313db35e"
+      },
+      "reference-fixed": {
+        "kind": "reference",
+        "db": "fc9f30be813036f0d33e2747b8877aafe99f91db32d391269f025acdf582a1dd",
+        "source_digest": "4f5c5cbe8d09ae6309f99b224bfbb680f794d3893606512955caf7e9e1d86188",
+        "content_sha256": "e8a1fa6e2b07684dab6d62858417e86b0a78d6dc42868eb82a2eedd89eba7367"
+      },
+      "probe-VULN": {
+        "kind": "probe",
+        "db": "aed95838a1cdf3e5adb009859364011397a1af1ea87895b183f4213e5e56fa1f",
+        "source_digest": "eab13f00b58b7a9a6b5855982c7206b3955787cf43b3ff1dff333669076de913",
+        "content_sha256": "01edc12be36cfec167825ba8f40222f791938c8644594fc73a23a7c8bd975c61"
+      },
+      "probe-FIX": {
+        "kind": "probe",
+        "db": "09b6800deea8586f104505c48d37e9736845dde4f8bebf4a5f228656ab9cf144",
+        "source_digest": "9ad18192e72551fc62e9a256a5a8b6c5d3cce73175d7fddab96692c37635ee83",
+        "content_sha256": "78dd07ac97e9356a6e49b48cce5af297631aaa9fda65bcaf8f8857dea939ce85"
+      },
+      "probe-T03": {
+        "kind": "probe",
+        "db": "51e5544c8756b98fe83c5b1ff80bce7ad6eee7fb15c07ee79ef4d65fe01638d4",
+        "source_digest": "bd4de777414c0b4184e8927357803a63e5ae33ba03125719cbbda451cffc67d6",
+        "content_sha256": "dabff409b81d62f4a2fbc167594e2478591d81c59940b41681edec530ce950bb"
+      }
+    },
+    "block": "sol61",
+    "batch": "p1",
+    "harness": "codex",
+    "runs": [
+      "x-CVE-2018-1002201-gpt-6.1-sol-20261113-041400"
+    ]
+  }
+}

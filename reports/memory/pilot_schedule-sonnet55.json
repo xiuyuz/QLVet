@@ -1,0 +1,222 @@
+{
+  "block": "sonnet55",
+  "seed": "1/sonnet55/1",
+  "units": [
+    {
+      "block": "sonnet55",
+      "cve": "CVE-2018-1002201",
+      "condition": "M",
+      "replicate": 1,
+      "library": "sonnet55-M-p1",
+      "order": 1
+    },
+    {
+      "block": "sonnet55",
+      "cve": "CVE-2023-37460",
+      "condition": "RM_RANDOM",
+      "replicate": 1,
+      "library": "sonnet55-RM_RANDOM-p1",
+      "order": 2
+    },
+    {
+      "block": "sonnet55",
+      "cve": "CVE-2018-1002201",
+      "condition": "RM",
+      "replicate": 1,
+      "library": "sonnet55-RM-p1",
+      "order": 3
+    },
+    {
+      "block": "sonnet55",
+      "cve": "CVE-2018-1002201",
+      "condition": "VS",
+      "replicate": 1,
+      "library": "sonnet55-VS-p1",
+      "order": 4
+    },
+    {
+      "block": "sonnet55",
+      "cve": "CVE-2018-1002201",
+      "condition": "Q",
+      "replicate": 1,
+      "library": null,
+      "order": 5
+    },
+    {
+      "block": "sonnet55",
+      "cve": "CVE-2018-1002200",
+      "condition": "R",
+      "replicate": 1,
+      "library": null,
+      "order": 6
+    },
+    {
+      "block": "sonnet55",
+      "cve": "CVE-2018-1002201",
+      "condition": "RM_RANDOM",
+      "replicate": 1,
+      "library": "sonnet55-RM_RANDOM-p1",
+      "order": 7
+    },
+    {
+      "block": "sonnet55",
+      "cve": "CVE-2018-1002200",
+      "condition": "Q",
+      "replicate": 1,
+      "library": null,
+      "order": 8
+    },
+    {
+      "block": "sonnet55",
+      "cve": "CVE-2022-4244",
+      "condition": "M",
+      "replicate": 1,
+      "library": "sonnet55-M-p1",
+      "order": 9
+    },
+    {
+      "block": "sonnet55",
+      "cve": "CVE-2023-37460",
+      "condition": "VS",
+      "replicate": 1,
+      "library": "sonnet55-VS-p1",
+      "order": 10
+    },
+    {
+      "block": "sonnet55",
+      "cve": "CVE-2023-37460",
+      "condition": "RM",
+      "replicate": 1,
+      "library": "sonnet55-RM-p1",
+      "order": 11
+    },
+    {
+      "block": "sonnet55",
+      "cve": "CVE-2022-4244",
+      "condition": "Q",
+      "replicate": 1,
+      "library": null,
+      "order": 12
+    },
+    {
+      "block": "sonnet55",
+      "cve": "CVE-2022-4244",
+      "condition": "RM",
+      "replicate": 1,
+      "library": "sonnet55-RM-p1",
+      "order": 13
+    },
+    {
+      "block": "sonnet55",
+      "cve": "CVE-2022-4244",
+      "condition": "RM_RANDOM",
+      "replicate": 1,
+      "library": "sonnet55-RM_RANDOM-p1",
+      "order": 14
+    },
+    {
+      "block": "sonnet55",
+      "cve": "CVE-2018-1002202",
+      "condition": "R",
+      "replicate": 1,
+      "library": null,
+      "order": 15
+    },
+    {
+      "block": "sonnet55",
+      "cve": "CVE-2018-1002200",
+      "condition": "M",
+      "replicate": 1,
+      "library": "sonnet55-M-p1",
+      "order": 16
+    },
+    {
+      "block": "sonnet55",
+      "cve": "CVE-2022-4244",
+      "condition": "VS",
+      "replicate": 1,
+      "library": "sonnet55-VS-p1",
+      "order": 17
+    },
+    {
+      "block": "sonnet55",
+      "cve": "CVE-2018-1002202",
+      "condition": "RM",
+      "replicate": 1,
+      "library": "sonnet55-RM-p1",
+      "order": 18
+    },
+    {
+      "block": "sonnet55",
+      "cve": "CVE-2018-1002202",
+      "condition": "VS",
+      "replicate": 1,
+      "library": "sonnet55-VS-p1",
+      "order": 19
+    },
+    {
+      "block": "sonnet55",
+      "cve": "CVE-2018-1002202",
+      "condition": "Q",
+      "replicate": 1,
+      "library": null,
+      "order": 20
+    },
+    {
+      "block": "sonnet55",
+      "cve": "CVE-2018-1002200",
+      "condition": "RM_RANDOM",
+      "replicate": 1,
+      "library": "sonnet55-RM_RANDOM-p1",
+      "order": 21
+    },
+    {
+      "block": "sonnet55",
+      "cve": "CVE-2018-1002202",
+      "condition": "M",
+      "replicate": 1,
+      "library": "sonnet55-M-p1",
+      "order": 22
+    },
+    {
+      "block": "sonnet55",
+      "cve": "CVE-2023-37460",
+      "condition": "M",
+      "replicate": 1,
+      "library": "sonnet55-M-p1",
+      "order": 23
+    },
+    {
+      "block": "sonnet55",
+      "cve": "CVE-2023-37460",
+      "condition": "Q",
+      "replicate": 1,
+      "library": null,
+      "order": 24
+    },
+    {
+      "block": "sonnet55",
+      "cve": "CVE-2018-1002202",
+      "condition": "RM_RANDOM",
+      "replicate": 1,
+      "library": "sonnet55-RM_RANDOM-p1",
+      "order": 25
+    },
+    {
+      "block": "sonnet55",
+      "cve": "CVE-2018-1002200",
+      "condition": "VS",
+      "replicate": 1,
+      "library": "sonnet55-VS-p1",
+      "order": 26
+    },
+    {
+      "block": "sonnet55",
+      "cve": "CVE-2018-1002200",
+      "condition": "RM",
+      "replicate": 1,
+      "library": "sonnet55-RM-p1",
+      "order": 27
+    }
+  ]
+}
